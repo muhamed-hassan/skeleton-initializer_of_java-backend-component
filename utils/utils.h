@@ -1,88 +1,86 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+#include <iostream>
 #include <string>
-#include <stdlib.h>
+#include <regex>
+#include <fstream>
+#include <cstdlib>
+#include <cstdio>
+
+
+using namespace std;
+
+string getFullPathOfOutputDirectory() {
+
+    char readBuffer[128];
+
+    // Open a pipe to read the output of the used command
+    FILE *fp = popen("cd", "r");
+
+    // Read the command's output
+    fgets(readBuffer, sizeof(readBuffer), fp);
+
+    string path (readBuffer);
+
+    // Close the stream
+    pclose(fp);
+
+    regex newlinePattern ("\n");
+
+    string replacementOfNewline ("");
+
+    path = regex_replace(path, newlinePattern, replacementOfNewline);
+
+    return path;
+}
 
 void mkdirInProjectLayout(string directoryPath) {
+
     string directoryCreationCommand ("mkdir ");
-    directoryCreationCommand += directoryPath;
-    char* c = new char [directoryCreationCommand.length() + 1];
-    strcpy(c, directoryCreationCommand.c_str());
-    system(c);
-    delete[] c;
+            directoryCreationCommand += "\"" + directoryPath + "\"";
+    system(directoryCreationCommand.c_str());
 }
 
-string getProjectPath(string outputDirectory, string projectName) {
-    string projectPath ("");
-    projectPath += outputDirectory + "\\" + projectName;
-    return projectPath;
+void writeTo(string qualifiedFileName, bool appendMode, string fileContents) {
+
+  ofstream outputStream;
+
+  if (appendMode) {
+
+    outputStream.open(qualifiedFileName, ofstream::app);
+
+  } else {
+
+    outputStream.open(qualifiedFileName);
+
+  }
+
+  outputStream << fileContents;
+
+  outputStream.close();
 }
 
-string getResourcesDirectoryPath() {
-    string resourcesDirectoryPath ("");
-    resourcesDirectoryPath += "\\src\\main\\resources";
-    return resourcesDirectoryPath;
-}
+void validateCmdArguments(string componentPurpose, string projectName) {
+    cout << "  > validation" << endl;
 
-string getCommonPropertiesPath() {
-    string commonPropertiesPath ("");
-    commonPropertiesPath += "\\application.properties";
-    return commonPropertiesPath;
-}
+    regex componentPurposeAcceptablePattern ("(web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication-component|users-administration-component)");
+    bool componentPurposePatternCheckFailed = false;
+    if (!regex_match(componentPurpose, componentPurposeAcceptablePattern)) {
+        cerr << "componentPurpose should match this pattern (web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication-component|users-administration-component)" << endl;
+        componentPurposePatternCheckFailed = true;
+    }
 
-string getLocalProfilePropertiesPath() {
-    string localProfilePropertiesPath ("");
-    localProfilePropertiesPath += "\\application-local.properties";
-    return localProfilePropertiesPath;
-}
+    regex projectNameAcceptablePattern ("[a-z-_]{10,}");
+    bool projectNamePatternCheckFailed = false;
+    if (!regex_match(projectName, projectNameAcceptablePattern)) {
+        cerr << "projectName should match this pattern [a-z-_]{10,}" << endl;
+        projectNamePatternCheckFailed = true;
+    }
 
-string getTestingProfilePropertiesPath() {
-    string testingProfilePropertiesPath ("");
-    testingProfilePropertiesPath += "\\application-testing.properties";
-    return testingProfilePropertiesPath;
-}
-
-string getProductionProfilePropertiesPath() {
-    string productionProfilePropertiesPath ("");
-    productionProfilePropertiesPath += "\\application-production.properties";
-    return productionProfilePropertiesPath;
-}
-
-string getPomPath() {
-    string pomPath ("");
-    pomPath += "\\pom.xml";
-    return pomPath;
-}
-
-string getJavaDirectoryPath() {
-    string javaDirectoryPath ("");
-    javaDirectoryPath += "\\src\\main\\java";
-    return javaDirectoryPath;
-}
-
-string getWebLayerPath() {
-    string webLayerPath ("");
-    webLayerPath += getJavaDirectoryPath() + "\\com\\app\\web";
-    return webLayerPath;
-}
-
-string getDomainLayerPath() {
-    string domainLayerPath ("");
-    domainLayerPath += getJavaDirectoryPath() + "\\com\\app\\domain";
-    return domainLayerPath;
-}
-
-string getPersistenceLayerPath() {
-    string persistenceLayerPath ("");
-    persistenceLayerPath += getJavaDirectoryPath() + "\\com\\app\\persistence";
-    return persistenceLayerPath;
-}
-
-string getInfrastructureLayerPath() {
-    string infrastructureLayerPath ("");
-    infrastructureLayerPath += getJavaDirectoryPath() + "\\com\\app\\infrastructure";
-    return infrastructureLayerPath;
+    if (projectNamePatternCheckFailed || componentPurposePatternCheckFailed) {
+        exit(-1);
+    }
 }
 
 #endif

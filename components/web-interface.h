@@ -2,8 +2,11 @@
 #define WEB_INTERFACE_H
 
 #include <iostream>
+#include "../utils/configs.h"
 #include "../utils/utils.h"
 #include "web-interface-files.h"
+
+using namespace std;
 
 /*
   - `project-name` > src > main > java > com > app > web >
@@ -17,49 +20,25 @@
          validators >
            SampleValidator
 */
-void generateWebLayer(string outputDirectory, string projectName) {
+void generateWebLayer() {
+
     cout << "    > web layer" << endl;
 
-    string projectPath = getProjectPath(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.webLayerDirectoryPath);
 
-    string webDirectoryPath ("");
-    webDirectoryPath += projectPath;
-    webDirectoryPath += getWebLayerPath();
-    mkdirInProjectLayout(webDirectoryPath);
+    mkdirInProjectLayout(projectConfigInfo.controllersDirectoryPath);
+    generateSampleController();
 
-    string controllersDirectoryPath ("");
-    controllersDirectoryPath += projectPath;
-    controllersDirectoryPath += getWebLayerPath();
-    controllersDirectoryPath += "\\controllers";
-    mkdirInProjectLayout(controllersDirectoryPath);
-    generateSampleController(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.errHandlerDirectoryPath);
+    generateSampleRestErrorHandler();
 
-    string errHandlerDirectoryPath ("");
-    errHandlerDirectoryPath += projectPath;
-    errHandlerDirectoryPath += getWebLayerPath();
-    errHandlerDirectoryPath += "\\error_handler";
-    mkdirInProjectLayout(errHandlerDirectoryPath);
-    generateSampleRestErrorHandler(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.exceptionsDirectoryPath);
+    generateSampleException();
 
-    string exceptionsDirectoryPath ("");
-    exceptionsDirectoryPath += projectPath;
-    exceptionsDirectoryPath += getWebLayerPath();
-    exceptionsDirectoryPath += "\\error_handler\\exceptions";
-    mkdirInProjectLayout(exceptionsDirectoryPath);
-    generateSampleException(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.modelsDirectoryPath);
 
-    string modelsDirectoryPath ("");
-    modelsDirectoryPath += projectPath;
-    modelsDirectoryPath += getWebLayerPath();
-    modelsDirectoryPath += "\\models";
-    mkdirInProjectLayout(modelsDirectoryPath);
-
-    string validatorsDirectoryPath ("");
-    validatorsDirectoryPath += projectPath;
-    validatorsDirectoryPath += getWebLayerPath();
-    validatorsDirectoryPath += "\\validators";
-    mkdirInProjectLayout(validatorsDirectoryPath);
-    generateSampleValidator(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.validatorsDirectoryPath);
+    generateSampleValidator();
 }
 
 /* *********************************************************************************************** */
@@ -68,14 +47,12 @@ void generateWebLayer(string outputDirectory, string projectName) {
   - `project-name` > src > main > java > com > app > domain >
        UserService.java that belongs to authorization-layer
 */
-void generateDomainLayer(string outputDirectory, string projectName) {
+void generateDomainLayer() {
+
     cout << "    > domain layer" << endl;
 
-    string domainDirectoryPath ("");
-    domainDirectoryPath += getProjectPath(outputDirectory, projectName);
-    domainDirectoryPath += getDomainLayerPath();
-    mkdirInProjectLayout(domainDirectoryPath);
-    generateUserService(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.domainLayerDirectoryPath);
+    generateUserService();
 }
 
 /* *********************************************************************************************** */
@@ -85,29 +62,17 @@ void generateDomainLayer(string outputDirectory, string projectName) {
        entities (add entities that belongs to authorization-layer from business-component-1)
        repositories (add repositories that belongs to authorization-layer from business-component-1)
 */
-void generatePersistenceLayer(string outputDirectory, string projectName) {
+void generatePersistenceLayer() {
+
     cout << "    > persistence layer" << endl;
 
-    string projectPath = getProjectPath(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.persistenceLayerDirectoryPath);
 
-    string persistenceDirectoryPath ("");
-    persistenceDirectoryPath += projectPath;
-    persistenceDirectoryPath += getPersistenceLayerPath();
-    mkdirInProjectLayout(persistenceDirectoryPath);
+    mkdirInProjectLayout(projectConfigInfo.entitiesDirectoryPath);
+    generateEntitiesOfAuthorizationLayer();
 
-    string entitiesDirectoryPath ("");
-    entitiesDirectoryPath += projectPath;
-    entitiesDirectoryPath += getPersistenceLayerPath();
-    entitiesDirectoryPath += "\\entities";
-    mkdirInProjectLayout(entitiesDirectoryPath);
-    generateEntitiesOfAuthorizationLayer(outputDirectory, projectName);
-
-    string repositoriesDirectoryPath ("");
-    repositoriesDirectoryPath += projectPath;
-    repositoriesDirectoryPath += getPersistenceLayerPath();
-    repositoriesDirectoryPath += "\\repositories";
-    mkdirInProjectLayout(repositoriesDirectoryPath);
-    generateRepositoriesOfAuthorizationLayer(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.repositoriesDirectoryPath);
+    generateRepositoriesOfAuthorizationLayer();
 }
 
 /* *********************************************************************************************** */
@@ -122,27 +87,15 @@ void generatePersistenceLayer(string outputDirectory, string projectName) {
 
 Take a copy from "business-component-1"
 */
-void generateInfrastructureLayer(string outputDirectory, string projectName) {
+void generateInfrastructureLayer() {
+
     cout << "    > infrastructure layer" << endl;
 
-    string projectPath = getProjectPath(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.infrastructureLayerDirectoryPath);
+    mkdirInProjectLayout(projectConfigInfo.configsDirectoryPath);
+    mkdirInProjectLayout(projectConfigInfo.securityConfigsDirectoryPath);
 
-    string infrastructureDirectoryPath ("");
-    infrastructureDirectoryPath += projectPath;
-    infrastructureDirectoryPath += getInfrastructureLayerPath();
-    mkdirInProjectLayout(infrastructureDirectoryPath);
-
-    string configsDirectoryPath ("");
-    configsDirectoryPath += projectPath;
-    configsDirectoryPath += getInfrastructureLayerPath() + "\\configs";
-    mkdirInProjectLayout(configsDirectoryPath);
-
-    string securityDirectoryPath ("");
-    securityDirectoryPath += projectPath;
-    securityDirectoryPath += getInfrastructureLayerPath() + "\\configs\\security";
-    mkdirInProjectLayout(securityDirectoryPath);
-
-    generateSecurityConfigurationsOfBusinessComponent(outputDirectory, projectName);
+    generateSecurityConfigurationsOfBusinessComponent();
 }
 
 #endif

@@ -35,6 +35,7 @@
 		<Unit filename="components/authorization-layer-files.h">
 			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
+		<Unit filename="components/pom-segments.h" />
 		<Unit filename="components/web-interface-component.h" />
 		<Unit filename="components/web-interface-files.h">
 			<Option target="&lt;{~None~}&gt;" />
@@ -51,7 +52,7 @@
 		<Unit filename="launcher/launcher.h" />
 		<Unit filename="launcher/project-skeleton.h" />
 		<Unit filename="main.cpp" />
-		<Unit filename="utils/cmd-args-validation.h" />
+		<Unit filename="utils/configs.h" />
 		<Unit filename="utils/utils.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />

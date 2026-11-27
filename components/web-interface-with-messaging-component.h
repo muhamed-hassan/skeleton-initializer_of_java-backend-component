@@ -2,9 +2,12 @@
 #define WEB_INTERFACE_WITH_MESSAGING_COMPONENT_H
 
 #include <iostream>
+#include "../utils/configs.h"
 #include "../utils/utils.h"
 #include "web-interface.h"
 #include "web-interface-with-messaging-component-files.h"
+
+using namespace std;
 
 /*
   - `project-name` > src > main > java > com > app > domain >
@@ -15,26 +18,18 @@
          producers >
            SampleProducer
 */
-void generateDomainLayerWithMessaging(string outputDirectory, string projectName) {
-    generateDomainLayer(outputDirectory, projectName);
+void generateDomainLayerWithMessaging() {
+
+    generateDomainLayer();
 
     // START generating the messaging section
-    string messagingDirectoryPath ("");
-    messagingDirectoryPath += getProjectPath(outputDirectory, projectName);
-    messagingDirectoryPath += getDomainLayerPath() + "\\messaging";
-    mkdirInProjectLayout(messagingDirectoryPath);
+    mkdirInProjectLayout(projectConfigInfo.messagingDirectoryPath);
 
-    string consumersDirectoryPath ("");
-    consumersDirectoryPath += getProjectPath(outputDirectory, projectName);
-    consumersDirectoryPath += getDomainLayerPath() + "\\messaging\\consumers";
-    mkdirInProjectLayout(consumersDirectoryPath);
-    generateSampleMessageListener(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.consumersDirectoryPath);
+    generateSampleMessageListener();
 
-    string producersDirectoryPath ("");
-    producersDirectoryPath += getProjectPath(outputDirectory, projectName);
-    producersDirectoryPath += getDomainLayerPath() + "\\messaging\\producers";
-    mkdirInProjectLayout(producersDirectoryPath);
-    generateSampleProducer(outputDirectory, projectName);
+    mkdirInProjectLayout(projectConfigInfo.producersDirectoryPath);
+    generateSampleProducer();
 }
 
 /* *********************************************************************************************** */
@@ -51,26 +46,25 @@ void generateDomainLayerWithMessaging(string outputDirectory, string projectName
 
 Take a copy from "business-component-1"
 */
-void generateInfrastructureLayerWithMessaging(string outputDirectory, string projectName) {
-    generateInfrastructureLayer(outputDirectory, projectName);
+void generateInfrastructureLayerWithMessaging() {
 
-    string messagingDirectoryPath ("");
-    messagingDirectoryPath += getProjectPath(outputDirectory, projectName);
-    messagingDirectoryPath += getInfrastructureLayerPath() + "\\configs\\messaging";
-    mkdirInProjectLayout(messagingDirectoryPath);
-    generateJmsConfig(outputDirectory, projectName);
+    generateInfrastructureLayer();
+
+    mkdirInProjectLayout(projectConfigInfo.messagingConfigsDirectoryPath);
+    generateJmsConfig();
 }
 
 /* *********************************************************************************************** */
 /* *********************************************************************************************** */
 
-void generateWebInterfaceComponentWithMessaging(string outputDirectory, string projectName) {
+void generateWebInterfaceComponentWithMessaging() {
+
     cout << "  > app layers of web-interface-with-messaging component:" << endl;
 
-    generateWebLayer(outputDirectory, projectName);
-    generateDomainLayerWithMessaging(outputDirectory, projectName);
-    generatePersistenceLayer(outputDirectory, projectName);
-    generateInfrastructureLayerWithMessaging(outputDirectory, projectName);
+    generateWebLayer();
+    generateDomainLayerWithMessaging();
+    generatePersistenceLayer();
+    generateInfrastructureLayerWithMessaging();
 }
 
 #endif
