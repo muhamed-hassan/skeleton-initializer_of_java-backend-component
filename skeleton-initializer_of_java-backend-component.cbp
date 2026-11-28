@@ -32,28 +32,18 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Unit filename="components/authorization-layer-files.h">
-			<Option target="&lt;{~None~}&gt;" />
-		</Unit>
-		<Unit filename="components/pom-segments.h" />
-		<Unit filename="components/web-interface-component.h" />
-		<Unit filename="components/web-interface-files.h">
-			<Option target="&lt;{~None~}&gt;" />
-		</Unit>
+		<Unit filename="components/authorization-layer-component-files.h" />
+		<Unit filename="components/pom-generator.h" />
+		<Unit filename="components/web-interface-component-files.h" />
+		<Unit filename="components/web-interface-component-generator.h" />
 		<Unit filename="components/web-interface-with-messaging-component-files.h">
 			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
-		<Unit filename="components/web-interface-with-messaging-component.h">
-			<Option target="&lt;{~None~}&gt;" />
-		</Unit>
-		<Unit filename="components/web-interface.h">
-			<Option target="&lt;{~None~}&gt;" />
-		</Unit>
-		<Unit filename="launcher/launcher.h" />
+		<Unit filename="components/web-interface-with-messaging-component-generator.h" />
+		<Unit filename="launcher/configurations.h" />
 		<Unit filename="launcher/project-skeleton.h" />
+		<Unit filename="launcher/utilities.h" />
 		<Unit filename="main.cpp" />
-		<Unit filename="utils/configs.h" />
-		<Unit filename="utils/utils.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

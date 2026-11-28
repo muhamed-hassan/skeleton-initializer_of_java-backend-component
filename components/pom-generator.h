@@ -6,6 +6,7 @@
 
 using namespace std;
 
+
 void generatePomBOF() {
 
     cout << "    > pom.xml BOF" << endl;
@@ -24,12 +25,12 @@ void generatePomBOF() {
     fileContents += "\t</parent>\n";
     fileContents += "\n";
     fileContents += "\t<groupId>com.app</groupId>\n";
-    fileContents += "\t<artifactId>" + projectConfigInfo.projectName + "</artifactId>\n";
+    fileContents += "\t<artifactId>" + projectConfigurations.projectName + "</artifactId>\n";
     fileContents += "\t<version>1.0</version>\n";
     fileContents += "\n";
     fileContents += "\t<dependencies>\n";
 
-    writeTo(projectConfigInfo.pomFilePath, false, fileContents);
+    writeTo(projectConfigurations.pomFilePath, false, fileContents);
 }
 
 void addCoreDependencyToPom() {
@@ -43,7 +44,7 @@ void addCoreDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of CORE dependency -->\n";
 
-    writeTo(projectConfigInfo.pomFilePath, true, fileContents);
+    writeTo(projectConfigurations.pomFilePath, true, fileContents);
 }
 
 void addSecurityDependencyToPom() {
@@ -72,7 +73,7 @@ void addSecurityDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of SECURITY dependency -->\n";
 
-    writeTo(projectConfigInfo.pomFilePath, true, fileContents);
+    writeTo(projectConfigurations.pomFilePath, true, fileContents);
 }
 
 void addWebDependencyToPom() {
@@ -86,7 +87,7 @@ void addWebDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of WEB dependency -->\n";
 
-    writeTo(projectConfigInfo.pomFilePath, true, fileContents);
+    writeTo(projectConfigurations.pomFilePath, true, fileContents);
 }
 
 void addDbDependencyToPom() {
@@ -104,7 +105,7 @@ void addDbDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of DB dependency -->\n";
 
-    writeTo(projectConfigInfo.pomFilePath, true, fileContents);
+    writeTo(projectConfigurations.pomFilePath, true, fileContents);
 }
 
 void addMessagingDependencyToPom() {
@@ -122,7 +123,7 @@ void addMessagingDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of MESSAGING dependency -->\n";
 
-    writeTo(projectConfigInfo.pomFilePath, true, fileContents);
+    writeTo(projectConfigurations.pomFilePath, true, fileContents);
 }
 
 void generatePomEOF() {
@@ -150,7 +151,7 @@ void generatePomEOF() {
     fileContents += "\n";
     fileContents += "</project>\n";
 
-    writeTo(projectConfigInfo.pomFilePath, true, fileContents);
+    writeTo(projectConfigurations.pomFilePath, true, fileContents);
 }
 
 #endif

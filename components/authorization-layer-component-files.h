@@ -2,17 +2,18 @@
 #define AUTHORIZATION_LAYER_FILES_H
 
 #include <string>
-#include "../utils/configs.h"
+#include "../launcher/configurations.h"
 
 using namespace std;
 
+
 /*
 - Path of "UserService.java"
-  - `project-name` > src > main > java > com > app > domain > UserService.java
+  - `project-name` > src > main > java > app > domain > UserService.java
 */
 void generateUserService() {
 
-    string fileContents = "package com.app.domain;\n";
+    string fileContents = "package app.domain;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.beans.factory.annotation.Autowired;\n";
     fileContents += "import org.springframework.security.core.userdetails.UserDetails;\n";
@@ -20,9 +21,9 @@ void generateUserService() {
     fileContents += "import org.springframework.security.core.userdetails.UsernameNotFoundException;\n";
     fileContents += "import org.springframework.stereotype.Service;\n";
     fileContents += "\n";
-    fileContents += "import com.app.persistence.entities.SystemSecurityConfiguration;\n";
-    fileContents += "import com.app.persistence.repositories.SystemSecurityConfigurationRepository;\n";
-    fileContents += "import com.app.persistence.repositories.UserRepository;\n";
+    fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
+    fileContents += "import app.persistence.repositories.SystemSecurityConfigurationRepository;\n";
+    fileContents += "import app.persistence.repositories.UserRepository;\n";
     fileContents += "\n";
     fileContents += "@Service\n";
     fileContents += "public class UserService implements UserDetailsService {\n";
@@ -56,18 +57,18 @@ void generateUserService() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.userServiceFilePath, false, fileContents);
+    writeTo(projectConfigurations.userServiceFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
 - Path of "CustomGrantedAuthority.java"
-  - `project-name` > src > main > java > com > app > persistence > entities > CustomGrantedAuthority.java
+  - `project-name` > src > main > java > app > persistence > entities > CustomGrantedAuthority.java
 */
 void generateCustomGrantedAuthorityEntity() {
 
-    string fileContents = "package com.app.persistence.entities;\n";
+    string fileContents = "package app.persistence.entities;\n";
     fileContents += "\n";
     fileContents += "import javax.persistence.Entity;\n";
     fileContents += "import javax.persistence.GeneratedValue;\n";
@@ -148,16 +149,16 @@ void generateCustomGrantedAuthorityEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.customGrantedAuthorityEntityFilePath, false, fileContents);
+    writeTo(projectConfigurations.customGrantedAuthorityEntityFilePath, false, fileContents);
 }
 
 /*
 - Path of "ScreenType.java"
-  - `project-name` > src > main > java > com > app > persistence > entities > ScreenType.java
+  - `project-name` > src > main > java > app > persistence > entities > ScreenType.java
 */
 void generateScreenTypeEntity() {
 
-    string fileContents = "package com.app.persistence.entities;\n";
+    string fileContents = "package app.persistence.entities;\n";
     fileContents += "\n";
     fileContents += "import javax.persistence.Entity;\n";
     fileContents += "import javax.persistence.GeneratedValue;\n";
@@ -215,16 +216,16 @@ void generateScreenTypeEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.screenTypeEntityFilePath, false, fileContents);
+    writeTo(projectConfigurations.screenTypeEntityFilePath, false, fileContents);
 }
 
 /*
 - Path of "SystemActor.java"
-  - `project-name` > src > main > java > com > app > persistence > entities > SystemActor.java
+  - `project-name` > src > main > java > app > persistence > entities > SystemActor.java
 */
 void generateSystemActorEntity() {
 
-    string fileContents = "package com.app.persistence.entities;\n";
+    string fileContents = "package app.persistence.entities;\n";
     fileContents += "\n";
     fileContents += "import java.util.List;\n";
     fileContents += "\n";
@@ -296,16 +297,16 @@ void generateSystemActorEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.systemActorEntityFilePath, false, fileContents);
+    writeTo(projectConfigurations.systemActorEntityFilePath, false, fileContents);
 }
 
 /*
 - Path of "SystemSecurityConfiguration.java"
-  - `project-name` > src > main > java > com > app > persistence > entities > SystemSecurityConfiguration.java
+  - `project-name` > src > main > java > app > persistence > entities > SystemSecurityConfiguration.java
 */
 void generateSystemSecurityConfigurationEntity() {
 
-    string fileContents = "package com.app.persistence.entities;\n";
+    string fileContents = "package app.persistence.entities;\n";
     fileContents += "\n";
     fileContents += "import javax.persistence.Column;\n";
     fileContents += "import javax.persistence.Entity;\n";
@@ -379,16 +380,16 @@ void generateSystemSecurityConfigurationEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.systemSecurityConfigurationEntityFilePath, false, fileContents);
+    writeTo(projectConfigurations.systemSecurityConfigurationEntityFilePath, false, fileContents);
 }
 
 /*
 - Path of "UiScreen.java"
-  - `project-name` > src > main > java > com > app > persistence > entities > UiScreen.java
+  - `project-name` > src > main > java > app > persistence > entities > UiScreen.java
 */
 void generateUiScreenEntity() {
 
-    string fileContents = "package com.app.persistence.entities;\n";
+    string fileContents = "package app.persistence.entities;\n";
     fileContents += "\n";
     fileContents += "import javax.persistence.Column;\n";
     fileContents += "import javax.persistence.Entity;\n";
@@ -462,16 +463,16 @@ void generateUiScreenEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.uiScreenEntityFilePath, false, fileContents);
+    writeTo(projectConfigurations.uiScreenEntityFilePath, false, fileContents);
 }
 
 /*
 - Path of "User.java"
-  - `project-name` > src > main > java > com > app > persistence > entities > User.java
+  - `project-name` > src > main > java > app > persistence > entities > User.java
 */
 void generateUserEntity() {
 
-    string fileContents = "package com.app.persistence.entities;\n";
+    string fileContents = "package app.persistence.entities;\n";
     fileContents += "\n";
     fileContents += "import java.util.Collection;\n";
     fileContents += "\n";
@@ -635,44 +636,44 @@ void generateUserEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.userEntityFilePath, false, fileContents);
+    writeTo(projectConfigurations.userEntityFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
 - Path of "SystemSecurityConfigurationRepository.java"
-  - `project-name` > src > main > java > com > app > persistence > repositories > SystemSecurityConfigurationRepository.java
+  - `project-name` > src > main > java > app > persistence > repositories > SystemSecurityConfigurationRepository.java
 */
 void generateSystemSecurityConfigurationRepository() {
 
-    string fileContents = "package com.app.persistence.repositories;\n";
+    string fileContents = "package app.persistence.repositories;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.data.jpa.repository.JpaRepository;\n";
     fileContents += "import org.springframework.stereotype.Repository;\n";
     fileContents += "\n";
-    fileContents += "import com.app.persistence.entities.SystemSecurityConfiguration;\n";
+    fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
     fileContents += "\n";
     fileContents += "@Repository\n";
     fileContents += "public interface SystemSecurityConfigurationRepository extends JpaRepository<SystemSecurityConfiguration, Integer> {\n";
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.systemSecurityConfigurationRepositoryFilePath, false, fileContents);
+    writeTo(projectConfigurations.systemSecurityConfigurationRepositoryFilePath, false, fileContents);
 }
 
 /*
 - Path of "UserRepository.java"
-  - `project-name` > src > main > java > com > app > persistence > repositories > UserRepository.java
+  - `project-name` > src > main > java > app > persistence > repositories > UserRepository.java
 */
 void generateUserRepository() {
 
-    string fileContents = "package com.app.persistence.repositories;\n";
+    string fileContents = "package app.persistence.repositories;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.data.jpa.repository.JpaRepository;\n";
     fileContents += "import org.springframework.stereotype.Repository;\n";
     fileContents += "\n";
-    fileContents += "import com.app.persistence.entities.User;\n";
+    fileContents += "import app.persistence.entities.User;\n";
     fileContents += "\n";
     fileContents += "@Repository\n";
     fileContents += "public interface UserRepository extends JpaRepository<User, Integer> {\n";
@@ -681,18 +682,18 @@ void generateUserRepository() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.userRepositoryFilePath, false, fileContents);
+    writeTo(projectConfigurations.userRepositoryFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
 - Path of "CorsFilter.java"
-  - `project-name` > src > main > java > com > app > infrastructure > configs > security > CorsFilter.java
+  - `project-name` > src > main > java > app > infrastructure > configurations > security > CorsFilter.java
 */
 void generateCorsFilter() {
 
-    string fileContents = "package com.app.infrastructure.configs.security;\n";
+    string fileContents = "package app.infrastructure.configurations.security;\n";
     fileContents += "\n";
     fileContents += "import java.io.IOException;\n";
     fileContents += "\n";
@@ -722,16 +723,16 @@ void generateCorsFilter() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.corsFilterFilePath, false, fileContents);
+    writeTo(projectConfigurations.corsFilterFilePath, false, fileContents);
 }
 
 /*
 - Path of "JwtAuthorizationFilter.java"
-  - `project-name` > src > main > java > com > app > infrastructure > configs > security > JwtAuthorizationFilter.java
+  - `project-name` > src > main > java > app > infrastructure > configurations > security > JwtAuthorizationFilter.java
 */
 void generateJwtAuthorizationFilter() {
 
-    string fileContents = "package com.app.infrastructure.configs.security;\n";
+    string fileContents = "package app.infrastructure.configurations.security;\n";
     fileContents += "\n";
     fileContents += "import java.io.IOException;\n";
     fileContents += "import java.util.ArrayList;\n";
@@ -748,7 +749,7 @@ void generateJwtAuthorizationFilter() {
     fileContents += "import org.springframework.security.core.context.SecurityContextHolder;\n";
     fileContents += "import org.springframework.web.filter.OncePerRequestFilter;\n";
     fileContents += "\n";
-    fileContents += "import com.app.persistence.entities.SystemSecurityConfiguration;\n";
+    fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
     fileContents += "\n";
     fileContents += "import io.jsonwebtoken.Claims;\n";
     fileContents += "import io.jsonwebtoken.Jws;\n";
@@ -796,16 +797,16 @@ void generateJwtAuthorizationFilter() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.jwtAuthorizationFilterFilePath, false, fileContents);
+    writeTo(projectConfigurations.jwtAuthorizationFilterFilePath, false, fileContents);
 }
 
 /*
 - Path of "SecurityConfig.java"
-  - `project-name` > src > main > java > com > app > infrastructure > configs > security > SecurityConfig.java
+  - `project-name` > src > main > java > app > infrastructure > configurations > security > SecurityConfigurations.java
 */
-void generateSecurityConfig() {
+void generateSecurityConfigurations() {
 
-    string fileContents = "package com.app.infrastructure.configs.security;\n";
+    string fileContents = "package app.infrastructure.configurations.security;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.beans.factory.annotation.Autowired;\n";
     fileContents += "import org.springframework.context.annotation.Bean;\n";
@@ -818,12 +819,12 @@ void generateSecurityConfig() {
     fileContents += "import org.springframework.security.crypto.password.PasswordEncoder;\n";
     fileContents += "import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;\n";
     fileContents += "\n";
-    fileContents += "import com.app.domain.UserService;\n";
-    fileContents += "import com.app.persistence.entities.SystemSecurityConfiguration;\n";
+    fileContents += "import app.domain.UserService;\n";
+    fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
     fileContents += "\n";
     fileContents += "@Configuration\n";
     fileContents += "@EnableWebSecurity\n";
-    fileContents += "public class SecurityConfig extends WebSecurityConfigurerAdapter {\n";
+    fileContents += "public class SecurityConfigurations extends WebSecurityConfigurerAdapter {\n";
     fileContents += "\n";
     fileContents += "\t@Autowired\n";
     fileContents += "\tprivate UserService userService;\n";
@@ -856,7 +857,7 @@ void generateSecurityConfig() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.securityConfigsFilePath, false, fileContents);
+    writeTo(projectConfigurations.securityConfigurationsFilePath, false, fileContents);
 }
 
 #endif

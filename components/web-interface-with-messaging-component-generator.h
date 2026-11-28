@@ -2,15 +2,16 @@
 #define WEB_INTERFACE_WITH_MESSAGING_COMPONENT_H
 
 #include <iostream>
-#include "../utils/configs.h"
-#include "../utils/utils.h"
-#include "web-interface.h"
+#include "../launcher/configurations.h"
+#include "../launcher/utilities.h"
+#include "web-interface-component-generator.h"
 #include "web-interface-with-messaging-component-files.h"
 
 using namespace std;
 
+
 /*
-  - `project-name` > src > main > java > com > app > domain >
+  - `project-name` > src > main > java > app > domain >
        UserService.java that belongs to authorization-layer
        messaging >
          consumers >
@@ -23,26 +24,26 @@ void generateDomainLayerWithMessaging() {
     generateDomainLayer();
 
     // START generating the messaging section
-    mkdirInProjectLayout(projectConfigInfo.messagingDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.messagingDirectoryPath);
 
-    mkdirInProjectLayout(projectConfigInfo.consumersDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.consumersDirectoryPath);
     generateSampleMessageListener();
 
-    mkdirInProjectLayout(projectConfigInfo.producersDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.producersDirectoryPath);
     generateSampleProducer();
 }
 
 /* *********************************************************************************************** */
 
 /*
-  - `project-name` > src > main > java > com > app > infrastructure >
-       configs >
+  - `project-name` > src > main > java > app > infrastructure >
+       configurations >
          security >
            CorsFilter.java
            JwtAuthorizationFilter.java
-           SecurityConfig.java
+           SecurityConfigurations.java
          messaging >
-           JmsConfig.java
+           JmsConfigurations.java
 
 Take a copy from "business-component-1"
 */
@@ -50,8 +51,8 @@ void generateInfrastructureLayerWithMessaging() {
 
     generateInfrastructureLayer();
 
-    mkdirInProjectLayout(projectConfigInfo.messagingConfigsDirectoryPath);
-    generateJmsConfig();
+    mkdirInProjectLayout(projectConfigurations.messagingConfigurationsDirectoryPath);
+    generateJmsConfigurations();
 }
 
 /* *********************************************************************************************** */
@@ -59,7 +60,7 @@ void generateInfrastructureLayerWithMessaging() {
 
 void generateWebInterfaceComponentWithMessaging() {
 
-    cout << "  > app layers of web-interface-with-messaging component:" << endl;
+    cout << "  > application layers:" << endl;
 
     generateWebLayer();
     generateDomainLayerWithMessaging();

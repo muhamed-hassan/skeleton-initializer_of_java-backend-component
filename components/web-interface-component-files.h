@@ -2,20 +2,21 @@
 #define WEB_INTERFACE_FILES_H
 
 #include <string>
-#include "authorization-layer-files.h"
+#include "authorization-layer-component-files.h"
 
 using namespace std;
 
+
 /*
 - Path of "SampleController"
-  - `project-name` > src > main > java > com > app > web > controllers > SampleController
+  - `project-name` > src > main > java > app > web > controllers > SampleController
 */
 void generateSampleController() {
 
     string fileContents = "// ABSTRACT EXAMPLE\n";
     fileContents += "\n";
     fileContents += "/*\n";
-    fileContents += "package com.app.web.controllers;\n";
+    fileContents += "package app.web.controllers;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.beans.factory.annotation.Autowired;\n";
     fileContents += "import org.springframework.http.HttpStatus;\n";
@@ -26,7 +27,7 @@ void generateSampleController() {
     fileContents += "import org.springframework.web.bind.annotation.RequestMethod;\n";
     fileContents += "import org.springframework.web.bind.annotation.RestController;\n";
     fileContents += "\n";
-    fileContents += "import com.app.web.validators.SampleValidator;\n";
+    fileContents += "import app.web.validators.SampleValidator;\n";
     fileContents += "\n";
     fileContents += "@RestController\n";
     fileContents += "@RequestMapping(\"PLURAL-NAME-OF-THE-RESOURCE-THAT-SHOULD-BE-HANDLED-BY-THIS-CONTROLLER\")\n";
@@ -69,19 +70,19 @@ void generateSampleController() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigInfo.sampleControllerFilePath, false, fileContents);
+    writeTo(projectConfigurations.sampleControllerFilePath, false, fileContents);
 }
 
 /*
 - Path of "SampleRestErrorHandler"
-  - `project-name` > src > main > java > com > app > web > error_handler > SampleRestErrorHandler
+  - `project-name` > src > main > java > app > web > error_handler > SampleRestErrorHandler
 */
 void generateSampleRestErrorHandler() {
 
     string fileContents = "// ABSTRACT EXAMPLE\n";
     fileContents += "\n";
     fileContents += "/*\n";
-    fileContents += "package com.app.web.error_handler;\n";
+    fileContents += "package app.web.error_handler;\n";
     fileContents += "\n";
     fileContents += "import java.util.HashMap;\n";
     fileContents += "import java.util.Map;\n";
@@ -126,12 +127,12 @@ void generateSampleRestErrorHandler() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigInfo.restErrorHandlerFilePath, false, fileContents);
+    writeTo(projectConfigurations.restErrorHandlerFilePath, false, fileContents);
 }
 
 /*
 - Path of "SampleException"
-  - `project-name` > src > main > java > com > app > web > error_handler > exceptions > SampleException
+  - `project-name` > src > main > java > app > web > error_handler > exceptions > SampleException
 */
 void generateSampleException() {
 
@@ -139,7 +140,7 @@ void generateSampleException() {
     fileContents += "// You can follow this pattern to make your own custom exception type as below to be handled later via RestErrorHandler class\n";
     fileContents += "// You shall throw it in business-logic layer (domain package) on certain use cases based on the business need\n";
     fileContents += "/*\n";
-    fileContents += "package com.app.web.error_handler.exceptions;\n";
+    fileContents += "package app.web.error_handler.exceptions;\n";
     fileContents += "\n";
     fileContents += "public class SampleException extends RuntimeException {\n";
     fileContents += "\n";
@@ -150,12 +151,12 @@ void generateSampleException() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigInfo.sampleExceptionFilePath, false, fileContents);
+    writeTo(projectConfigurations.sampleExceptionFilePath, false, fileContents);
 }
 
 /*
 - Path of "SampleValidator"
-  - `project-name` > src > main > java > com > app > web > validators > SampleValidator
+  - `project-name` > src > main > java > app > web > validators > SampleValidator
 */
 void generateSampleValidator() {
 
@@ -163,7 +164,7 @@ void generateSampleValidator() {
     fileContents += "// Based on your design, you can have multiple validators with different names based on the context\n";
     fileContents += "\n";
     fileContents += "/*\n";
-    fileContents += "package com.app.web.validators;\n";
+    fileContents += "package app.web.validators;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.stereotype.Component;\n";
     fileContents += "\n";
@@ -188,13 +189,13 @@ void generateSampleValidator() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigInfo.sampleValidatorFilePath, false, fileContents);
+    writeTo(projectConfigurations.sampleValidatorFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
-  - `project-name` > src > main > java > com > app > persistence >
+  - `project-name` > src > main > java > app > persistence >
        entities (add entities that belongs to authorization-layer from business-component-1)
 */
 void generateEntitiesOfAuthorizationLayer() {
@@ -208,7 +209,7 @@ void generateEntitiesOfAuthorizationLayer() {
 }
 
 /*
-  - `project-name` > src > main > java > com > app > persistence >
+  - `project-name` > src > main > java > app > persistence >
        repositories (add repositories that belongs to authorization-layer from business-component-1)
 */
 void generateRepositoriesOfAuthorizationLayer() {
@@ -218,18 +219,18 @@ void generateRepositoriesOfAuthorizationLayer() {
 }
 
 /*
-  - `project-name` > src > main > java > com > app > infrastructure >
-       configs >
+  - `project-name` > src > main > java > app > infrastructure >
+       configurations >
          security >
            CorsFilter.java
            JwtAuthorizationFilter.java
-           SecurityConfig.java
+           SecurityConfigurations.java
 */
 void generateSecurityConfigurationsOfBusinessComponent() {
 
     generateCorsFilter();
     generateJwtAuthorizationFilter();
-    generateSecurityConfig();
+    generateSecurityConfigurations();
 }
 
 #endif

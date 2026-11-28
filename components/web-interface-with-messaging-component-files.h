@@ -2,18 +2,19 @@
 #define WEB_INTERFACE_WITH_MESSAGING_COMPONENT_FILES_H
 
 #include <string>
-#include "../utils/configs.h"
+#include "../launcher/configurations.h"
 
 using namespace std;
 
+
 /*
-  - `project-name` > src > main > java > com > app > domain > messaging > consumers > SampleMessageListener
+  - `project-name` > src > main > java > app > domain > messaging > consumers > SampleMessageListener
 */
 void generateSampleMessageListener() {
 
     string fileContents = "// ABSTRACT EXAMPLE\n";
     fileContents += "/*\n";
-    fileContents += "package com.app.domain.messaging.consumers;\n";
+    fileContents += "package app.domain.messaging.consumers;\n";
     fileContents += "\n";
     fileContents += "import javax.jms.JMSException;\n";
     fileContents += "import javax.jms.Message;\n";
@@ -41,17 +42,17 @@ void generateSampleMessageListener() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigInfo.sampleMessageListenerFilePath, false, fileContents);
+    writeTo(projectConfigurations.sampleMessageListenerFilePath, false, fileContents);
 }
 
 /*
-  - `project-name` > src > main > java > com > app > domain > messaging > producers > SampleProducer
+  - `project-name` > src > main > java > app > domain > messaging > producers > SampleProducer
 */
 void generateSampleProducer() {
 
     string fileContents = "// ABSTRACT EXAMPLE\n";
     fileContents += "/*\n";
-    fileContents += "package com.app.domain.messaging.producers;\n";
+    fileContents += "package app.domain.messaging.producers;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.beans.factory.annotation.Autowired;\n";
     fileContents += "import org.springframework.jms.core.JmsTemplate;\n";
@@ -78,18 +79,18 @@ void generateSampleProducer() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigInfo.sampleProducerFilePath, false, fileContents);
+    writeTo(projectConfigurations.sampleProducerFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
-- Path of "JmsConfig.java"
-  - `project-name` > src > main > java > com > app > infrastructure > configs > messaging > JmsConfig.java
+- Path of "JmsConfigurations.java"
+  - `project-name` > src > main > java > app > infrastructure > configurations > messaging > JmsConfigurations.java
 */
-void generateJmsConfig() {
+void generateJmsConfigurations() {
 
-    string fileContents = "package com.app.infrastructure.configs.messaging;\n";
+    string fileContents = "package app.infrastructure.configurations.messaging;\n";
     fileContents += "\n";
     fileContents += "import javax.jms.ConnectionFactory;\n";
     fileContents += "\n";
@@ -101,7 +102,7 @@ void generateJmsConfig() {
     fileContents += "import org.springframework.jms.listener.DefaultMessageListenerContainer;\n";
     fileContents += "\n";
     fileContents += "@Configuration\n";
-    fileContents += "public class JmsConfig {\n";
+    fileContents += "public class JmsConfigurations {\n";
     fileContents += "\n";
     fileContents += "\t// Inject the value of the used queue here\n";
     fileContents += "\t// \"jms.activemq.queue\" property is written into application.properties\n";
@@ -171,7 +172,7 @@ void generateJmsConfig() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.jmsConfigsFilePath, false, fileContents);
+    writeTo(projectConfigurations.jmsConfigurationsFilePath, false, fileContents);
 }
 
 #endif

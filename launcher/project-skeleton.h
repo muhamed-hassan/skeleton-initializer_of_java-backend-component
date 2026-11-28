@@ -4,29 +4,31 @@
 #include <iostream>
 #include <string>
 #include <set>
-#include "../utils/configs.h"
-#include "../utils/utils.h"
-#include "../components/pom-segments.h"
+#include "../launcher/configurations.h"
+#include "../launcher/utilities.h"
+#include "../components/pom-generator.h"
+#include "../components/web-interface-component-generator.h"
+#include "../components/web-interface-with-messaging-component-generator.h"
 
 using namespace std;
+
 
 /*
 - folder layout of the project that will be generated:
   - `project-name` > src > main >
-    java > com > app
-    resources
+        java > app
+        resources
 */
 void generateProjectLayout() {
 
-    cout << "> Generating project layout:" << endl;
+    cout << "\n> Generating project layout:" << endl;
 
-    mkdirInProjectLayout(projectConfigInfo.projectDirectoryPath);
-    mkdirInProjectLayout(projectConfigInfo.srcDirectoryPath);
-    mkdirInProjectLayout(projectConfigInfo.mainDirectoryPath);
-    mkdirInProjectLayout(projectConfigInfo.javaDirectoryPath);
-    mkdirInProjectLayout(projectConfigInfo.comDirectoryPath);
-    mkdirInProjectLayout(projectConfigInfo.appDirectoryPath);
-    mkdirInProjectLayout(projectConfigInfo.resourcesDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.projectDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.srcDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.mainDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.javaDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.appDirectoryPath);
+    mkdirInProjectLayout(projectConfigurations.resourcesDirectoryPath);
 }
 
 /* *********************************************************************************************** */
@@ -49,20 +51,20 @@ void generateGitRepositoryStarter() {
     fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
     fileContents += "\tgit push -u origin master\n";
 
-    writeTo(projectConfigInfo.gitRepositoryStarterFilePath, false, fileContents);
+    writeTo(projectConfigurations.gitRepositoryStarterFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
 - Path of "Launcher.java"
-  - `project-name` > src > main > java > com > app > Launcher.java
+  - `project-name` > src > main > java > app > Launcher.java
 */
 void generateAppEntryPoint() {
 
     cout << "  > app-entry-point" << endl;
 
-    string fileContents = "package com.app;\n";
+    string fileContents = "package app;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.boot.SpringApplication;\n";
     fileContents += "import org.springframework.boot.autoconfigure.EnableAutoConfiguration;\n";
@@ -79,7 +81,7 @@ void generateAppEntryPoint() {
     fileContents += "\t}\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigInfo.appEntryPointFilePath, false, fileContents);
+    writeTo(projectConfigurations.appEntryPointFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -98,7 +100,7 @@ void generateGitignore() {
     fileContents += ".project\n";
     fileContents += ".settings\n";
 
-    writeTo(projectConfigInfo.gitignoreFilePath, false, fileContents);
+    writeTo(projectConfigurations.gitignoreFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -113,7 +115,7 @@ void generateReadme() {
 
     string fileContents = "TODO upon need";
 
-    writeTo(projectConfigInfo.readmeFilePath, false, fileContents);
+    writeTo(projectConfigurations.readmeFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -174,7 +176,7 @@ void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigu
     string fileContentsOfTestingProfilePropertiesFile = "";
     string fileContentsOfProductionProfilePropertiesFile = "";
 
-    fileContentsOfCommonPropertiesFile += "# add common app configs here that will be shared later between the 3 profiles of local, testing and production\n";
+    fileContentsOfCommonPropertiesFile += "# add common app configurations here that will be shared later between the 3 profiles of local, testing and production\n";
 
     for (set<ProfilingConfigurations>::iterator cursor = profilingConfigurations.begin(); cursor != profilingConfigurations.end(); cursor++) {
 
@@ -183,24 +185,24 @@ void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigu
             case DATA_BASE:
                 cout << "    > add db configurations to application.properties" << endl;
                 fileContentsOfCommonPropertiesFile += "\n";
-                fileContentsOfCommonPropertiesFile += "# DB connection configs: [Uncomment below configs upon need]\n";
+                fileContentsOfCommonPropertiesFile += "# DB connection configurations: [Uncomment below configurations upon need]\n";
                 fileContentsOfCommonPropertiesFile += "# spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect\n";
                 fileContentsOfCommonPropertiesFile += "# spring.datasource.driverClassName=com.mysql.jdbc.Driver\n";
 
                 cout << "    > add db configurations to application-local.properties" << endl;
-                fileContentsOfLocalProfilePropertiesFile += "# DB connection configs: [Uncomment and adjust below configs upon need]\n";
+                fileContentsOfLocalProfilePropertiesFile += "# DB connection configurations: [Uncomment and adjust below configurations upon need]\n";
                 fileContentsOfLocalProfilePropertiesFile += "# spring.datasource.url=jdbc:mysql://localhost:3306/<SCHEMA-NAME>\n";
                 fileContentsOfLocalProfilePropertiesFile += "# spring.datasource.username=<USERNAME>\n";
                 fileContentsOfLocalProfilePropertiesFile += "# spring.datasource.password=<PASSWORD>\n";
 
                 cout << "    > add db configurations to application-testing.properties" << endl;
-                fileContentsOfTestingProfilePropertiesFile += "# DB connection configs: [Uncomment and adjust below configs upon need]\n";
+                fileContentsOfTestingProfilePropertiesFile += "# DB connection configurations: [Uncomment and adjust below configurations upon need]\n";
                 fileContentsOfTestingProfilePropertiesFile += "# spring.datasource.url=jdbc:mysql://<DNS-OF-DB>/<SCHEMA-NAME>\n";
                 fileContentsOfTestingProfilePropertiesFile += "# spring.datasource.username=<USERNAME>\n";
                 fileContentsOfTestingProfilePropertiesFile += "# spring.datasource.password=<PASSWORD>\n";
 
                 cout << "    > add db configurations to application-production.properties" << endl;
-                fileContentsOfProductionProfilePropertiesFile += "# DB connection configs: [Uncomment and adjust below configs upon need]\n";
+                fileContentsOfProductionProfilePropertiesFile += "# DB connection configurations: [Uncomment and adjust below configurations upon need]\n";
                 fileContentsOfProductionProfilePropertiesFile += "# spring.datasource.url=jdbc:mysql://<DNS-OF-DB>/<SCHEMA-NAME>\n";
                 fileContentsOfProductionProfilePropertiesFile += "# spring.datasource.username=<USERNAME>\n";
                 fileContentsOfProductionProfilePropertiesFile += "# spring.datasource.password=<PASSWORD>\n";
@@ -209,27 +211,27 @@ void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigu
             case MESSAGE_BROKER:
                 cout << "    > add mb configurations to application.properties" << endl;
                 fileContentsOfCommonPropertiesFile += "\n";
-                fileContentsOfCommonPropertiesFile += "# MB connection configs: [Uncomment below configs upon need]\n";
+                fileContentsOfCommonPropertiesFile += "# MB connection configurations: [Uncomment below configurations upon need]\n";
                 fileContentsOfCommonPropertiesFile += "# 1 APP is made for 1 QUEUE\n";
                 fileContentsOfCommonPropertiesFile += "# jms.activemq.queue=<QUEUE-NAME>\n";
 
                 cout << "    > add mb configurations to application-local.properties" << endl;
                 fileContentsOfLocalProfilePropertiesFile += "\n";
-                fileContentsOfLocalProfilePropertiesFile += "# MB connection configs: [Uncomment and adjust below configs upon need]\n";
+                fileContentsOfLocalProfilePropertiesFile += "# MB connection configurations: [Uncomment and adjust below configurations upon need]\n";
                 fileContentsOfLocalProfilePropertiesFile += "# spring.activemq.broker-url=tcp://localhost:61616\n";
                 fileContentsOfLocalProfilePropertiesFile += "# spring.activemq.user=<USERNAME>\n";
                 fileContentsOfLocalProfilePropertiesFile += "# spring.activemq.password=<PASSWORD>\n";
 
                 cout << "    > add mb configurations to application-testing.properties" << endl;
                 fileContentsOfTestingProfilePropertiesFile += "\n";
-                fileContentsOfTestingProfilePropertiesFile += "# MB connection configs: [Uncomment and adjust below configs upon need]\n";
+                fileContentsOfTestingProfilePropertiesFile += "# MB connection configurations: [Uncomment and adjust below configurations upon need]\n";
                 fileContentsOfTestingProfilePropertiesFile += "# spring.activemq.broker-url=tcp://<DNS-OF-MB>\n";
                 fileContentsOfTestingProfilePropertiesFile += "# spring.activemq.user=<USERNAME>\n";
                 fileContentsOfTestingProfilePropertiesFile += "# spring.activemq.password=<PASSWORD>\n";
 
                 cout << "    > add mb configurations to application-production.properties" << endl;
                 fileContentsOfProductionProfilePropertiesFile += "\n";
-                fileContentsOfProductionProfilePropertiesFile += "# MB connection configs: [Uncomment and adjust below configs upon need]\n";
+                fileContentsOfProductionProfilePropertiesFile += "# MB connection configurations: [Uncomment and adjust below configurations upon need]\n";
                 fileContentsOfProductionProfilePropertiesFile += "# spring.activemq.broker-url=tcp://<DNS-OF-MB>\n";
                 fileContentsOfProductionProfilePropertiesFile += "# spring.activemq.user=<USERNAME>\n";
                 fileContentsOfProductionProfilePropertiesFile += "# spring.activemq.password=<PASSWORD>\n";
@@ -237,10 +239,87 @@ void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigu
         }
     }
 
-    writeTo(projectConfigInfo.commonPropertiesFilePath, false, fileContentsOfCommonPropertiesFile);
-    writeTo(projectConfigInfo.localProfilePropertiesFilePath, false, fileContentsOfLocalProfilePropertiesFile);
-    writeTo(projectConfigInfo.testingProfilePropertiesFilePath, false, fileContentsOfTestingProfilePropertiesFile);
-    writeTo(projectConfigInfo.productionProfilePropertiesFilePath, false, fileContentsOfProductionProfilePropertiesFile);
+    writeTo(projectConfigurations.commonPropertiesFilePath, false, fileContentsOfCommonPropertiesFile);
+    writeTo(projectConfigurations.localProfilePropertiesFilePath, false, fileContentsOfLocalProfilePropertiesFile);
+    writeTo(projectConfigurations.testingProfilePropertiesFilePath, false, fileContentsOfTestingProfilePropertiesFile);
+    writeTo(projectConfigurations.productionProfilePropertiesFilePath, false, fileContentsOfProductionProfilePropertiesFile);
+}
+
+/* *********************************************************************************************** */
+
+void startComponentGeneration(string componentPurpose) {
+
+    generateProjectLayout();
+    generateGitRepositoryStarter();
+    generateGitignore();
+    generateReadme();
+    generateAppEntryPoint();
+
+    set<PomDependencies> componentDependencies = {CORE, DB};
+
+    set<ProfilingConfigurations> profilingConfigurations = {DATA_BASE};
+
+    if (componentPurpose.compare("web-interface") == 0) {
+
+        componentDependencies.insert(SECURITY);
+        componentDependencies.insert(WEB);
+        generatePom(componentDependencies);
+
+        generateApplicationProperties(profilingConfigurations);
+
+        generateWebInterfaceComponent();
+
+    } else if (componentPurpose.compare("web-interface-with-messaging") == 0) {
+
+        componentDependencies.insert(SECURITY);
+        componentDependencies.insert(WEB);
+        componentDependencies.insert(MESSAGING);
+        generatePom(componentDependencies);
+
+        profilingConfigurations.insert(MESSAGE_BROKER);
+        generateApplicationProperties(profilingConfigurations);
+
+        generateWebInterfaceComponentWithMessaging();
+
+    } else if (componentPurpose.compare("scheduled-jobs") == 0) {
+
+        generatePom(componentDependencies);
+
+        generateApplicationProperties(profilingConfigurations);
+
+        //generateScheduledJobsComponent();
+
+    } else if (componentPurpose.compare("scheduled-jobs-with-messaging") == 0) {
+
+        componentDependencies.insert(MESSAGING);
+        generatePom(componentDependencies);
+
+        profilingConfigurations.insert(MESSAGE_BROKER);
+        generateApplicationProperties(profilingConfigurations);
+
+        //generateScheduledJobsComponentWithMessaging();
+
+    } else if (componentPurpose.compare("authentication-component") == 0) {
+
+        componentDependencies.insert(SECURITY);
+        componentDependencies.insert(WEB);
+        generatePom(componentDependencies);
+
+        generateApplicationProperties(profilingConfigurations);
+
+        //generateAuthenticationComponent();
+
+    } else if (componentPurpose.compare("users-administration-component") == 0) {
+
+        componentDependencies.insert(SECURITY);
+        componentDependencies.insert(WEB);
+        generatePom(componentDependencies);
+
+        generateApplicationProperties(profilingConfigurations);
+
+        //generateUsersAdministrationComponent();
+    }
+
 }
 
 #endif

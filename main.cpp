@@ -1,10 +1,11 @@
 #include <iostream>
 #include <string>
-#include "./utils/utils.h"
-#include "./utils/configs.h"
-#include "./launcher/launcher.h"
+#include "./launcher/utilities.h"
+#include "./launcher/configurations.h"
+#include "./launcher/project-skeleton.h"
 
 using namespace std;
+
 
 int main(int argc, char *argv[]) {
 
@@ -13,7 +14,7 @@ int main(int argc, char *argv[]) {
         exit(-1);
     }
 
-    cout << "> Handling CMD arguments" << endl;
+    cout << "\n> Handling CMD arguments:" << endl;
     cout << "  > extraction" << endl;
 
     string componentPurpose = ((string) argv[1]).replace(0, 19, "");
@@ -22,7 +23,7 @@ int main(int argc, char *argv[]) {
 
     validateCmdArguments(componentPurpose, projectName);
 
-    initProjectConfigInfo(outputDirectory, projectName);
+    initProjectConfigurations(outputDirectory, projectName);
 
     startComponentGeneration(componentPurpose);
 
