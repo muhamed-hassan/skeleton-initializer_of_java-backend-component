@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include "./launcher/utilities.h"
-#include "./launcher/configurations.h"
+#include "./launcher/application-configurer.h"
 #include "./launcher/project-skeleton.h"
 
 using namespace std;
@@ -23,7 +23,7 @@ int main(int argc, char *argv[]) {
 
     validateCmdArguments(componentPurpose, projectName);
 
-    initProjectConfigurations(outputDirectory, projectName);
+    applicationConfigurer.initConfigurations(outputDirectory, projectName);
 
     startComponentGeneration(componentPurpose);
 

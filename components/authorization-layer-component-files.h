@@ -1,8 +1,8 @@
-#ifndef AUTHORIZATION_LAYER_FILES_H
-#define AUTHORIZATION_LAYER_FILES_H
+#ifndef AUTHORIZATION_LAYER_COMPONENT_FILES_H
+#define AUTHORIZATION_LAYER_COMPONENT_FILES_H
 
 #include <string>
-#include "../launcher/configurations.h"
+#include "../launcher/application-configurer.h"
 
 using namespace std;
 
@@ -57,7 +57,7 @@ void generateUserService() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.userServiceFilePath, false, fileContents);
+    writeTo(applicationConfigurer.userServiceFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -149,7 +149,7 @@ void generateCustomGrantedAuthorityEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.customGrantedAuthorityEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.customGrantedAuthorityEntityFilePath, false, fileContents);
 }
 
 /*
@@ -216,7 +216,7 @@ void generateScreenTypeEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.screenTypeEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.screenTypeEntityFilePath, false, fileContents);
 }
 
 /*
@@ -297,7 +297,7 @@ void generateSystemActorEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.systemActorEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.systemActorEntityFilePath, false, fileContents);
 }
 
 /*
@@ -380,7 +380,7 @@ void generateSystemSecurityConfigurationEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.systemSecurityConfigurationEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.systemSecurityConfigurationEntityFilePath, false, fileContents);
 }
 
 /*
@@ -463,7 +463,7 @@ void generateUiScreenEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.uiScreenEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.uiScreenEntityFilePath, false, fileContents);
 }
 
 /*
@@ -636,7 +636,7 @@ void generateUserEntity() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.userEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.userEntityFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -659,7 +659,7 @@ void generateSystemSecurityConfigurationRepository() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.systemSecurityConfigurationRepositoryFilePath, false, fileContents);
+    writeTo(applicationConfigurer.systemSecurityConfigurationRepositoryFilePath, false, fileContents);
 }
 
 /*
@@ -682,18 +682,18 @@ void generateUserRepository() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.userRepositoryFilePath, false, fileContents);
+    writeTo(applicationConfigurer.userRepositoryFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
 
 /*
 - Path of "CorsFilter.java"
-  - `project-name` > src > main > java > app > infrastructure > configurations > security > CorsFilter.java
+  - `project-name` > src > main > java > app > infrastructure > configurations > CorsFilter.java
 */
 void generateCorsFilter() {
 
-    string fileContents = "package app.infrastructure.configurations.security;\n";
+    string fileContents = "package app.infrastructure.configurations;\n";
     fileContents += "\n";
     fileContents += "import java.io.IOException;\n";
     fileContents += "\n";
@@ -723,8 +723,10 @@ void generateCorsFilter() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.corsFilterFilePath, false, fileContents);
+    writeTo(applicationConfigurer.corsFilterFilePath, false, fileContents);
 }
+
+/* *********************************************************************************************** */
 
 /*
 - Path of "JwtAuthorizationFilter.java"
@@ -797,11 +799,11 @@ void generateJwtAuthorizationFilter() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.jwtAuthorizationFilterFilePath, false, fileContents);
+    writeTo(applicationConfigurer.jwtAuthorizationFilterFilePath, false, fileContents);
 }
 
 /*
-- Path of "SecurityConfig.java"
+- Path of "SecurityConfigurations.java"
   - `project-name` > src > main > java > app > infrastructure > configurations > security > SecurityConfigurations.java
 */
 void generateSecurityConfigurations() {
@@ -857,7 +859,48 @@ void generateSecurityConfigurations() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.securityConfigurationsFilePath, false, fileContents);
+    writeTo(applicationConfigurer.securityConfigurationsFilePath, false, fileContents);
+}
+
+/* *********************************************************************************************** */
+
+/*
+  - `project-name` > src > main > java > app > persistence >
+       entities (add entities that belongs to authorization-layer from business-component-1)
+*/
+void generateEntitiesOfAuthorizationLayer() {
+
+    generateCustomGrantedAuthorityEntity();
+    generateScreenTypeEntity();
+    generateSystemActorEntity();
+    generateSystemSecurityConfigurationEntity();
+    generateUiScreenEntity();
+    generateUserEntity();
+}
+
+/*
+  - `project-name` > src > main > java > app > persistence >
+       repositories (add repositories that belongs to authorization-layer from business-component-1)
+*/
+void generateRepositoriesOfAuthorizationLayer() {
+
+    generateSystemSecurityConfigurationRepository();
+    generateUserRepository();
+}
+
+/* *********************************************************************************************** */
+
+/*
+  - `project-name` > src > main > java > app > infrastructure >
+       configurations >
+         security >
+           JwtAuthorizationFilter.java
+           SecurityConfigurations.java
+*/
+void generateSecurityConfigurationsOfBusinessComponent() {
+
+    generateJwtAuthorizationFilter();
+    generateSecurityConfigurations();
 }
 
 #endif

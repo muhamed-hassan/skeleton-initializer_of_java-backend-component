@@ -40,7 +40,7 @@
 			<Option target="&lt;{~None~}&gt;" />
 		</Unit>
 		<Unit filename="components/web-interface-with-messaging-component-generator.h" />
-		<Unit filename="launcher/configurations.h" />
+		<Unit filename="launcher/application-configurer.h" />
 		<Unit filename="launcher/project-skeleton.h" />
 		<Unit filename="launcher/utilities.h" />
 		<Unit filename="main.cpp" />

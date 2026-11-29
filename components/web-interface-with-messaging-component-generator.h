@@ -2,7 +2,7 @@
 #define WEB_INTERFACE_WITH_MESSAGING_COMPONENT_H
 
 #include <iostream>
-#include "../launcher/configurations.h"
+#include "../launcher/application-configurer.h"
 #include "../launcher/utilities.h"
 #include "web-interface-component-generator.h"
 #include "web-interface-with-messaging-component-files.h"
@@ -23,13 +23,12 @@ void generateDomainLayerWithMessaging() {
 
     generateDomainLayer();
 
-    // START generating the messaging section
-    mkdirInProjectLayout(projectConfigurations.messagingDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.messagingDirectoryPath);
 
-    mkdirInProjectLayout(projectConfigurations.consumersDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.consumersDirectoryPath);
     generateSampleMessageListener();
 
-    mkdirInProjectLayout(projectConfigurations.producersDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.producersDirectoryPath);
     generateSampleProducer();
 }
 
@@ -38,8 +37,8 @@ void generateDomainLayerWithMessaging() {
 /*
   - `project-name` > src > main > java > app > infrastructure >
        configurations >
+         CorsFilter.java
          security >
-           CorsFilter.java
            JwtAuthorizationFilter.java
            SecurityConfigurations.java
          messaging >
@@ -51,7 +50,7 @@ void generateInfrastructureLayerWithMessaging() {
 
     generateInfrastructureLayer();
 
-    mkdirInProjectLayout(projectConfigurations.messagingConfigurationsDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.messagingConfigurationsDirectoryPath);
     generateJmsConfigurations();
 }
 

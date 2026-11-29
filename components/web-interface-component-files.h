@@ -1,8 +1,9 @@
-#ifndef WEB_INTERFACE_FILES_H
-#define WEB_INTERFACE_FILES_H
+#ifndef WEB_INTERFACE_COMPONENT_FILES_H
+#define WEB_INTERFACE_COMPONENT_FILES_H
 
 #include <string>
 #include "authorization-layer-component-files.h"
+#include "../launcher/application-configurer.h"
 
 using namespace std;
 
@@ -27,7 +28,7 @@ void generateSampleController() {
     fileContents += "import org.springframework.web.bind.annotation.RequestMethod;\n";
     fileContents += "import org.springframework.web.bind.annotation.RestController;\n";
     fileContents += "\n";
-    fileContents += "import app.web.validators.SampleValidator;\n";
+    fileContents += "import app.web.controllers.validators.SampleValidator;\n";
     fileContents += "\n";
     fileContents += "@RestController\n";
     fileContents += "@RequestMapping(\"PLURAL-NAME-OF-THE-RESOURCE-THAT-SHOULD-BE-HANDLED-BY-THIS-CONTROLLER\")\n";
@@ -70,19 +71,19 @@ void generateSampleController() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigurations.sampleControllerFilePath, false, fileContents);
+    writeTo(applicationConfigurer.sampleControllerFilePath, false, fileContents);
 }
 
 /*
 - Path of "SampleRestErrorHandler"
-  - `project-name` > src > main > java > app > web > error_handler > SampleRestErrorHandler
+  - `project-name` > src > main > java > app > web > controllers > error_handler > SampleRestErrorHandler
 */
 void generateSampleRestErrorHandler() {
 
     string fileContents = "// ABSTRACT EXAMPLE\n";
     fileContents += "\n";
     fileContents += "/*\n";
-    fileContents += "package app.web.error_handler;\n";
+    fileContents += "package app.web.controllers.error_handler;\n";
     fileContents += "\n";
     fileContents += "import java.util.HashMap;\n";
     fileContents += "import java.util.Map;\n";
@@ -127,12 +128,12 @@ void generateSampleRestErrorHandler() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigurations.restErrorHandlerFilePath, false, fileContents);
+    writeTo(applicationConfigurer.restErrorHandlerFilePath, false, fileContents);
 }
 
 /*
 - Path of "SampleException"
-  - `project-name` > src > main > java > app > web > error_handler > exceptions > SampleException
+  - `project-name` > src > main > java > app > web > controllers > error_handler > SampleException
 */
 void generateSampleException() {
 
@@ -140,7 +141,7 @@ void generateSampleException() {
     fileContents += "// You can follow this pattern to make your own custom exception type as below to be handled later via RestErrorHandler class\n";
     fileContents += "// You shall throw it in business-logic layer (domain package) on certain use cases based on the business need\n";
     fileContents += "/*\n";
-    fileContents += "package app.web.error_handler.exceptions;\n";
+    fileContents += "package app.web.controllers.error_handler;\n";
     fileContents += "\n";
     fileContents += "public class SampleException extends RuntimeException {\n";
     fileContents += "\n";
@@ -151,12 +152,12 @@ void generateSampleException() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigurations.sampleExceptionFilePath, false, fileContents);
+    writeTo(applicationConfigurer.sampleExceptionFilePath, false, fileContents);
 }
 
 /*
 - Path of "SampleValidator"
-  - `project-name` > src > main > java > app > web > validators > SampleValidator
+  - `project-name` > src > main > java > app > web > controllers > validators > SampleValidator
 */
 void generateSampleValidator() {
 
@@ -164,7 +165,7 @@ void generateSampleValidator() {
     fileContents += "// Based on your design, you can have multiple validators with different names based on the context\n";
     fileContents += "\n";
     fileContents += "/*\n";
-    fileContents += "package app.web.validators;\n";
+    fileContents += "package app.web.controllers.validators;\n";
     fileContents += "\n";
     fileContents += "import org.springframework.stereotype.Component;\n";
     fileContents += "\n";
@@ -189,48 +190,16 @@ void generateSampleValidator() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigurations.sampleValidatorFilePath, false, fileContents);
+    writeTo(applicationConfigurer.sampleValidatorFilePath, false, fileContents);
 }
 
-/* *********************************************************************************************** */
-
+// TODO
 /*
-  - `project-name` > src > main > java > app > persistence >
-       entities (add entities that belongs to authorization-layer from business-component-1)
+- Path of "SampleTransformer"
+  - `project-name` > src > main > java > app > web > controllers > transformers > SampleTransformer
 */
-void generateEntitiesOfAuthorizationLayer() {
+void generateSampleTransformer() {
 
-    generateCustomGrantedAuthorityEntity();
-    generateScreenTypeEntity();
-    generateSystemActorEntity();
-    generateSystemSecurityConfigurationEntity();
-    generateUiScreenEntity();
-    generateUserEntity();
-}
-
-/*
-  - `project-name` > src > main > java > app > persistence >
-       repositories (add repositories that belongs to authorization-layer from business-component-1)
-*/
-void generateRepositoriesOfAuthorizationLayer() {
-
-    generateSystemSecurityConfigurationRepository();
-    generateUserRepository();
-}
-
-/*
-  - `project-name` > src > main > java > app > infrastructure >
-       configurations >
-         security >
-           CorsFilter.java
-           JwtAuthorizationFilter.java
-           SecurityConfigurations.java
-*/
-void generateSecurityConfigurationsOfBusinessComponent() {
-
-    generateCorsFilter();
-    generateJwtAuthorizationFilter();
-    generateSecurityConfigurations();
 }
 
 #endif

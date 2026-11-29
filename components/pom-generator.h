@@ -1,8 +1,9 @@
-#ifndef POM_SEGMENTS_H
-#define POM_SEGMENTS_H
+#ifndef POM_GENERATOR_H
+#define POM_GENERATOR_H
 
 #include <iostream>
 #include <string>
+#include "../launcher/application-configurer.h"
 
 using namespace std;
 
@@ -24,18 +25,18 @@ void generatePomBOF() {
     fileContents += "\t\t<version>1.0.0.RELEASE</version>\n";
     fileContents += "\t</parent>\n";
     fileContents += "\n";
-    fileContents += "\t<groupId>com.app</groupId>\n";
-    fileContents += "\t<artifactId>" + projectConfigurations.projectName + "</artifactId>\n";
+    fileContents += "\t<groupId>app</groupId>\n";
+    fileContents += "\t<artifactId>" + applicationConfigurer.projectName + "</artifactId>\n";
     fileContents += "\t<version>1.0</version>\n";
     fileContents += "\n";
     fileContents += "\t<dependencies>\n";
 
-    writeTo(projectConfigurations.pomFilePath, false, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, false, fileContents);
 }
 
-void addCoreDependencyToPom() {
+void addCoreDependency() {
 
-    cout << "        > core-dependency" << endl;
+    cout << "        > core" << endl;
 
     string fileContents = "\t\t<!-- BEGINNING of CORE dependency -->\n";
     fileContents += "\t\t<dependency>\n";
@@ -44,12 +45,12 @@ void addCoreDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of CORE dependency -->\n";
 
-    writeTo(projectConfigurations.pomFilePath, true, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
-void addSecurityDependencyToPom() {
+void addSecurityDependency() {
 
-    cout << "        > security-dependency" << endl;
+    cout << "        > security" << endl;
 
     string fileContents = "\t\t<!-- BEGINNING of SECURITY dependency -->\n";
     fileContents += "\t\t<dependency>\n";
@@ -73,12 +74,12 @@ void addSecurityDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of SECURITY dependency -->\n";
 
-    writeTo(projectConfigurations.pomFilePath, true, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
-void addWebDependencyToPom() {
+void addWebDependency() {
 
-    cout << "        > web-dependency" << endl;
+    cout << "        > web" << endl;
 
     string fileContents = "\t\t<!-- BEGINNING of WEB dependency -->\n";
     fileContents += "\t\t<dependency>\n";
@@ -87,12 +88,12 @@ void addWebDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of WEB dependency -->\n";
 
-    writeTo(projectConfigurations.pomFilePath, true, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
-void addDbDependencyToPom() {
+void addDbDependency() {
 
-    cout << "        > db-dependency" << endl;
+    cout << "        > db" << endl;
 
     string fileContents = "\t\t<!-- BEGINNING of DB dependency -->\n";
     fileContents += "\t\t<dependency>\n";
@@ -105,12 +106,12 @@ void addDbDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of DB dependency -->\n";
 
-    writeTo(projectConfigurations.pomFilePath, true, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
-void addMessagingDependencyToPom() {
+void addMessagingDependency() {
 
-    cout << "        > messaging-dependency" << endl;
+    cout << "        > messaging" << endl;
 
     string fileContents = "\t\t<!-- BEGINNING of MESSAGING dependency -->\n";
     fileContents += "\t\t<dependency>\n";
@@ -123,7 +124,7 @@ void addMessagingDependencyToPom() {
     fileContents += "\t\t</dependency>\n";
     fileContents += "\t\t<!-- END of MESSAGING dependency -->\n";
 
-    writeTo(projectConfigurations.pomFilePath, true, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
 void generatePomEOF() {
@@ -151,7 +152,7 @@ void generatePomEOF() {
     fileContents += "\n";
     fileContents += "</project>\n";
 
-    writeTo(projectConfigurations.pomFilePath, true, fileContents);
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
 #endif

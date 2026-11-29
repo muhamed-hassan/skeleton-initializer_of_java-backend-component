@@ -1,5 +1,5 @@
-#ifndef UTILS_H
-#define UTILS_H
+#ifndef UTILITIES_H
+#define UTILITIES_H
 
 #include <iostream>
 #include <string>

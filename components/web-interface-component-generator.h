@@ -1,8 +1,8 @@
-#ifndef WEB_INTERFACE_COMPONENT_H
-#define WEB_INTERFACE_COMPONENT_H
+#ifndef WEB_INTERFACE_COMPONENT_GENERATOR_H
+#define WEB_INTERFACE_COMPONENT_GENERATOR_H
 
 #include <iostream>
-#include "../launcher/configurations.h"
+#include "../launcher/application-configurer.h"
 #include "../launcher/utilities.h"
 #include "web-interface-component-files.h"
 
@@ -13,33 +13,35 @@ using namespace std;
   - `project-name` > src > main > java > app > web >
        controllers >
          SampleController
-       error_handler >
-         exceptions >
+         error_handler >
            SampleException
-         SampleRestErrorHandler
-       models
+           SampleRestErrorHandler
+         models
          validators >
            SampleValidator
+         transformers >
+           SampleTransformer
 */
 void generateWebLayer() {
 
     cout << "    > web layer" << endl;
 
-    mkdirInProjectLayout(projectConfigurations.webLayerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.webLayerDirectoryPath);
 
-    mkdirInProjectLayout(projectConfigurations.controllersDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.controllersDirectoryPath);
     generateSampleController();
 
-    mkdirInProjectLayout(projectConfigurations.errHandlerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.errHandlerDirectoryPath);
     generateSampleRestErrorHandler();
-
-    mkdirInProjectLayout(projectConfigurations.exceptionsDirectoryPath);
     generateSampleException();
 
-    mkdirInProjectLayout(projectConfigurations.modelsDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.modelsDirectoryPath);
 
-    mkdirInProjectLayout(projectConfigurations.validatorsDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.validatorsDirectoryPath);
     generateSampleValidator();
+
+    mkdirInProjectLayout(applicationConfigurer.transformersDirectoryPath);
+    generateSampleTransformer();
 }
 
 /* *********************************************************************************************** */
@@ -52,7 +54,7 @@ void generateDomainLayer() {
 
     cout << "    > domain layer" << endl;
 
-    mkdirInProjectLayout(projectConfigurations.domainLayerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.domainLayerDirectoryPath);
     generateUserService();
 }
 
@@ -67,12 +69,12 @@ void generatePersistenceLayer() {
 
     cout << "    > persistence layer" << endl;
 
-    mkdirInProjectLayout(projectConfigurations.persistenceLayerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.persistenceLayerDirectoryPath);
 
-    mkdirInProjectLayout(projectConfigurations.entitiesDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.entitiesDirectoryPath);
     generateEntitiesOfAuthorizationLayer();
 
-    mkdirInProjectLayout(projectConfigurations.repositoriesDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.repositoriesDirectoryPath);
     generateRepositoriesOfAuthorizationLayer();
 }
 
@@ -81,8 +83,8 @@ void generatePersistenceLayer() {
 /*
   - `project-name` > src > main > java > app > infrastructure >
        configurations >
+         CorsFilter.java
          security >
-           CorsFilter.java
            JwtAuthorizationFilter.java
            SecurityConfigurations.java
 
@@ -92,10 +94,11 @@ void generateInfrastructureLayer() {
 
     cout << "    > infrastructure layer" << endl;
 
-    mkdirInProjectLayout(projectConfigurations.infrastructureLayerDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.configurationsDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.securityConfigurationsDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.infrastructureLayerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.configurationsDirectoryPath);
+    generateCorsFilter();
 
+    mkdirInProjectLayout(applicationConfigurer.securityConfigurationsDirectoryPath);
     generateSecurityConfigurationsOfBusinessComponent();
 }
 

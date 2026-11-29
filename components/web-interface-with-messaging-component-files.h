@@ -2,7 +2,7 @@
 #define WEB_INTERFACE_WITH_MESSAGING_COMPONENT_FILES_H
 
 #include <string>
-#include "../launcher/configurations.h"
+#include "../launcher/application-configurer.h"
 
 using namespace std;
 
@@ -42,7 +42,7 @@ void generateSampleMessageListener() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigurations.sampleMessageListenerFilePath, false, fileContents);
+    writeTo(applicationConfigurer.sampleMessageListenerFilePath, false, fileContents);
 }
 
 /*
@@ -79,7 +79,7 @@ void generateSampleProducer() {
     fileContents += "}\n";
     fileContents += "*/\n";
 
-    writeTo(projectConfigurations.sampleProducerFilePath, false, fileContents);
+    writeTo(applicationConfigurer.sampleProducerFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -172,7 +172,7 @@ void generateJmsConfigurations() {
     fileContents += "\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.jmsConfigurationsFilePath, false, fileContents);
+    writeTo(applicationConfigurer.jmsConfigurationsFilePath, false, fileContents);
 }
 
 #endif

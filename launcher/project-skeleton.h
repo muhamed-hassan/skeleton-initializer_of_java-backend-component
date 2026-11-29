@@ -4,8 +4,8 @@
 #include <iostream>
 #include <string>
 #include <set>
-#include "../launcher/configurations.h"
-#include "../launcher/utilities.h"
+#include "application-configurer.h"
+#include "utilities.h"
 #include "../components/pom-generator.h"
 #include "../components/web-interface-component-generator.h"
 #include "../components/web-interface-with-messaging-component-generator.h"
@@ -15,20 +15,23 @@ using namespace std;
 
 /*
 - folder layout of the project that will be generated:
-  - `project-name` > src > main >
-        java > app
-        resources
+  - `project-name` >
+        src >
+            main >
+                java >
+                    app
+                resources
 */
 void generateProjectLayout() {
 
     cout << "\n> Generating project layout:" << endl;
 
-    mkdirInProjectLayout(projectConfigurations.projectDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.srcDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.mainDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.javaDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.appDirectoryPath);
-    mkdirInProjectLayout(projectConfigurations.resourcesDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.projectDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.srcDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.mainDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.javaDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.appDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.resourcesDirectoryPath);
 }
 
 /* *********************************************************************************************** */
@@ -51,7 +54,7 @@ void generateGitRepositoryStarter() {
     fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
     fileContents += "\tgit push -u origin master\n";
 
-    writeTo(projectConfigurations.gitRepositoryStarterFilePath, false, fileContents);
+    writeTo(applicationConfigurer.gitRepositoryStarterFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -81,7 +84,7 @@ void generateAppEntryPoint() {
     fileContents += "\t}\n";
     fileContents += "}\n";
 
-    writeTo(projectConfigurations.appEntryPointFilePath, false, fileContents);
+    writeTo(applicationConfigurer.appEntryPointFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -100,7 +103,7 @@ void generateGitignore() {
     fileContents += ".project\n";
     fileContents += ".settings\n";
 
-    writeTo(projectConfigurations.gitignoreFilePath, false, fileContents);
+    writeTo(applicationConfigurer.gitignoreFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -115,7 +118,7 @@ void generateReadme() {
 
     string fileContents = "TODO upon need";
 
-    writeTo(projectConfigurations.readmeFilePath, false, fileContents);
+    writeTo(applicationConfigurer.readmeFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -136,23 +139,23 @@ void generatePom(set<PomDependencies> componentDependencies) {
         switch (*cursor) {
 
             case CORE:
-                addCoreDependencyToPom();
+                addCoreDependency();
                 break;
 
             case SECURITY:
-                addSecurityDependencyToPom();
+                addSecurityDependency();
                 break;
 
             case WEB:
-                addWebDependencyToPom();
+                addWebDependency();
                 break;
 
             case DB:
-                addDbDependencyToPom();
+                addDbDependency();
                 break;
 
             case MESSAGING:
-                addMessagingDependencyToPom();
+                addMessagingDependency();
                 break;
         }
     }
@@ -167,7 +170,7 @@ void generatePom(set<PomDependencies> componentDependencies) {
   - `project-name` > src > main > resources >
         application.properties, application-local.properties, application-testing.properties, application-production.properties
 */
-void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigurations) {
+void generateApplicationProperties(set<AppConnectivitySettings> appConnectivitySettings) {
 
     cout << "  > writing profiling-configurations" << endl;
 
@@ -178,7 +181,7 @@ void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigu
 
     fileContentsOfCommonPropertiesFile += "# add common app configurations here that will be shared later between the 3 profiles of local, testing and production\n";
 
-    for (set<ProfilingConfigurations>::iterator cursor = profilingConfigurations.begin(); cursor != profilingConfigurations.end(); cursor++) {
+    for (set<AppConnectivitySettings>::iterator cursor = appConnectivitySettings.begin(); cursor != appConnectivitySettings.end(); cursor++) {
 
         switch (*cursor) {
 
@@ -239,10 +242,10 @@ void generateApplicationProperties(set<ProfilingConfigurations> profilingConfigu
         }
     }
 
-    writeTo(projectConfigurations.commonPropertiesFilePath, false, fileContentsOfCommonPropertiesFile);
-    writeTo(projectConfigurations.localProfilePropertiesFilePath, false, fileContentsOfLocalProfilePropertiesFile);
-    writeTo(projectConfigurations.testingProfilePropertiesFilePath, false, fileContentsOfTestingProfilePropertiesFile);
-    writeTo(projectConfigurations.productionProfilePropertiesFilePath, false, fileContentsOfProductionProfilePropertiesFile);
+    writeTo(applicationConfigurer.commonPropertiesFilePath, false, fileContentsOfCommonPropertiesFile);
+    writeTo(applicationConfigurer.localProfilePropertiesFilePath, false, fileContentsOfLocalProfilePropertiesFile);
+    writeTo(applicationConfigurer.testingProfilePropertiesFilePath, false, fileContentsOfTestingProfilePropertiesFile);
+    writeTo(applicationConfigurer.productionProfilePropertiesFilePath, false, fileContentsOfProductionProfilePropertiesFile);
 }
 
 /* *********************************************************************************************** */
@@ -257,7 +260,7 @@ void startComponentGeneration(string componentPurpose) {
 
     set<PomDependencies> componentDependencies = {CORE, DB};
 
-    set<ProfilingConfigurations> profilingConfigurations = {DATA_BASE};
+    set<AppConnectivitySettings> appConnectivitySettings = {DATA_BASE};
 
     if (componentPurpose.compare("web-interface") == 0) {
 
@@ -265,7 +268,7 @@ void startComponentGeneration(string componentPurpose) {
         componentDependencies.insert(WEB);
         generatePom(componentDependencies);
 
-        generateApplicationProperties(profilingConfigurations);
+        generateApplicationProperties(appConnectivitySettings);
 
         generateWebInterfaceComponent();
 
@@ -276,8 +279,8 @@ void startComponentGeneration(string componentPurpose) {
         componentDependencies.insert(MESSAGING);
         generatePom(componentDependencies);
 
-        profilingConfigurations.insert(MESSAGE_BROKER);
-        generateApplicationProperties(profilingConfigurations);
+        appConnectivitySettings.insert(MESSAGE_BROKER);
+        generateApplicationProperties(appConnectivitySettings);
 
         generateWebInterfaceComponentWithMessaging();
 
@@ -285,7 +288,7 @@ void startComponentGeneration(string componentPurpose) {
 
         generatePom(componentDependencies);
 
-        generateApplicationProperties(profilingConfigurations);
+        generateApplicationProperties(appConnectivitySettings);
 
         //generateScheduledJobsComponent();
 
@@ -294,8 +297,8 @@ void startComponentGeneration(string componentPurpose) {
         componentDependencies.insert(MESSAGING);
         generatePom(componentDependencies);
 
-        profilingConfigurations.insert(MESSAGE_BROKER);
-        generateApplicationProperties(profilingConfigurations);
+        appConnectivitySettings.insert(MESSAGE_BROKER);
+        generateApplicationProperties(appConnectivitySettings);
 
         //generateScheduledJobsComponentWithMessaging();
 
@@ -305,7 +308,7 @@ void startComponentGeneration(string componentPurpose) {
         componentDependencies.insert(WEB);
         generatePom(componentDependencies);
 
-        generateApplicationProperties(profilingConfigurations);
+        generateApplicationProperties(appConnectivitySettings);
 
         //generateAuthenticationComponent();
 
@@ -315,7 +318,7 @@ void startComponentGeneration(string componentPurpose) {
         componentDependencies.insert(WEB);
         generatePom(componentDependencies);
 
-        generateApplicationProperties(profilingConfigurations);
+        generateApplicationProperties(appConnectivitySettings);
 
         //generateUsersAdministrationComponent();
     }
