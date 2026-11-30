@@ -1,8 +1,7 @@
-#ifndef WEB_INTERFACE_COMPONENT_FILES_H
-#define WEB_INTERFACE_COMPONENT_FILES_H
+#ifndef WEB_LAYER_FILES_H
+#define WEB_LAYER_FILES_H
 
 #include <string>
-#include "authorization-layer-component-files.h"
 #include "../launcher/application-configurer.h"
 
 using namespace std;
@@ -200,6 +199,58 @@ void generateSampleValidator() {
 */
 void generateSampleTransformer() {
 
+}
+
+/* *********************************************************************************************** */
+
+/*
+  # WEB_INTERFACE, WEB_INTERFACE_WITH_MESSAGING:
+  ==============================================
+  - `project-name` > src > main > java > app > web >
+       controllers >
+         SampleController
+         models
+         validators >
+           SampleValidator
+         transformers >
+           SampleTransformer
+         error_handler >
+           SampleRestErrorHandler
+           SampleException
+
+  # USERS_ADMINISTRATION -> TODO
+*/
+void generateWebLayer(ComponentType componentType) {
+
+    cout << "    > web layer" << endl;
+
+    switch (component.type) {
+
+        case WEB_INTERFACE:
+        case WEB_INTERFACE_WITH_MESSAGING:
+            mkdirInProjectLayout(applicationConfigurer.webLayerDirectoryPath);
+            mkdirInProjectLayout(applicationConfigurer.controllersDirectoryPath);
+            generateSampleController();
+            mkdirInProjectLayout(applicationConfigurer.modelsDirectoryPath);
+            mkdirInProjectLayout(applicationConfigurer.validatorsDirectoryPath);
+            generateSampleValidator();
+            mkdirInProjectLayout(applicationConfigurer.transformersDirectoryPath);
+            generateSampleTransformer();
+            mkdirInProjectLayout(applicationConfigurer.errHandlerDirectoryPath);
+            generateSampleRestErrorHandler();
+            generateSampleException();
+            break;
+
+        case SCHEDULED_JOBS:
+        case SCHEDULED_JOBS_WITH_MESSAGING:
+        case AUTHENTICATION:
+            // DO NOTHING -> has no web-layer
+            break;
+
+        case USERS_ADMINISTRATION:
+
+            break;
+    }
 }
 
 #endif

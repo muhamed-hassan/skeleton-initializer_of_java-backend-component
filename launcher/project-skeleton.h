@@ -8,9 +8,10 @@
 #include "utilities.h"
 #include "../components/component.h"
 #include "../components/pom-generator.h"
-#include "../components/web-interface-component-files.h"
-#include "../components/web-interface-with-messaging-component-files.h"
-#include "../components/authorization-layer-component-files.h"
+#include "../components/web-layer-files.h"
+#include "../components/domain-layer-files.h"
+#include "../components/persistence-layer-files.h"
+#include "../components/infrastructure-layer-files.h"
 
 using namespace std;
 
@@ -34,29 +35,6 @@ void generateProjectLayout() {
     mkdirInProjectLayout(applicationConfigurer.javaDirectoryPath);
     mkdirInProjectLayout(applicationConfigurer.appDirectoryPath);
     mkdirInProjectLayout(applicationConfigurer.resourcesDirectoryPath);
-}
-
-/* *********************************************************************************************** */
-
-/*
-- Path of "git-repository-starter.txt"
-  - `project-name` > git-repository-starter.txt
-*/
-void generateGitRepositoryStarter() {
-
-    cout << "  > git-repository-starter" << endl;
-
-    string fileContents = "1. Create new git repository on git-server.\n";
-    fileContents += "\n";
-    fileContents += "2. Use the below commands from the project's root directory";
-    fileContents += " on your local machine after generating the project's skeleton:\n";
-    fileContents += "\tgit init\n";
-    fileContents += "\tgit add .\n";
-    fileContents += "\tgit commit -m \"add project's skeleton\"\n";
-    fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
-    fileContents += "\tgit push -u origin master\n";
-
-    writeTo(applicationConfigurer.gitRepositoryStarterFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -87,6 +65,29 @@ void generateAppEntryPoint() {
     fileContents += "}\n";
 
     writeTo(applicationConfigurer.appEntryPointFilePath, false, fileContents);
+}
+
+/* *********************************************************************************************** */
+
+/*
+- Path of "git-repository-starter.txt"
+  - `project-name` > git-repository-starter.txt
+*/
+void generateGitRepositoryStarter() {
+
+    cout << "  > git-repository-starter" << endl;
+
+    string fileContents = "1. Create new git repository on git-server.\n";
+    fileContents += "\n";
+    fileContents += "2. Use the below commands from the project's root directory";
+    fileContents += " on your local machine after generating the project's skeleton:\n";
+    fileContents += "\tgit init\n";
+    fileContents += "\tgit add .\n";
+    fileContents += "\tgit commit -m \"add project's skeleton\"\n";
+    fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
+    fileContents += "\tgit push -u origin master\n";
+
+    writeTo(applicationConfigurer.gitRepositoryStarterFilePath, false, fileContents);
 }
 
 /* *********************************************************************************************** */
@@ -209,221 +210,6 @@ void generateApplicationProperties(set<AppConnectivitySettings> appConnectivityS
 }
 
 /* *********************************************************************************************** */
-
-/*
-  # WEB_INTERFACE, WEB_INTERFACE_WITH_MESSAGING:
-  ==============================================
-  - `project-name` > src > main > java > app > web >
-       controllers >
-         SampleController
-         models
-         validators >
-           SampleValidator
-         transformers >
-           SampleTransformer
-         error_handler >
-           SampleRestErrorHandler
-           SampleException
-
-  # USERS_ADMINISTRATION -> TODO
-*/
-void generateWebLayer(ComponentType componentType) {
-
-    cout << "    > web layer" << endl;
-
-    switch (component.type) {
-
-        case WEB_INTERFACE:
-        case WEB_INTERFACE_WITH_MESSAGING:
-            mkdirInProjectLayout(applicationConfigurer.webLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.controllersDirectoryPath);
-            generateSampleController();
-            mkdirInProjectLayout(applicationConfigurer.modelsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.validatorsDirectoryPath);
-            generateSampleValidator();
-            mkdirInProjectLayout(applicationConfigurer.transformersDirectoryPath);
-            generateSampleTransformer();
-            mkdirInProjectLayout(applicationConfigurer.errHandlerDirectoryPath);
-            generateSampleRestErrorHandler();
-            generateSampleException();
-            break;
-
-        case SCHEDULED_JOBS:
-        case SCHEDULED_JOBS_WITH_MESSAGING:
-        case AUTHENTICATION:
-            // DO NOTHING -> has no web-layer
-            break;
-
-        case USERS_ADMINISTRATION:
-
-            break;
-    }
-}
-
-/*
-  # WEB_INTERFACE:
-  ================
-  - `project-name` > src > main > java > app > domain >
-       UserService.java that belongs to authorization-layer
-       exceptions
-
-  # WEB_INTERFACE_WITH_MESSAGING:
-  ===============================
-  - `project-name` > src > main > java > app > domain >
-       UserService.java that belongs to authorization-layer
-       exceptions
-       messaging >
-         consumers >
-           SampleMessageListener
-         producers >
-           SampleProducer
-*/
-void generateDomainLayer(ComponentType componentType) {
-
-    cout << "    > domain layer" << endl;
-
-    switch (component.type) {
-
-        case WEB_INTERFACE:
-            mkdirInProjectLayout(applicationConfigurer.domainLayerDirectoryPath);
-            generateUserService();
-            mkdirInProjectLayout(applicationConfigurer.domainLayerExceptionsDirectoryPath);
-            break;
-
-        case WEB_INTERFACE_WITH_MESSAGING:
-            mkdirInProjectLayout(applicationConfigurer.domainLayerDirectoryPath);
-            generateUserService();
-            mkdirInProjectLayout(applicationConfigurer.domainLayerExceptionsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.messagingDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.consumersDirectoryPath);
-            generateSampleMessageListener();
-            mkdirInProjectLayout(applicationConfigurer.producersDirectoryPath);
-            generateSampleProducer();
-            break;
-
-        case SCHEDULED_JOBS:
-
-            break;
-
-        case SCHEDULED_JOBS_WITH_MESSAGING:
-
-            break;
-
-        case AUTHENTICATION:
-
-            break;
-
-        case USERS_ADMINISTRATION:
-
-            break;
-    }
-}
-
-/*
-  # WEB_INTERFACE, WEB_INTERFACE_WITH_MESSAGING:
-  ==============================================
-  - `project-name` > src > main > java > app > persistence >
-       entities (add entities that belongs to authorization-layer from business-component-1)
-       repositories (add repositories that belongs to authorization-layer from business-component-1 >
-         exceptions
-*/
-void generatePersistenceLayer(ComponentType componentType) {
-
-    cout << "    > persistence layer" << endl;
-
-    switch (component.type) {
-
-        case WEB_INTERFACE:
-        case WEB_INTERFACE_WITH_MESSAGING:
-            mkdirInProjectLayout(applicationConfigurer.persistenceLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.entitiesDirectoryPath);
-            generateEntitiesOfAuthorizationLayer();
-            mkdirInProjectLayout(applicationConfigurer.repositoriesDirectoryPath);
-            generateRepositoriesOfAuthorizationLayer();
-            mkdirInProjectLayout(applicationConfigurer.persistenceLayerExceptionsDirectoryPath);
-            break;
-
-        case SCHEDULED_JOBS:
-
-            break;
-
-        case SCHEDULED_JOBS_WITH_MESSAGING:
-
-            break;
-
-        case AUTHENTICATION:
-
-            break;
-
-        case USERS_ADMINISTRATION:
-
-            break;
-    }
-}
-
-/*
-  # WEB_INTERFACE:
-  ================
-  - `project-name` > src > main > java > app > infrastructure >
-       configurations >
-         security >
-           CorsFilter.java
-           JwtAuthorizationFilter.java
-           SecurityConfigurations.java
-
-  # WEB_INTERFACE_WITH_MESSAGING:
-  ===============================
-  - `project-name` > src > main > java > app > infrastructure >
-       configurations >
-         security >
-           CorsFilter.java
-           JwtAuthorizationFilter.java
-           SecurityConfigurations.java
-         messaging >
-           JmsConfigurations.java
-
-
-Take a copy from "business-component-1"
-*/
-void generateInfrastructureLayer(ComponentType componentType) {
-
-    cout << "    > infrastructure layer" << endl;
-
-    switch (component.type) {
-
-        case WEB_INTERFACE:
-            mkdirInProjectLayout(applicationConfigurer.infrastructureLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.configurationsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.securityConfigurationsDirectoryPath);
-            generateSecurityConfigurationsOfBusinessComponent();
-            break;
-
-        case WEB_INTERFACE_WITH_MESSAGING:
-            mkdirInProjectLayout(applicationConfigurer.infrastructureLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.configurationsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.securityConfigurationsDirectoryPath);
-            generateSecurityConfigurationsOfBusinessComponent();
-            mkdirInProjectLayout(applicationConfigurer.messagingConfigurationsDirectoryPath);
-            generateJmsConfigurations();
-            break;
-
-        case SCHEDULED_JOBS:
-
-            break;
-
-        case SCHEDULED_JOBS_WITH_MESSAGING:
-
-            break;
-
-        case AUTHENTICATION:
-
-            break;
-
-        case USERS_ADMINISTRATION:
-
-            break;
-    }
-}
 
 void generateComponent(ComponentType componentType) {
 

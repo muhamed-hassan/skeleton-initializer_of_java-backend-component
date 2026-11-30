@@ -32,16 +32,12 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Unit filename="components/authorization-layer-component-files.h" />
-		<Unit filename="components/authorization-layer-files.h" />
 		<Unit filename="components/component.h" />
+		<Unit filename="components/domain-layer-files.h" />
+		<Unit filename="components/infrastructure-layer-files.h" />
+		<Unit filename="components/persistence-layer-files.h" />
 		<Unit filename="components/pom-generator.h" />
-		<Unit filename="components/web-interface-component-files.h" />
-		<Unit filename="components/web-interface-component-generator.h" />
-		<Unit filename="components/web-interface-with-messaging-component-files.h">
-			<Option target="&lt;{~None~}&gt;" />
-		</Unit>
-		<Unit filename="components/web-interface-with-messaging-component-generator.h" />
+		<Unit filename="components/web-layer-files.h" />
 		<Unit filename="launcher/application-configurer.h" />
 		<Unit filename="launcher/project-skeleton.h" />
 		<Unit filename="launcher/utilities.h" />
