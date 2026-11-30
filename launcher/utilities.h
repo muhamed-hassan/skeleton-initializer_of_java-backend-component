@@ -64,10 +64,10 @@ void writeTo(string qualifiedFileName, bool appendMode, string fileContents) {
 void validateCmdArguments(string componentPurpose, string projectName) {
     cout << "  > validation" << endl;
 
-    regex componentPurposeAcceptablePattern ("(web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication-component|users-administration-component)");
+    regex componentPurposeAcceptablePattern ("(web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication|users-administration)");
     bool componentPurposePatternCheckFailed = false;
     if (!regex_match(componentPurpose, componentPurposeAcceptablePattern)) {
-        cerr << "componentPurpose should match this pattern (web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication-component|users-administration-component)" << endl;
+        cerr << "componentPurpose should match this pattern (web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication|users-administration)" << endl;
         componentPurposePatternCheckFailed = true;
     }
 

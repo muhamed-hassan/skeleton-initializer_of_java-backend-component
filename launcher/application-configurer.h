@@ -31,8 +31,8 @@ struct ApplicationConfigurer {
 
     string infrastructureLayerDirectoryPath;
     string configurationsDirectoryPath;
-    string corsFilterFilePath;
     string securityConfigurationsDirectoryPath;
+    string corsFilterFilePath; // authorization-layer
     string jwtAuthorizationFilterFilePath; // authorization-layer
     string securityConfigurationsFilePath; // authorization-layer
     string jmsConfigurationsFilePath;
@@ -49,9 +49,11 @@ struct ApplicationConfigurer {
     string repositoriesDirectoryPath;
     string systemSecurityConfigurationRepositoryFilePath; // authorization-layer
     string userRepositoryFilePath; // authorization-layer
+    string persistenceLayerExceptionsDirectoryPath;
 
     string domainLayerDirectoryPath;
     string userServiceFilePath; // authorization-layer
+    string domainLayerExceptionsDirectoryPath;
     string messagingDirectoryPath;
     string consumersDirectoryPath;
     string sampleMessageListenerFilePath;
@@ -96,6 +98,7 @@ struct ApplicationConfigurer {
 
         domainLayerDirectoryPath = javaDirectoryPath + "\\app\\domain";
         userServiceFilePath = domainLayerDirectoryPath + "\\UserService.java"; // authorization-layer
+        domainLayerExceptionsDirectoryPath = domainLayerDirectoryPath + "\\exceptions";
         messagingDirectoryPath = domainLayerDirectoryPath + "\\messaging";
         consumersDirectoryPath = messagingDirectoryPath + "\\consumers";
         sampleMessageListenerFilePath = consumersDirectoryPath + "\\SampleMessageListener";
@@ -116,14 +119,15 @@ struct ApplicationConfigurer {
         repositoriesDirectoryPath = persistenceLayerDirectoryPath + "\\repositories";
         systemSecurityConfigurationRepositoryFilePath = repositoriesDirectoryPath + "\\SystemSecurityConfigurationRepository.java"; // authorization-layer
         userRepositoryFilePath = repositoriesDirectoryPath + "\\UserRepository.java"; // authorization-layer
+        persistenceLayerExceptionsDirectoryPath = repositoriesDirectoryPath + "\\exceptions";
     }
 
     void initInfrastructureLayer() {
 
         infrastructureLayerDirectoryPath = javaDirectoryPath + "\\app\\infrastructure";
         configurationsDirectoryPath = infrastructureLayerDirectoryPath + "\\configurations";
-        corsFilterFilePath = configurationsDirectoryPath + "\\CorsFilter.java";
         securityConfigurationsDirectoryPath = configurationsDirectoryPath + "\\security";
+        corsFilterFilePath = securityConfigurationsDirectoryPath + "\\CorsFilter.java"; // authorization-layer
         jwtAuthorizationFilterFilePath = securityConfigurationsDirectoryPath + "\\JwtAuthorizationFilter.java"; // authorization-layer
         securityConfigurationsFilePath = securityConfigurationsDirectoryPath + "\\SecurityConfigurations.java"; // authorization-layer
         messagingConfigurationsDirectoryPath = configurationsDirectoryPath + "\\messaging";

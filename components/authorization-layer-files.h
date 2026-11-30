@@ -1,5 +1,5 @@
-#ifndef AUTHORIZATION_LAYER_COMPONENT_FILES_H
-#define AUTHORIZATION_LAYER_COMPONENT_FILES_H
+#ifndef AUTHORIZATION_LAYER_FILES_H
+#define AUTHORIZATION_LAYER_FILES_H
 
 #include <string>
 #include "../launcher/application-configurer.h"
@@ -894,11 +894,13 @@ void generateRepositoriesOfAuthorizationLayer() {
   - `project-name` > src > main > java > app > infrastructure >
        configurations >
          security >
+           CorsFilter.java
            JwtAuthorizationFilter.java
            SecurityConfigurations.java
 */
 void generateSecurityConfigurationsOfBusinessComponent() {
 
+    generateCorsFilter();
     generateJwtAuthorizationFilter();
     generateSecurityConfigurations();
 }

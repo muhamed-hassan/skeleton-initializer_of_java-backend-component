@@ -155,4 +155,43 @@ void generatePomEOF() {
     writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
+/*
+- Path of "pom.xml"
+  - `project-name` > pom.xml
+*/
+void generatePom(set<PomDependencies> componentDependencies) {
+
+    cout << "  > adding dependencies to pom.xml" << endl;
+
+    generatePomBOF();
+
+    for (set<PomDependencies>::iterator cursor = componentDependencies.begin(); cursor != componentDependencies.end(); cursor++) {
+
+        switch (*cursor) {
+
+            case CORE:
+                addCoreDependency();
+                break;
+
+            case SECURITY:
+                addSecurityDependency();
+                break;
+
+            case WEB:
+                addWebDependency();
+                break;
+
+            case DB:
+                addDbDependency();
+                break;
+
+            case MESSAGING:
+                addMessagingDependency();
+                break;
+        }
+    }
+
+    generatePomEOF();
+}
+
 #endif

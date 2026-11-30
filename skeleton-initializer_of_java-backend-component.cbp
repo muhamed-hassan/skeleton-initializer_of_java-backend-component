@@ -33,6 +33,8 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="components/authorization-layer-component-files.h" />
+		<Unit filename="components/authorization-layer-files.h" />
+		<Unit filename="components/component.h" />
 		<Unit filename="components/pom-generator.h" />
 		<Unit filename="components/web-interface-component-files.h" />
 		<Unit filename="components/web-interface-component-generator.h" />
