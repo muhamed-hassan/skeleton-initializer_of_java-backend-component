@@ -1,0 +1,29 @@
+// ABSTRACT EXAMPLE
+/*
+package app.domain.messaging.consumers;
+
+import javax.jms.JMSException;
+import javax.jms.Message;
+import javax.jms.MessageListener;
+import javax.jms.ObjectMessage;
+
+public class SampleMessageListener implements MessageListener {
+
+	@Override
+	public void onMessage(Message message) {
+
+		ObjectMessage objectMessage = (ObjectMessage) message;
+
+		try {
+
+			CustomMessageType customMessageType = (<CAST_THE_TYPE_DOWN_TO_THE_OBJECT_UNDER_WORK>) objectMessage.getObject();
+
+			// DO YOUR BUSINESS LOGIC HERE
+
+		} catch (JMSException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+}
+*/

@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <string>
-#include "../launcher/application-configurer.h"
+#include "application-configurer.h"
 
 using namespace std;
 

@@ -1,8 +1,8 @@
-#ifndef DOMAIN_LAYER_FILES_H
-#define DOMAIN_LAYER_FILES_H
+#ifndef DOMAIN_LAYER_GENERATOR_H
+#define DOMAIN_LAYER_GENERATOR_H
 
 #include <string>
-#include "../launcher/application-configurer.h"
+#include "../components/application-configurer.h"
 
 using namespace std;
 

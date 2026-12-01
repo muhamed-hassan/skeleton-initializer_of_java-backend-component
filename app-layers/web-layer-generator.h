@@ -1,8 +1,8 @@
-#ifndef WEB_LAYER_FILES_H
-#define WEB_LAYER_FILES_H
+#ifndef WEB_LAYER_GENERATOR_H
+#define WEB_LAYER_GENERATOR_H
 
 #include <string>
-#include "../launcher/application-configurer.h"
+#include "../components/application-configurer.h"
 
 using namespace std;
 

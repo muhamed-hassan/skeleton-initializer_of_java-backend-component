@@ -1,0 +1,56 @@
+// ABSTRACT EXAMPLE
+
+/*
+package app.web.controllers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+import app.web.controllers.validators.SampleValidator;
+
+@RestController
+@RequestMapping("PLURAL-NAME-OF-THE-RESOURCE-THAT-SHOULD-BE-HANDLED-BY-THIS-CONTROLLER")
+public class SampleController {
+
+	@Autowired
+	private SampleValidator sampleValidator;
+
+	@PreAuthorize("hasRole('system-actor-type')")
+	@RequestMapping(method = RequestMethod.POST, value = "URI-PATH-EXTENSTION-IF-ANY")
+	public ResponseEntity<ResponseDataType> post(@RequestBody RequestBodyModel requestBodyModel) {
+		// some interaction logic with other layers of the app to do certain thing
+		
+		return new ResponseEntity<ResponseDataType>(HttpStatus_CODE);
+	}
+
+	@PreAuthorize("hasRole('system-actor-type')")
+	@RequestMapping(method = RequestMethod.GET, value = "URI-PATH-EXTENSTION-IF-ANY")
+	public ResponseEntity<ResponseDataType> get() {
+		// some interaction logic with other layers of the app to do certain thing
+		
+		return new ResponseEntity<ResponseDataType>(responseBody, HttpStatus_CODE);
+	}
+
+	@PreAuthorize("hasRole('system-actor-type')")
+	@RequestMapping(method = RequestMethod.DELETE, value = "URI-PATH-EXTENSTION-IF-ANY")
+	public ResponseEntity<ResponseDataType> delete() {
+		// some interaction logic with other layers of the app to do certain thing
+		
+		return new ResponseEntity<ResponseDataType>(HttpStatus_CODE);
+	}
+
+	@PreAuthorize("hasRole('system-actor-type')")
+	@RequestMapping(method = RequestMethod.PUT, value = "URI-PATH-EXTENSTION-IF-ANY")
+	public ResponseEntity<ResponseDataType> put(@RequestBody RequestBodyModel requestBodyModel) {
+		// some interaction logic with other layers of the app to do certain thing
+		
+		return new ResponseEntity<ResponseDataType>(HttpStatus_CODE);
+	}
+}
+*/

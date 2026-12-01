@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
+#include "./components/application-configurer.h"
 #include "./launcher/utilities.h"
-#include "./launcher/application-configurer.h"
-#include "./launcher/project-skeleton.h"
+#include "./launcher/project-skeleton-generator.h"
 
 using namespace std;
 

@@ -32,14 +32,15 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="app-layers/domain-layer-generator.h" />
+		<Unit filename="app-layers/infrastructure-layer-generator.h" />
+		<Unit filename="app-layers/persistence-layer-generator.h" />
+		<Unit filename="app-layers/web-layer-generator.h" />
+		<Unit filename="components/application-configurer.h" />
 		<Unit filename="components/component.h" />
-		<Unit filename="components/domain-layer-files.h" />
-		<Unit filename="components/infrastructure-layer-files.h" />
-		<Unit filename="components/persistence-layer-files.h" />
 		<Unit filename="components/pom-generator.h" />
-		<Unit filename="components/web-layer-files.h" />
-		<Unit filename="launcher/application-configurer.h" />
-		<Unit filename="launcher/project-skeleton.h" />
+		<Unit filename="components/profiling-configurations-generator.h" />
+		<Unit filename="launcher/project-skeleton-generator.h" />
 		<Unit filename="launcher/utilities.h" />
 		<Unit filename="main.cpp" />
 		<Extensions>

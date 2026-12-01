@@ -1,8 +1,8 @@
-#ifndef PERSISTENCE_LAYER_FILES_H
-#define PERSISTENCE_LAYER_FILES_H
+#ifndef PERSISTENCE_LAYER_GENERATOR_H
+#define PERSISTENCE_LAYER_GENERATOR_H
 
 #include <string>
-#include "../launcher/application-configurer.h"
+#include "../components/application-configurer.h"
 
 using namespace std;
 

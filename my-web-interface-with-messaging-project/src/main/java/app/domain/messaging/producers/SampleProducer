@@ -1,0 +1,28 @@
+// ABSTRACT EXAMPLE
+/*
+package app.domain.messaging.producers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jms.core.JmsTemplate;
+import org.springframework.stereotype.Component;
+
+@Component
+public class SampleProducer {
+
+	@Autowired
+	private JmsTemplate jmsTemplate;
+
+	// MessageType can be either:
+	// 1. A request model type from the web interface directly
+	// 2. A custom message model type made in business logic layer (domain) to be send later
+	//    - make a package under "messaging" called models
+	//    - make another 2 packages under "models" called requests, responses
+	public void pushMessage(MessageType messageType) {
+
+		// DO YOUR BUSINESS LOGIC HERE
+
+		jmsTemplate.convertAndSend(<MESSAGE_TYPE_OBJECT_AFTER_PROCESSING_IF_ANY>);
+	}
+
+}
+*/
