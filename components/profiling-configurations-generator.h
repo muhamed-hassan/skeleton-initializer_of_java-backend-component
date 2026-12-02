@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <set>
+#include "generator.h"
 #include "application-configurer.h"
 
 using namespace std;

@@ -1,11 +1,9 @@
 #ifndef UTILITIES_H
 #define UTILITIES_H
 
-#include <iostream>
 #include <string>
 #include <regex>
 #include <fstream>
-#include <cstdlib>
 #include <cstdio>
 
 using namespace std;
@@ -35,52 +33,10 @@ string getFullPathOfOutputDirectory() {
     return path;
 }
 
-void mkdirInProjectLayout(string directoryPath) {
+string extractValue(string cmdParameter) {
 
-    string directoryCreationCommand ("mkdir ");
-            directoryCreationCommand += "\"" + directoryPath + "\"";
-    system(directoryCreationCommand.c_str());
-}
-
-void writeTo(string qualifiedFileName, bool appendMode, string fileContents) {
-
-  ofstream outputStream;
-
-  if (appendMode) {
-
-    outputStream.open(qualifiedFileName, ofstream::app);
-
-  } else {
-
-    outputStream.open(qualifiedFileName);
-
-  }
-
-  outputStream << fileContents;
-
-  outputStream.close();
-}
-
-void validateCmdArguments(string componentPurpose, string projectName) {
-    cout << "  > validation" << endl;
-
-    regex componentPurposeAcceptablePattern ("(web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication|users-administration)");
-    bool componentPurposePatternCheckFailed = false;
-    if (!regex_match(componentPurpose, componentPurposeAcceptablePattern)) {
-        cerr << "componentPurpose should match this pattern (web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication|users-administration)" << endl;
-        componentPurposePatternCheckFailed = true;
-    }
-
-    regex projectNameAcceptablePattern ("[a-z-_]{10,}");
-    bool projectNamePatternCheckFailed = false;
-    if (!regex_match(projectName, projectNameAcceptablePattern)) {
-        cerr << "projectName should match this pattern [a-z-_]{10,}" << endl;
-        projectNamePatternCheckFailed = true;
-    }
-
-    if (projectNamePatternCheckFailed || componentPurposePatternCheckFailed) {
-        exit(-1);
-    }
+    string extractedValue = cmdParameter.substr(cmdParameter.find_first_of('=', 0) + 1);
+    return extractedValue;
 }
 
 #endif

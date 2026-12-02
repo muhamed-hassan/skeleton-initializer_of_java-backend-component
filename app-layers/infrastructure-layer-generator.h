@@ -2,6 +2,7 @@
 #define INFRASTRUCTURE_LAYER_GENERATOR_H
 
 #include <string>
+#include "../components/generator.h"
 #include "../components/application-configurer.h"
 
 using namespace std;

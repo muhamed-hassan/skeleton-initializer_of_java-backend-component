@@ -143,10 +143,10 @@ struct ApplicationConfigurer {
         productionProfilePropertiesFilePath = resourcesDirectoryPath + "\\application-production.properties";
     }
 
-    void initConfigurations(string outputDirectory, string projectName) {
+    void initConfigurations(string projectName, string outputDirectory) {
 
-        outputDirectory = outputDirectory;
         projectName = projectName;
+        outputDirectory = outputDirectory;
 
         projectDirectoryPath = outputDirectory + "\\" + projectName;
 

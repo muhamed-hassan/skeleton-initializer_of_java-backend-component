@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include "generator.h"
 #include "application-configurer.h"
 
 using namespace std;

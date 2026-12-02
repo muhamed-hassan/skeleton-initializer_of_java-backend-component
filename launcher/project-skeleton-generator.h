@@ -7,6 +7,7 @@
 #include "utilities.h"
 #include "../components/application-configurer.h"
 #include "../components/component.h"
+#include "../components/generator.h"
 #include "../components/pom-generator.h"
 #include "../components/profiling-configurations-generator.h"
 #include "../app-layers/web-layer-generator.h"
