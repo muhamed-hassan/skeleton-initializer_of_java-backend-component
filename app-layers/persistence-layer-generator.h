@@ -9,6 +9,34 @@ using namespace std;
 
 
 /** =================================== authorization-layer =================================== **/
+string getContentOfHashcode() {
+
+    string hashcode ("\t@Override\n");
+            hashcode += "\tpublic int hashCode() {\n";
+            hashcode += "\t\treturn Objects.hash(id);\n";
+            hashcode += "\t}\n";
+    return hashcode;
+}
+
+string getContentOfEquals(string entityName) {
+
+    string equals ("\t@Override\n");
+            equals += "\tpublic boolean equals(Object object) {\n";
+            equals += "\t\tif (this == object) {\n";
+            equals += "\t\t\treturn true;\n";
+            equals += "\t\t}\n";
+            equals += "\t\tif (object == null) {\n";
+            equals += "\t\t\treturn false;\n";
+            equals += "\t\t}\n";
+            equals += "\t\tif (getClass() != object.getClass()) {\n";
+            equals += "\t\t\treturn false;\n";
+            equals += "\t\t}\n";
+            equals += "\t\t" + entityName + " other = (" + entityName + ") object;\n";
+            equals += "\t\treturn id == other.getId();\n";
+            equals += "\t}\n";
+    return equals;
+}
+
 /*
 - Path of "CustomGrantedAuthority.java"
   - `project-name` > src > main > java > app > persistence > entities > CustomGrantedAuthority.java
@@ -16,6 +44,8 @@ using namespace std;
 void generateCustomGrantedAuthorityEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Entity;\n";
             fileContents += "import javax.persistence.GeneratedValue;\n";
@@ -72,27 +102,9 @@ void generateCustomGrantedAuthorityEntity() {
             fileContents += "\t\treturn uiScreen.getScreenName() + \"|\" + uiScreen.getScreenType().getType();\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic int hashCode() {\n";
-            fileContents += "\t\tint prime = 31;\n";
-            fileContents += "\t\tint result = 1;\n";
-            fileContents += "\t\tresult = prime * result + id;\n";
-            fileContents += "\t\treturn result;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfHashcode();
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic boolean equals(Object obj) {\n";
-            fileContents += "\t\tif (this == obj)\n";
-            fileContents += "\t\t\treturn true;\n";
-            fileContents += "\t\tif (obj == null)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tif (getClass() != obj.getClass())\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tCustomGrantedAuthority other = (CustomGrantedAuthority) obj;\n";
-            fileContents += "\t\tif (id != other.id)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\treturn true;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfEquals("CustomGrantedAuthority");
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -106,6 +118,8 @@ void generateCustomGrantedAuthorityEntity() {
 void generateScreenTypeEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Entity;\n";
             fileContents += "import javax.persistence.GeneratedValue;\n";
@@ -139,27 +153,9 @@ void generateScreenTypeEntity() {
             fileContents += "\t\tthis.type = type;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic int hashCode() {\n";
-            fileContents += "\t\tint prime = 31;\n";
-            fileContents += "\t\tint result = 1;\n";
-            fileContents += "\t\tresult = prime * result + id;\n";
-            fileContents += "\t\treturn result;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfHashcode();
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic boolean equals(Object obj) {\n";
-            fileContents += "\t\tif (this == obj)\n";
-            fileContents += "\t\t\treturn true;\n";
-            fileContents += "\t\tif (obj == null)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tif (getClass() != obj.getClass())\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tScreenType other = (ScreenType) obj;\n";
-            fileContents += "\t\tif (id != other.id)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\treturn true;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfEquals("ScreenType");
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -174,6 +170,7 @@ void generateSystemActorEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
             fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "import java.util.List;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Entity;\n";
@@ -220,27 +217,10 @@ void generateSystemActorEntity() {
             fileContents += "\tpublic void setAuthorities(List<CustomGrantedAuthority> authorities) {\n";
             fileContents += "\t\tthis.authorities = authorities;\n";
             fileContents += "\t}\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic int hashCode() {\n";
-            fileContents += "\t\tint prime = 31;\n";
-            fileContents += "\t\tint result = 1;\n";
-            fileContents += "\t\tresult = prime * result + id;\n";
-            fileContents += "\t\treturn result;\n";
+            fileContents += getContentOfHashcode();
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic boolean equals(Object obj) {\n";
-            fileContents += "\t\tif (this == obj)\n";
-            fileContents += "\t\t\treturn true;\n";
-            fileContents += "\t\tif (obj == null)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tif (getClass() != obj.getClass())\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tSystemActor other = (SystemActor) obj;\n";
-            fileContents += "\t\tif (id != other.id)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\treturn true;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfEquals("SystemActor");
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -254,6 +234,8 @@ void generateSystemActorEntity() {
 void generateSystemSecurityConfigurationEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Column;\n";
             fileContents += "import javax.persistence.Entity;\n";
@@ -303,27 +285,9 @@ void generateSystemSecurityConfigurationEntity() {
             fileContents += "\t\tthis.jwtExpiration = jwtExpiration;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic int hashCode() {\n";
-            fileContents += "\t\tint prime = 31;\n";
-            fileContents += "\t\tint result = 1;\n";
-            fileContents += "\t\tresult = prime * result + id;\n";
-            fileContents += "\t\treturn result;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfHashcode();
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic boolean equals(Object obj) {\n";
-            fileContents += "\t\tif (this == obj)\n";
-            fileContents += "\t\t\treturn true;\n";
-            fileContents += "\t\tif (obj == null)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tif (getClass() != obj.getClass())\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tSystemSecurityConfiguration other = (SystemSecurityConfiguration) obj;\n";
-            fileContents += "\t\tif (id != other.id)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\treturn true;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfEquals("SystemSecurityConfiguration");
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -337,6 +301,8 @@ void generateSystemSecurityConfigurationEntity() {
 void generateUiScreenEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Column;\n";
             fileContents += "import javax.persistence.Entity;\n";
@@ -386,27 +352,9 @@ void generateUiScreenEntity() {
             fileContents += "\t\tthis.screenType = screenType;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic int hashCode() {\n";
-            fileContents += "\t\tint prime = 31;\n";
-            fileContents += "\t\tint result = 1;\n";
-            fileContents += "\t\tresult = prime * result + id;\n";
-            fileContents += "\t\treturn result;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfHashcode();
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic boolean equals(Object obj) {\n";
-            fileContents += "\t\tif (this == obj)\n";
-            fileContents += "\t\t\treturn true;\n";
-            fileContents += "\t\tif (obj == null)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tif (getClass() != obj.getClass())\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tUiScreen other = (UiScreen) obj;\n";
-            fileContents += "\t\tif (id != other.id)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\treturn true;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfEquals("UiScreen");
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -421,6 +369,7 @@ void generateUserEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
             fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "import java.util.Collection;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Column;\n";
@@ -559,27 +508,9 @@ void generateUserEntity() {
             fileContents += "\t\treturn systemActor.getAuthorities();\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic int hashCode() {\n";
-            fileContents += "\t\tint prime = 31;\n";
-            fileContents += "\t\tint result = 1;\n";
-            fileContents += "\t\tresult = prime * result + id;\n";
-            fileContents += "\t\treturn result;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfHashcode();
             fileContents += "\n";
-            fileContents += "\t@Override\n";
-            fileContents += "\tpublic boolean equals(Object obj) {\n";
-            fileContents += "\t\tif (this == obj)\n";
-            fileContents += "\t\t\treturn true;\n";
-            fileContents += "\t\tif (obj == null)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tif (getClass() != obj.getClass())\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\tUser other = (User) obj;\n";
-            fileContents += "\t\tif (id != other.id)\n";
-            fileContents += "\t\t\treturn false;\n";
-            fileContents += "\t\treturn true;\n";
-            fileContents += "\t}\n";
+            fileContents += getContentOfEquals("User");
             fileContents += "\n";
             fileContents += "}\n";
 
