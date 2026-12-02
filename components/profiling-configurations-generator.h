@@ -19,10 +19,10 @@ void generateApplicationProperties(set<AppConnectivitySettings> appConnectivityS
 
     cout << "  > writing profiling-configurations" << endl;
 
-    string fileContentsOfCommonPropertiesFile = "";
-    string fileContentsOfLocalProfilePropertiesFile = "";
-    string fileContentsOfTestingProfilePropertiesFile = "";
-    string fileContentsOfProductionProfilePropertiesFile = "";
+    string fileContentsOfCommonPropertiesFile ("");
+    string fileContentsOfLocalProfilePropertiesFile ("");
+    string fileContentsOfTestingProfilePropertiesFile ("");
+    string fileContentsOfProductionProfilePropertiesFile ("");
 
     fileContentsOfCommonPropertiesFile += "# add common app configurations here that will be shared later between the 3 profiles of local, testing and production\n";
 

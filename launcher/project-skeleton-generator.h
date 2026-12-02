@@ -49,22 +49,22 @@ void generateAppEntryPoint() {
 
     cout << "  > app-entry-point" << endl;
 
-    string fileContents = "package app;\n";
-    fileContents += "\n";
-    fileContents += "import org.springframework.boot.SpringApplication;\n";
-    fileContents += "import org.springframework.boot.autoconfigure.EnableAutoConfiguration;\n";
-    fileContents += "import org.springframework.context.annotation.ComponentScan;\n";
-    fileContents += "import org.springframework.context.annotation.Configuration;\n";
-    fileContents += "\n";
-    fileContents += "@Configuration\n";
-    fileContents += "@EnableAutoConfiguration\n";
-    fileContents += "@ComponentScan\n";
-    fileContents += "public class Launcher {\n";
-    fileContents += "\n";
-    fileContents += "\tpublic static void main(String[] args) {\n";
-    fileContents += "\t\tSpringApplication.run(Launcher.class, args);\n";
-    fileContents += "\t}\n";
-    fileContents += "}\n";
+    string fileContents ("package app;\n");
+            fileContents += "\n";
+            fileContents += "import org.springframework.boot.SpringApplication;\n";
+            fileContents += "import org.springframework.boot.autoconfigure.EnableAutoConfiguration;\n";
+            fileContents += "import org.springframework.context.annotation.ComponentScan;\n";
+            fileContents += "import org.springframework.context.annotation.Configuration;\n";
+            fileContents += "\n";
+            fileContents += "@Configuration\n";
+            fileContents += "@EnableAutoConfiguration\n";
+            fileContents += "@ComponentScan\n";
+            fileContents += "public class Launcher {\n";
+            fileContents += "\n";
+            fileContents += "\tpublic static void main(String[] args) {\n";
+            fileContents += "\t\tSpringApplication.run(Launcher.class, args);\n";
+            fileContents += "\t}\n";
+            fileContents += "}\n";
 
     writeTo(applicationConfigurer.appEntryPointFilePath, false, fileContents);
 }
@@ -79,15 +79,15 @@ void generateGitRepositoryStarter() {
 
     cout << "  > git-repository-starter" << endl;
 
-    string fileContents = "1. Create new git repository on git-server.\n";
-    fileContents += "\n";
-    fileContents += "2. Use the below commands from the project's root directory";
-    fileContents += " on your local machine after generating the project's skeleton:\n";
-    fileContents += "\tgit init\n";
-    fileContents += "\tgit add .\n";
-    fileContents += "\tgit commit -m \"add project's skeleton\"\n";
-    fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
-    fileContents += "\tgit push -u origin master\n";
+    string fileContents ("1. Create new git repository on git-server.\n");
+            fileContents += "\n";
+            fileContents += "2. Use the below commands from the project's root directory";
+            fileContents += " on your local machine after generating the project's skeleton:\n";
+            fileContents += "\tgit init\n";
+            fileContents += "\tgit add .\n";
+            fileContents += "\tgit commit -m \"add project's skeleton\"\n";
+            fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
+            fileContents += "\tgit push -u origin master\n";
 
     writeTo(applicationConfigurer.gitRepositoryStarterFilePath, false, fileContents);
 }
@@ -102,11 +102,11 @@ void generateGitignore() {
 
     cout << "  > .gitignore" << endl;
 
-    string fileContents = "target/\n";
-    fileContents += "\n";
-    fileContents += ".classpath\n";
-    fileContents += ".project\n";
-    fileContents += ".settings\n";
+    string fileContents ("target/\n");
+            fileContents += "\n";
+            fileContents += ".classpath\n";
+            fileContents += ".project\n";
+            fileContents += ".settings\n";
 
     writeTo(applicationConfigurer.gitignoreFilePath, false, fileContents);
 }
@@ -121,7 +121,7 @@ void generateReadme() {
 
     cout << "  > README.md" << endl;
 
-    string fileContents = "TODO upon need";
+    string fileContents ("TODO upon need");
 
     writeTo(applicationConfigurer.readmeFilePath, false, fileContents);
 }
