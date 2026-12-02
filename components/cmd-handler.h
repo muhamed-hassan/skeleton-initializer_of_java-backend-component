@@ -1,5 +1,5 @@
-#ifndef CMD_PARAMETERS_VALIDATOR_H
-#define CMD_PARAMETERS_VALIDATOR_H
+#ifndef CMD_HANDLER_H
+#define CMD_HANDLER_H
 
 #include <iostream>
 #include <string>
@@ -7,6 +7,20 @@
 
 using namespace std;
 
+
+struct CmdParameters {
+
+    string projectName;
+
+    string componentPurpose;
+
+} cmdParameters;
+
+string extractValue(string cmdParameter) {
+
+    string extractedValue = cmdParameter.substr(cmdParameter.find_first_of('=', 0) + 1);
+    return extractedValue;
+}
 
 void validateCmdParameters(string projectName, string componentPurpose) {
 
@@ -27,6 +41,26 @@ void validateCmdParameters(string projectName, string componentPurpose) {
     if (projectNamePatternCheckFailed || componentPurposePatternCheckFailed) {
         exit(-1);
     }
+}
+
+void handleCmdParameters(int parametersCount, char *parametersValues[]) {
+
+    if (parametersCount != 3) {
+        cerr << "Program terminated abnormally due to insufficient number of parameters !" << endl;
+        exit(-1);
+    }
+
+    cout << "\n> Handling CMD parameters:" << endl;
+
+    cout << "  > extraction" << endl;
+    string projectName = extractValue(((string) parametersValues[1]));
+    string componentPurpose = extractValue(((string) parametersValues[2]));
+
+    cout << "  > validation" << endl;
+    validateCmdParameters(projectName, componentPurpose);
+
+    cmdParameters.projectName = projectName;
+    cmdParameters.componentPurpose = componentPurpose;
 }
 
 #endif

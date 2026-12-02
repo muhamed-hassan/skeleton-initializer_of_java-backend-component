@@ -33,10 +33,4 @@ string getFullPathOfOutputDirectory() {
     return path;
 }
 
-string extractValue(string cmdParameter) {
-
-    string extractedValue = cmdParameter.substr(cmdParameter.find_first_of('=', 0) + 1);
-    return extractedValue;
-}
-
 #endif

@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include "../launcher/utilities.h"
 
 using namespace std;
 
@@ -143,10 +144,10 @@ struct ApplicationConfigurer {
         productionProfilePropertiesFilePath = resourcesDirectoryPath + "\\application-production.properties";
     }
 
-    void initConfigurations(string projectName, string outputDirectory) {
+    void initConfigurations(string projectName) {
 
         projectName = projectName;
-        outputDirectory = outputDirectory;
+        outputDirectory = getFullPathOfOutputDirectory();
 
         projectDirectoryPath = outputDirectory + "\\" + projectName;
 
