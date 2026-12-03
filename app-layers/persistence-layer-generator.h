@@ -66,8 +66,8 @@ void generateCustomGrantedAuthorityEntity() {
             fileContents += "\tprivate int id;\n";
             fileContents += "\n";
             fileContents += "\t@ManyToOne\n";
-            fileContents += "\t@JoinColumn(name = \"ui_screen_id\")\n";
-            fileContents += "\tprivate UiScreen uiScreen;\n";
+            fileContents += "\t@JoinColumn(name = \"screen_id\")\n";
+            fileContents += "\tprivate Screen screen;\n";
             fileContents += "\n";
             fileContents += "\t@ManyToOne\n";
             fileContents += "\t@JoinColumn(name = \"system_actor_id\")\n";
@@ -81,12 +81,12 @@ void generateCustomGrantedAuthorityEntity() {
             fileContents += "\t\tthis.id = id;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\tpublic UiScreen getUiScreen() {\n";
-            fileContents += "\t\treturn uiScreen;\n";
+            fileContents += "\tpublic Screen getScreen() {\n";
+            fileContents += "\t\treturn screen;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\tpublic void setUiScreen(UiScreen uiScreen) {\n";
-            fileContents += "\t\tthis.uiScreen = uiScreen;\n";
+            fileContents += "\tpublic void setScreen(Screen screen) {\n";
+            fileContents += "\t\tthis.screen = screen;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += "\tpublic SystemActor getSystemActor() {\n";
@@ -99,7 +99,7 @@ void generateCustomGrantedAuthorityEntity() {
             fileContents += "\n";
             fileContents += "\t@Override\n";
             fileContents += "\tpublic String getAuthority() {\n";
-            fileContents += "\t\treturn uiScreen.getScreenName() + \"|\" + uiScreen.getScreenType().getType();\n";
+            fileContents += "\t\treturn screen.getName();\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += getContentOfHashcode();
@@ -112,57 +112,6 @@ void generateCustomGrantedAuthorityEntity() {
 }
 
 /*
-- Path of "ScreenType.java"
-  - `project-name` > src > main > java > app > persistence > entities > ScreenType.java
-*/
-void generateScreenTypeEntity() {
-
-    string fileContents ("package app.persistence.entities;\n");
-            fileContents += "\n";
-            fileContents += "import java.util.Objects;\n";
-            fileContents += "\n";
-            fileContents += "import javax.persistence.Entity;\n";
-            fileContents += "import javax.persistence.GeneratedValue;\n";
-            fileContents += "import javax.persistence.GenerationType;\n";
-            fileContents += "import javax.persistence.Id;\n";
-            fileContents += "import javax.persistence.Table;\n";
-            fileContents += "\n";
-            fileContents += "@Table(name = \"screen_type\")\n";
-            fileContents += "@Entity\n";
-            fileContents += "public class ScreenType {\n";
-            fileContents += "\n";
-            fileContents += "\t@Id\n";
-            fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
-            fileContents += "\tprivate int id;\n";
-            fileContents += "\n";
-            fileContents += "\tprivate String type;\n";
-            fileContents += "\n";
-            fileContents += "\tpublic int getId() {\n";
-            fileContents += "\t\treturn id;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += "\tpublic void setId(int id) {\n";
-            fileContents += "\t\tthis.id = id;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += "\tpublic String getType() {\n";
-            fileContents += "\t\treturn type;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += "\tpublic void setType(String type) {\n";
-            fileContents += "\t\tthis.type = type;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += getContentOfHashcode();
-            fileContents += "\n";
-            fileContents += getContentOfEquals("ScreenType");
-            fileContents += "\n";
-            fileContents += "}\n";
-
-    writeTo(applicationConfigurer.screenTypeEntityFilePath, false, fileContents);
-}
-
-/*
 - Path of "SystemActor.java"
   - `project-name` > src > main > java > app > persistence > entities > SystemActor.java
 */
@@ -171,14 +120,11 @@ void generateSystemActorEntity() {
     string fileContents ("package app.persistence.entities;\n");
             fileContents += "\n";
             fileContents += "import java.util.Objects;\n";
-            fileContents += "import java.util.List;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Entity;\n";
-            fileContents += "import javax.persistence.FetchType;\n";
             fileContents += "import javax.persistence.GeneratedValue;\n";
             fileContents += "import javax.persistence.GenerationType;\n";
             fileContents += "import javax.persistence.Id;\n";
-            fileContents += "import javax.persistence.OneToMany;\n";
             fileContents += "import javax.persistence.Table;\n";
             fileContents += "\n";
             fileContents += "@Table(name = \"system_actor\")\n";
@@ -189,10 +135,8 @@ void generateSystemActorEntity() {
             fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
             fileContents += "\tprivate int id;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate String type;\n";
-            fileContents += "\n";
-            fileContents += "\t@OneToMany(mappedBy = \"systemActor\", fetch = FetchType.EAGER)\n";
-            fileContents += "\tprivate List<CustomGrantedAuthority> authorities;\n";
             fileContents += "\n";
             fileContents += "\tpublic int getId() {\n";
             fileContents += "\t\treturn id;\n";
@@ -210,13 +154,6 @@ void generateSystemActorEntity() {
             fileContents += "\t\tthis.type = type;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\tpublic List<CustomGrantedAuthority> getAuthorities() {\n";
-            fileContents += "\t\treturn authorities;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += "\tpublic void setAuthorities(List<CustomGrantedAuthority> authorities) {\n";
-            fileContents += "\t\tthis.authorities = authorities;\n";
-            fileContents += "\t}\n";
             fileContents += getContentOfHashcode();
             fileContents += "\t}\n";
             fileContents += "\n";
@@ -261,6 +198,9 @@ void generateSystemSecurityConfigurationEntity() {
             fileContents += "\t@Column(name = \"authentication_path\")\n";
             fileContents += "\tprivate String authenticationPath;\n";
             fileContents += "\n";
+            fileContents += "\t@Column(name = \"automated_system_name\")\n";
+            fileContents += "\tprivate String automatedSystemName;\n";
+            fileContents += "\n";
             fileContents += "\tpublic int getId() {\n";
             fileContents += "\t\treturn id;\n";
             fileContents += "\t}\n";
@@ -285,9 +225,21 @@ void generateSystemSecurityConfigurationEntity() {
             fileContents += "\t\tthis.jwtExpiration = jwtExpiration;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += getContentOfHashcode();
+            fileContents += "\tpublic String getAuthenticationPath() {\n";
+            fileContents += "\t\treturn authenticationPath;\n";
+            fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += getContentOfEquals("SystemSecurityConfiguration");
+            fileContents += "\tpublic void setAuthenticationPath(String authenticationPath) {\n";
+            fileContents += "\t\tthis.authenticationPath = authenticationPath;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getAutomatedSystemName() {\n";
+            fileContents += "\t\treturn automatedSystemName;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setAutomatedSystemName(String automatedSystemName) {\n";
+            fileContents += "\t\tthis.automatedSystemName = automatedSystemName;\n";
+            fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -295,10 +247,10 @@ void generateSystemSecurityConfigurationEntity() {
 }
 
 /*
-- Path of "UiScreen.java"
-  - `project-name` > src > main > java > app > persistence > entities > UiScreen.java
+- Path of "Screen.java"
+  - `project-name` > src > main > java > app > persistence > entities > Screen.java
 */
-void generateUiScreenEntity() {
+void generateScreenEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
             fileContents += "\n";
@@ -309,24 +261,18 @@ void generateUiScreenEntity() {
             fileContents += "import javax.persistence.GeneratedValue;\n";
             fileContents += "import javax.persistence.GenerationType;\n";
             fileContents += "import javax.persistence.Id;\n";
-            fileContents += "import javax.persistence.JoinColumn;\n";
-            fileContents += "import javax.persistence.ManyToOne;\n";
             fileContents += "import javax.persistence.Table;\n";
             fileContents += "\n";
-            fileContents += "@Table(name = \"ui_screen\")\n";
+            fileContents += "@Table\n";
             fileContents += "@Entity\n";
-            fileContents += "public class UiScreen {\n";
+            fileContents += "public class Screen {\n";
             fileContents += "\n";
             fileContents += "\t@Id\n";
             fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
             fileContents += "\tprivate int id;\n";
             fileContents += "\n";
-            fileContents += "\t@Column(name = \"screen_name\")\n";
-            fileContents += "\tprivate String screenName;\n";
-            fileContents += "\n";
-            fileContents += "\t@ManyToOne\n";
-            fileContents += "\t@JoinColumn(name = \"screen_type_id\")\n";
-            fileContents += "\tprivate ScreenType screenType;\n";
+            fileContents += "\t@Column\n";
+            fileContents += "\tprivate String name;\n";
             fileContents += "\n";
             fileContents += "\tpublic int getId() {\n";
             fileContents += "\t\treturn id;\n";
@@ -336,29 +282,21 @@ void generateUiScreenEntity() {
             fileContents += "\t\tthis.id = id;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\tpublic String getScreenName() {\n";
-            fileContents += "\t\treturn screenName;\n";
+            fileContents += "\tpublic String getName() {\n";
+            fileContents += "\t\treturn name;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
-            fileContents += "\tpublic void setScreenName(String screenName) {\n";
-            fileContents += "\t\tthis.screenName = screenName;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += "\tpublic ScreenType getScreenType() {\n";
-            fileContents += "\t\treturn screenType;\n";
-            fileContents += "\t}\n";
-            fileContents += "\n";
-            fileContents += "\tpublic void setScreenType(ScreenType screenType) {\n";
-            fileContents += "\t\tthis.screenType = screenType;\n";
+            fileContents += "\tpublic void setName(String Name) {\n";
+            fileContents += "\t\tthis.name = name;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += getContentOfHashcode();
             fileContents += "\n";
-            fileContents += getContentOfEquals("UiScreen");
+            fileContents += getContentOfEquals("Screen");
             fileContents += "\n";
             fileContents += "}\n";
 
-    writeTo(applicationConfigurer.uiScreenEntityFilePath, false, fileContents);
+    writeTo(applicationConfigurer.screenEntityFilePath, false, fileContents);
 }
 
 /*
@@ -377,12 +315,15 @@ void generateUserEntity() {
             fileContents += "import javax.persistence.GeneratedValue;\n";
             fileContents += "import javax.persistence.GenerationType;\n";
             fileContents += "import javax.persistence.Id;\n";
+            fileContents += "import javax.persistence.Table;\n";
             fileContents += "import javax.persistence.JoinColumn;\n";
             fileContents += "import javax.persistence.ManyToOne;\n";
+            fileContents += "import javax.persistence.Transient‎;\n";
             fileContents += "\n";
             fileContents += "import org.springframework.security.core.GrantedAuthority;\n";
             fileContents += "import org.springframework.security.core.userdetails.UserDetails;\n";
             fileContents += "\n";
+            fileContents += "@Table\n";
             fileContents += "@Entity\n";
             fileContents += "public class User implements UserDetails {\n";
             fileContents += "\n";
@@ -390,14 +331,19 @@ void generateUserEntity() {
             fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
             fileContents += "\tprivate int id;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate String username;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate String password;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate String name;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate String mobile;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate String email;\n";
             fileContents += "\n";
             fileContents += "\t@Column(name = \"account_non_expired\")\n";
@@ -409,11 +355,15 @@ void generateUserEntity() {
             fileContents += "\t@Column(name = \"credentials_non_expired\")\n";
             fileContents += "\tprivate boolean credentialsNonExpired;\n";
             fileContents += "\n";
+            fileContents += "\t@Column\n";
             fileContents += "\tprivate boolean enabled;\n";
             fileContents += "\n";
             fileContents += "\t@ManyToOne\n";
             fileContents += "\t@JoinColumn(name = \"system_actor_id\")\n";
             fileContents += "\tprivate SystemActor systemActor;\n";
+            fileContents += "\n";
+            fileContents += "\t@Transient‎\n";
+            fileContents += "\tprivate Collection<? extends GrantedAuthority> authorities;\n";
             fileContents += "\n";
             fileContents += "\tpublic int getId() {\n";
             fileContents += "\t\treturn id;\n";
@@ -423,6 +373,7 @@ void generateUserEntity() {
             fileContents += "\t\tthis.id = id;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
+            fileContents += "\t@Override\n";
             fileContents += "\tpublic String getUsername() {\n";
             fileContents += "\t\treturn username;\n";
             fileContents += "\t}\n";
@@ -431,6 +382,7 @@ void generateUserEntity() {
             fileContents += "\t\tthis.username = username;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
+            fileContents += "\t@Override\n";
             fileContents += "\tpublic String getPassword() {\n";
             fileContents += "\t\treturn username;\n";
             fileContents += "\t}\n";
@@ -463,6 +415,7 @@ void generateUserEntity() {
             fileContents += "\t\tthis.email = email;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
+            fileContents += "\t@Override\n";
             fileContents += "\tpublic boolean isAccountNonExpired() {\n";
             fileContents += "\t\treturn accountNonExpired;\n";
             fileContents += "\t}\n";
@@ -471,6 +424,7 @@ void generateUserEntity() {
             fileContents += "\t\tthis.accountNonExpired = accountNonExpired;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
+            fileContents += "\t@Override\n";
             fileContents += "\tpublic boolean isAccountNonLocked() {\n";
             fileContents += "\t\treturn accountNonLocked;\n";
             fileContents += "\t}\n";
@@ -479,6 +433,7 @@ void generateUserEntity() {
             fileContents += "\t\tthis.accountNonLocked = accountNonLocked;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
+            fileContents += "\t@Override\n";
             fileContents += "\tpublic boolean isCredentialsNonExpired() {\n";
             fileContents += "\t\treturn credentialsNonExpired;\n";
             fileContents += "\t}\n";
@@ -487,6 +442,7 @@ void generateUserEntity() {
             fileContents += "\t\tthis.credentialsNonExpired = credentialsNonExpired;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
+            fileContents += "\t@Override\n";
             fileContents += "\tpublic boolean isEnabled() {\n";
             fileContents += "\t\treturn enabled;\n";
             fileContents += "\t}\n";
@@ -505,7 +461,11 @@ void generateUserEntity() {
             fileContents += "\n";
             fileContents += "\t@Override\n";
             fileContents += "\tpublic Collection<? extends GrantedAuthority> getAuthorities() {\n";
-            fileContents += "\t\treturn systemActor.getAuthorities();\n";
+            fileContents += "\t\treturn authorities;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setAuthorities(Collection<? extends GrantedAuthority> authorities) {\n";
+            fileContents += "\t\tthis.authorities = authorities;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += getContentOfHashcode();
@@ -524,10 +484,9 @@ void generateUserEntity() {
 void generateEntitiesOfAuthorizationLayer() {
 
     generateCustomGrantedAuthorityEntity();
-    generateScreenTypeEntity();
     generateSystemActorEntity();
     generateSystemSecurityConfigurationEntity();
-    generateUiScreenEntity();
+    generateScreenEntity();
     generateUserEntity();
 }
 

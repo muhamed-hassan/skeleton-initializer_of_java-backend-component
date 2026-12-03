@@ -59,7 +59,6 @@ void generateJwtAuthorizationFilter() {
             fileContents += "import java.io.IOException;\n";
             fileContents += "import java.util.ArrayList;\n";
             fileContents += "import java.util.Iterator;\n";
-            fileContents += "import java.util.List;\n";
             fileContents += "\n";
             fileContents += "import javax.servlet.FilterChain;\n";
             fileContents += "import javax.servlet.ServletException;\n";
@@ -99,9 +98,9 @@ void generateJwtAuthorizationFilter() {
             fileContents += "\t\t\t\t\t\t\t\t\t\t\t.parseClaimsJws(token);\n";
             fileContents += "\n";
             fileContents += "\t\t\tString username = parsedToken.getBody().getSubject();\n";
-            fileContents += "\t\t\tList<String> roles = (List<String>) parsedToken.getBody().get(\"rol\");\n";
+            fileContents += "\t\t\tArrayList<String> roles = (ArrayList<String>) parsedToken.getBody().get(\"rol\");\n";
             fileContents += "\n";
-            fileContents += "\t\t\tList<SimpleGrantedAuthority> authorities = new ArrayList<SimpleGrantedAuthority>();\n";
+            fileContents += "\t\t\tArrayList<SimpleGrantedAuthority> authorities = new ArrayList<SimpleGrantedAuthority>();\n";
             fileContents += "\t\t\tIterator<String> iterator = roles.iterator();\n";
             fileContents += "\t\t\twhile (iterator.hasNext()) {\n";
             fileContents += "\t\t\t\tString currentElement = iterator.next();\n";

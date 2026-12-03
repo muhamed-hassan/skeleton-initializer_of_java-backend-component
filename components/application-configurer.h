@@ -42,10 +42,9 @@ struct ApplicationConfigurer {
     string persistenceLayerDirectoryPath;
     string entitiesDirectoryPath;
     string customGrantedAuthorityEntityFilePath; // authorization-layer
-    string screenTypeEntityFilePath; // authorization-layer
     string systemActorEntityFilePath; // authorization-layer
     string systemSecurityConfigurationEntityFilePath; // authorization-layer
-    string uiScreenEntityFilePath; // authorization-layer
+    string screenEntityFilePath; // authorization-layer
     string userEntityFilePath; // authorization-layer
     string repositoriesDirectoryPath;
     string systemSecurityConfigurationRepositoryFilePath; // authorization-layer
@@ -112,10 +111,9 @@ struct ApplicationConfigurer {
         persistenceLayerDirectoryPath = javaDirectoryPath + "\\app\\persistence";
         entitiesDirectoryPath = persistenceLayerDirectoryPath + "\\entities";
         customGrantedAuthorityEntityFilePath = entitiesDirectoryPath + "\\CustomGrantedAuthority.java"; // authorization-layer
-        screenTypeEntityFilePath = entitiesDirectoryPath + "\\ScreenType.java"; // authorization-layer
         systemActorEntityFilePath = entitiesDirectoryPath + "\\SystemActor.java"; // authorization-layer
         systemSecurityConfigurationEntityFilePath = entitiesDirectoryPath + "\\SystemSecurityConfiguration.java"; // authorization-layer
-        uiScreenEntityFilePath = entitiesDirectoryPath + "\\UiScreen.java"; // authorization-layer
+        screenEntityFilePath = entitiesDirectoryPath + "\\Screen.java"; // authorization-layer
         userEntityFilePath = entitiesDirectoryPath + "\\User.java"; // authorization-layer
         repositoriesDirectoryPath = persistenceLayerDirectoryPath + "\\repositories";
         systemSecurityConfigurationRepositoryFilePath = repositoriesDirectoryPath + "\\SystemSecurityConfigurationRepository.java"; // authorization-layer
