@@ -105,6 +105,11 @@ void addDbDependency() {
             fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
             fileContents += "\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n";
             fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>lib</groupId>\n";
+            fileContents += "\t\t\t<artifactId>jpa-extras</artifactId>\n";
+            fileContents += "\t\t\t<version>1.0</version>\n";
+            fileContents += "\t\t</dependency>\n";
             fileContents += "\t\t<!-- END of DB dependency -->\n";
 
     writeTo(applicationConfigurer.pomFilePath, true, fileContents);

@@ -121,6 +121,7 @@ void generateSystemActorEntity() {
             fileContents += "\n";
             fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
+            fileContents += "import javax.persistence.Column;\n";
             fileContents += "import javax.persistence.Entity;\n";
             fileContents += "import javax.persistence.GeneratedValue;\n";
             fileContents += "import javax.persistence.GenerationType;\n";
@@ -155,7 +156,6 @@ void generateSystemActorEntity() {
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += getContentOfHashcode();
-            fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += getContentOfEquals("SystemActor");
             fileContents += "\n";
@@ -307,8 +307,8 @@ void generateUserEntity() {
 
     string fileContents ("package app.persistence.entities;\n");
             fileContents += "\n";
-            fileContents += "import java.util.Objects;\n";
             fileContents += "import java.util.Collection;\n";
+            fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
             fileContents += "import javax.persistence.Column;\n";
             fileContents += "import javax.persistence.Entity;\n";
@@ -384,11 +384,11 @@ void generateUserEntity() {
             fileContents += "\n";
             fileContents += "\t@Override\n";
             fileContents += "\tpublic String getPassword() {\n";
-            fileContents += "\t\treturn username;\n";
+            fileContents += "\t\treturn password;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += "\tpublic void setPassword(String password) {\n";
-            fileContents += "\t\tthis.username = username;\n";
+            fileContents += "\t\tthis.password = password;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += "\tpublic String getName() {\n";
@@ -498,13 +498,13 @@ void generateSystemSecurityConfigurationRepository() {
 
     string fileContents ("package app.persistence.repositories;\n");
             fileContents += "\n";
-            fileContents += "import org.springframework.data.jpa.repository.JpaRepository;\n";
             fileContents += "import org.springframework.stereotype.Repository;\n";
             fileContents += "\n";
             fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
+            fileContents += "import lib.persistence.repositories.BaseRepository;\n";
             fileContents += "\n";
             fileContents += "@Repository\n";
-            fileContents += "public interface SystemSecurityConfigurationRepository extends JpaRepository<SystemSecurityConfiguration, Integer> {\n";
+            fileContents += "public class SystemSecurityConfigurationRepository extends BaseRepository<SystemSecurityConfiguration> {\n";
             fileContents += "\n";
             fileContents += "}\n";
 
@@ -519,19 +519,75 @@ void generateUserRepository() {
 
     string fileContents ("package app.persistence.repositories;\n");
             fileContents += "\n";
-            fileContents += "import org.springframework.data.jpa.repository.JpaRepository;\n";
+            fileContents += "import javax.persistence.NoResultException;\n";
+            fileContents += "\n";
+            fileContents += "import org.springframework.security.core.userdetails.UsernameNotFoundException;\n";
             fileContents += "import org.springframework.stereotype.Repository;\n";
             fileContents += "\n";
             fileContents += "import app.persistence.entities.User;\n";
+            fileContents += "import lib.persistence.repositories.BaseRepository;\n";
             fileContents += "\n";
             fileContents += "@Repository\n";
-            fileContents += "public interface UserRepository extends JpaRepository<User, Integer> {\n";
+            fileContents += "public class UserRepository extends BaseRepository<User> {\n";
             fileContents += "\n";
-            fileContents += "\tUser findByUsername(String username);\n";
+            fileContents += "\tpublic User findByUsername(String username) {\n";
+            fileContents += "\n";
+            fileContents += "\t\tString query = \"SELECT user \" +\n";
+            fileContents += "\t\t\t\t\t\t\"FROM   User user \" +\n";
+            fileContents += "\t\t\t\t\t\t\"WHERE  user.username = :usernameParam\";\n";
+            fileContents += "\n";
+            fileContents += "\t\tUser user;\n";
+            fileContents += "\t\ttry {\n";
+            fileContents += "\n";
+            fileContents += "\t\t\tuser = entityManager.createQuery(query, User.class)\n";
+            fileContents += "\t\t\t\t\t\t\t\t.setParameter(\"usernameParam\", username)\n";
+            fileContents += "\t\t\t\t\t\t\t\t.getSingleResult();\n";
+            fileContents += "\n";
+            fileContents += "\t\t} catch (NoResultException e) {\n";
+            fileContents += "\t\t\tthrow new UsernameNotFoundException(\"The user with username \" + username + \" does not exist\");\n";
+            fileContents += "\t\t}\n";
+            fileContents += "\n";
+            fileContents += "\t\treturn user;\n";
+            fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += "}\n";
 
     writeTo(applicationConfigurer.userRepositoryFilePath, false, fileContents);
+}
+
+/*
+- Path of "CustomGrantedAuthorityRepository.java"
+  - `project-name` > src > main > java > app > persistence > repositories > CustomGrantedAuthorityRepository.java
+*/
+void generateCustomGrantedAuthorityRepository() {
+
+    string fileContents ("package app.persistence.repositories;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.ArrayList;\n";
+            fileContents += "\n";
+            fileContents += "import org.springframework.stereotype.Repository;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.CustomGrantedAuthority;\n";
+            fileContents += "import lib.persistence.repositories.BaseRepository;\n";
+            fileContents += "\n";
+            fileContents += "@Repository\n";
+            fileContents += "public class CustomGrantedAuthorityRepository extends BaseRepository<CustomGrantedAuthority> {\n";
+            fileContents += "\n";
+            fileContents += "\tpublic ArrayList<CustomGrantedAuthority> findAllBySystemActorId(int systemActorId) {\n";
+            fileContents += "\n";
+            fileContents += "\t\tString query = \"SELECT customGrantedAuthority \" +\n";
+            fileContents += "\t\t\t\t\t\t\"FROM   CustomGrantedAuthority customGrantedAuthority \" +\n";
+            fileContents += "\t\t\t\t\t\t\"WHERE  customGrantedAuthority.systemActor.id = :idParam\";\n";
+            fileContents += "\n";
+            fileContents += "\t\tArrayList<CustomGrantedAuthority> authorities = (ArrayList<CustomGrantedAuthority>) entityManager\n";
+            fileContents += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t.createQuery(query, CustomGrantedAuthority.class)\n";
+            fileContents += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t.setParameter(\"idParam\", systemActorId)\n";
+            fileContents += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t.getResultList();\n";
+            fileContents += "\t\treturn authorities;\n";
+            fileContents += "\t}\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.customGrantedAuthorityRepositoryFilePath, false, fileContents);
 }
 
 /*
@@ -542,6 +598,7 @@ void generateRepositoriesOfAuthorizationLayer() {
 
     generateSystemSecurityConfigurationRepository();
     generateUserRepository();
+    generateCustomGrantedAuthorityRepository();
 }
 
 /* *********************************************************************************************** */

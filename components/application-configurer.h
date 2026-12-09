@@ -49,6 +49,7 @@ struct ApplicationConfigurer {
     string repositoriesDirectoryPath;
     string systemSecurityConfigurationRepositoryFilePath; // authorization-layer
     string userRepositoryFilePath; // authorization-layer
+    string customGrantedAuthorityRepositoryFilePath; // authorization-layer
     string persistenceLayerExceptionsDirectoryPath;
 
     string domainLayerDirectoryPath;
@@ -118,6 +119,7 @@ struct ApplicationConfigurer {
         repositoriesDirectoryPath = persistenceLayerDirectoryPath + "\\repositories";
         systemSecurityConfigurationRepositoryFilePath = repositoriesDirectoryPath + "\\SystemSecurityConfigurationRepository.java"; // authorization-layer
         userRepositoryFilePath = repositoriesDirectoryPath + "\\UserRepository.java"; // authorization-layer
+        customGrantedAuthorityRepositoryFilePath = repositoriesDirectoryPath + "\\CustomGrantedAuthorityRepository.java"; // authorization-layer
         persistenceLayerExceptionsDirectoryPath = repositoriesDirectoryPath + "\\exceptions";
     }
 

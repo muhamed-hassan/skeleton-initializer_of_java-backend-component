@@ -15,7 +15,7 @@ using namespace std;
 */
 void generateCorsFilter() {
 
-    string fileContents ("package app.infrastructure.configurations;\n");
+    string fileContents ("package app.infrastructure.configurations.security;\n");
             fileContents += "\n";
             fileContents += "import java.io.IOException;\n";
             fileContents += "\n";
@@ -161,7 +161,7 @@ void generateSecurityConfigurations() {
             fileContents += "\t@Override\n";
             fileContents += "\tprotected void configure(HttpSecurity http) throws Exception {\n";
             fileContents += "\n";
-            fileContents += "\t\tSystemSecurityConfiguration systemSecurityConfiguration = userService.loadJwtConfigs();\n";
+            fileContents += "\t\tSystemSecurityConfiguration systemSecurityConfiguration = userService.getSystemSecurityConfiguration();\n";
             fileContents += "\n";
             fileContents += "\t\thttp.csrf().disable()\n";
             fileContents += "\t\t\t.authorizeRequests()\n";
