@@ -8,7 +8,6 @@
 using namespace std;
 
 
-/** =================================== authorization-layer =================================== **/
 string getContentOfHashcode() {
 
     string hashcode ("\t@Override\n");
@@ -39,11 +38,11 @@ string getContentOfEquals(string entityName) {
 
 /*
 - Path of "CustomGrantedAuthority.java"
-  - `project-name` > src > main > java > app > persistence > entities > CustomGrantedAuthority.java
+  - `project-name` > src > main > java > app > persistence > entities > security > CustomGrantedAuthority.java
 */
-void generateCustomGrantedAuthorityEntity() {
+void generateCustomGrantedAuthorityFile() {
 
-    string fileContents ("package app.persistence.entities;\n");
+    string fileContents ("package app.persistence.entities.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
@@ -113,11 +112,11 @@ void generateCustomGrantedAuthorityEntity() {
 
 /*
 - Path of "SystemActor.java"
-  - `project-name` > src > main > java > app > persistence > entities > SystemActor.java
+  - `project-name` > src > main > java > app > persistence > entities > security > SystemActor.java
 */
-void generateSystemActorEntity() {
+void generateSystemActorFile() {
 
-    string fileContents ("package app.persistence.entities;\n");
+    string fileContents ("package app.persistence.entities.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
@@ -166,11 +165,11 @@ void generateSystemActorEntity() {
 
 /*
 - Path of "SystemSecurityConfiguration.java"
-  - `project-name` > src > main > java > app > persistence > entities > SystemSecurityConfiguration.java
+  - `project-name` > src > main > java > app > persistence > entities > security > SystemSecurityConfiguration.java
 */
-void generateSystemSecurityConfigurationEntity() {
+void generateSystemSecurityConfigurationFile() {
 
-    string fileContents ("package app.persistence.entities;\n");
+    string fileContents ("package app.persistence.entities.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
@@ -248,11 +247,11 @@ void generateSystemSecurityConfigurationEntity() {
 
 /*
 - Path of "Screen.java"
-  - `project-name` > src > main > java > app > persistence > entities > Screen.java
+  - `project-name` > src > main > java > app > persistence > entities > security > Screen.java
 */
-void generateScreenEntity() {
+void generateScreenFile() {
 
-    string fileContents ("package app.persistence.entities;\n");
+    string fileContents ("package app.persistence.entities.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.Objects;\n";
             fileContents += "\n";
@@ -301,11 +300,11 @@ void generateScreenEntity() {
 
 /*
 - Path of "User.java"
-  - `project-name` > src > main > java > app > persistence > entities > User.java
+  - `project-name` > src > main > java > app > persistence > entities > security > User.java
 */
-void generateUserEntity() {
+void generateUserFile() {
 
-    string fileContents ("package app.persistence.entities;\n");
+    string fileContents ("package app.persistence.entities.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.Collection;\n";
             fileContents += "import java.util.Objects;\n";
@@ -478,29 +477,284 @@ void generateUserEntity() {
 }
 
 /*
-  - `project-name` > src > main > java > app > persistence >
-       entities (add entities that belongs to authorization-layer from business-component-1)
-*/
-void generateEntitiesOfAuthorizationLayer() {
+  - `project-name` > src > main > java > app > persistence >  entities > security
 
-    generateCustomGrantedAuthorityEntity();
-    generateSystemActorEntity();
-    generateSystemSecurityConfigurationEntity();
-    generateScreenEntity();
-    generateUserEntity();
+  ** taken from entities that belongs to authorization-layer in business-component-1
+*/
+void generateAuthorizationLayerEntities() {
+
+    mkdirInProjectLayout(applicationConfigurer.authorizationLayerEntitiesDirectoryPath);
+    generateCustomGrantedAuthorityFile();
+    generateSystemActorFile();
+    generateSystemSecurityConfigurationFile();
+    generateScreenFile();
+    generateUserFile();
+}
+
+
+/*
+- Path of "Validator.java"
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > Validator.java
+*/
+void generateValidatorFile() {
+
+    string fileContents ("package app.persistence.entities.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
+            fileContents += "\n";
+            fileContents += "import javax.persistence.Column;\n";
+            fileContents += "import javax.persistence.Entity;\n";
+            fileContents += "import javax.persistence.GeneratedValue;\n";
+            fileContents += "import javax.persistence.GenerationType;\n";
+            fileContents += "import javax.persistence.Id;\n";
+            fileContents += "import javax.persistence.Table;\n";
+            fileContents += "\n";
+            fileContents += "@Table\n";
+            fileContents += "@Entity\n";
+            fileContents += "public class Validator {\n";
+            fileContents += "\n";
+            fileContents += "\t@Id\n";
+            fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
+            fileContents += "\tprivate int id;\n";
+            fileContents += "\n";
+            fileContents += "\t@Column\n";
+            fileContents += "\tprivate String name;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic int getId() {\n";
+            fileContents += "\t\treturn id;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setId(int id) {\n";
+            fileContents += "\t\tthis.id = id;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getName() {\n";
+            fileContents += "\t\treturn name;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setName(String name) {\n";
+            fileContents += "\t\tthis.name = name;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += getContentOfHashcode();
+            fileContents += "\n";
+            fileContents += getContentOfEquals("Validator");
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.validatorEntityFilePath, false, fileContents);
+}
+
+/*
+- Path of "ValidationRule.java"
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > ValidationRule.java
+*/
+void generateValidationRuleFile() {
+
+    string fileContents ("package app.persistence.entities.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
+            fileContents += "\n";
+            fileContents += "import javax.persistence.Column;\n";
+            fileContents += "import javax.persistence.Entity;\n";
+            fileContents += "import javax.persistence.GeneratedValue;\n";
+            fileContents += "import javax.persistence.GenerationType;\n";
+            fileContents += "import javax.persistence.Id;\n";
+            fileContents += "import javax.persistence.Inheritance;\n";
+            fileContents += "import javax.persistence.InheritanceType;\n";
+            fileContents += "import javax.persistence.JoinColumn;\n";
+            fileContents += "import javax.persistence.ManyToOne;\n";
+            fileContents += "import javax.persistence.Table;\n";
+            fileContents += "\n";
+            fileContents += "@Table(name = \"validation_rule\")\n";
+            fileContents += "@Entity\n";
+            fileContents += "@Inheritance(strategy = InheritanceType.JOINED)\n";
+            fileContents += "public abstract class ValidationRule {\n";
+            fileContents += "\n";
+            fileContents += "\t@Id\n";
+            fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
+            fileContents += "\tprivate int id;\n";
+            fileContents += "\n";
+            fileContents += "\t@Column(name = \"field_name\")\n";
+            fileContents += "\tprivate String fieldName; \n";
+            fileContents += "\n";
+            fileContents += "\t@Column(name = \"validation_message\")\n";
+            fileContents += "\tprivate String validationMessage;\n";
+            fileContents += "\n";
+            fileContents += "\t@ManyToOne\n";
+            fileContents += "\t@JoinColumn(name = \"validator_id\")\n";
+            fileContents += "\tprivate Validator validator;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic int getId() {\n";
+            fileContents += "\t\treturn id;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setId(int id) {\n";
+            fileContents += "\t\tthis.id = id;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getFieldName() {\n";
+            fileContents += "\t\treturn fieldName;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setFieldName(String fieldName) {\n";
+            fileContents += "\t\tthis.fieldName = fieldName;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getValidationMessage() {\n";
+            fileContents += "\t\treturn validationMessage;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setValidationMessage(String validationMessage) {\n";
+            fileContents += "\t\tthis.validationMessage = validationMessage;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic Validator getValidator() {\n";
+            fileContents += "\t\treturn validator;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setValidator(Validator validator) {\n";
+            fileContents += "\t\tthis.validator = validator;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += getContentOfHashcode();
+            fileContents += "\n";
+            fileContents += getContentOfEquals("ValidationRule");
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.validationRuleEntityFilePath, false, fileContents);
+}
+
+/*
+- Path of "TextualValidationRule.java"
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > TextualValidationRule.java
+*/
+void generateTextualValidationRuleFile() {
+
+    string fileContents ("package app.persistence.entities.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import javax.persistence.Column;\n";
+            fileContents += "import javax.persistence.Entity;\n";
+            fileContents += "import javax.persistence.PrimaryKeyJoinColumn;\n";
+            fileContents += "import javax.persistence.Table;\n";
+            fileContents += "\n";
+            fileContents += "@Table(name = \"textual_validation_rule\")\n";
+            fileContents += "@Entity\n";
+            fileContents += "@PrimaryKeyJoinColumn(name = \"textual_validation_rule_id\")\n";
+            fileContents += "public class TextualValidationRule extends ValidationRule {\n";
+            fileContents += "\n";
+            fileContents += "\t@Column(name = \"required_message\")\n";
+            fileContents += "\tprivate String requiredMessage;\n";
+            fileContents += "\n";
+            fileContents += "\t@Column(name = \"validation_regex_pattern\")\n";
+            fileContents += "\tprivate String validationRegexPattern;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getRequiredMessage() {\n";
+            fileContents += "\t\treturn requiredMessage;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setRequiredMessage(String requiredMessage) {\n";
+            fileContents += "\t\tthis.requiredMessage = requiredMessage;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getValidationRegexPattern() {\n";
+            fileContents += "\t\treturn validationRegexPattern;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setValidationRegexPattern(String validationRegexPattern) {\n";
+            fileContents += "\t\tthis.validationRegexPattern = validationRegexPattern;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.textualValidationRuleEntityFilePath, false, fileContents);
+}
+
+/*
+- Path of "NumericValidationRule.java"
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > NumericValidationRule.java
+*/
+void generateNumericValidationRuleFile() {
+
+    string fileContents ("package app.persistence.entities.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import javax.persistence.Column;\n";
+            fileContents += "import javax.persistence.Entity;\n";
+            fileContents += "import javax.persistence.PrimaryKeyJoinColumn;\n";
+            fileContents += "import javax.persistence.Table;\n";
+            fileContents += "\n";
+            fileContents += "@Table(name = \"numeric_validation_rule\")\n";
+            fileContents += "@Entity\n";
+            fileContents += "@PrimaryKeyJoinColumn(name = \"numeric_validation_rule_id\")\n";
+            fileContents += "public class NumericValidationRule extends ValidationRule {\n";
+            fileContents += "\n";
+            fileContents += "\t@Column(name = \"validation_comparison_operator\")\n";
+            fileContents += "\tprivate String validationComparisonOperator;\n";
+            fileContents += "\n";
+            fileContents += "\t@Column(name = \"validation_threshold_value\")\n";
+            fileContents += "\tprivate float validationThresholdValue;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic enum ComparisonOperator {\n";
+            fileContents += "\n";
+            fileContents += "\t\tEQ(\"==\"), NE(\"!=\"), GE(\">=\"), LE(\"<=\"), GT(\">\"), LT(\"<\");\n";
+            fileContents += "\n";
+            fileContents += "\t\tprivate String operator;\n";
+            fileContents += "\n";
+            fileContents += "\t\tprivate ComparisonOperator(String operator) {\n";
+            fileContents += "\t\t\tthis.operator = operator;\n";
+            fileContents += "\t\t}\n";
+            fileContents += "\n";
+            fileContents += "\t\tpublic String getOperator() {\n";
+            fileContents += "\t\t\treturn operator;\n";
+            fileContents += "\t\t}\n";
+            fileContents += "\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getValidationComparisonOperator() {\n";
+            fileContents += "\t\treturn validationComparisonOperator;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setValidationComparisonOperator(String validationComparisonOperator) {\n";
+            fileContents += "\t\tthis.validationComparisonOperator = validationComparisonOperator;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic float getValidationThresholdValue() {\n";
+            fileContents += "\t\treturn validationThresholdValue;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setValidationThresholdValue(float validationThresholdValue) {\n";
+            fileContents += "\t\tthis.validationThresholdValue = validationThresholdValue;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.numericValidationRuleEntityFilePath, false, fileContents);
+}
+
+/*
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system
+*/
+void generateWebValidationSystemEntities() {
+
+    mkdirInProjectLayout(applicationConfigurer.webValidationSystemEntitiesDirectoryPath);
+    generateValidatorFile();
+    generateValidationRuleFile();
+    generateTextualValidationRuleFile();
+    generateNumericValidationRuleFile();
 }
 
 /*
 - Path of "SystemSecurityConfigurationRepository.java"
-  - `project-name` > src > main > java > app > persistence > repositories > SystemSecurityConfigurationRepository.java
+  - `project-name` > src > main > java > app > persistence > repositories > security > SystemSecurityConfigurationRepository.java
 */
-void generateSystemSecurityConfigurationRepository() {
+void generateSystemSecurityConfigurationRepositoryFile() {
 
-    string fileContents ("package app.persistence.repositories;\n");
+    string fileContents ("package app.persistence.repositories.security;\n");
             fileContents += "\n";
             fileContents += "import org.springframework.stereotype.Repository;\n";
             fileContents += "\n";
-            fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
+            fileContents += "import app.persistence.entities.security.SystemSecurityConfiguration;\n";
             fileContents += "import lib.persistence.repositories.BaseRepository;\n";
             fileContents += "\n";
             fileContents += "@Repository\n";
@@ -513,18 +767,18 @@ void generateSystemSecurityConfigurationRepository() {
 
 /*
 - Path of "UserRepository.java"
-  - `project-name` > src > main > java > app > persistence > repositories > UserRepository.java
+  - `project-name` > src > main > java > app > persistence > repositories > security > UserRepository.java
 */
-void generateUserRepository() {
+void generateUserRepositoryFile() {
 
-    string fileContents ("package app.persistence.repositories;\n");
+    string fileContents ("package app.persistence.repositories.security;\n");
             fileContents += "\n";
             fileContents += "import javax.persistence.NoResultException;\n";
             fileContents += "\n";
             fileContents += "import org.springframework.security.core.userdetails.UsernameNotFoundException;\n";
             fileContents += "import org.springframework.stereotype.Repository;\n";
             fileContents += "\n";
-            fileContents += "import app.persistence.entities.User;\n";
+            fileContents += "import app.persistence.entities.security.User;\n";
             fileContents += "import lib.persistence.repositories.BaseRepository;\n";
             fileContents += "\n";
             fileContents += "@Repository\n";
@@ -557,17 +811,17 @@ void generateUserRepository() {
 
 /*
 - Path of "CustomGrantedAuthorityRepository.java"
-  - `project-name` > src > main > java > app > persistence > repositories > CustomGrantedAuthorityRepository.java
+  - `project-name` > src > main > java > app > persistence > repositories > security > CustomGrantedAuthorityRepository.java
 */
-void generateCustomGrantedAuthorityRepository() {
+void generateCustomGrantedAuthorityRepositoryFile() {
 
-    string fileContents ("package app.persistence.repositories;\n");
+    string fileContents ("package app.persistence.repositories.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.ArrayList;\n";
             fileContents += "\n";
             fileContents += "import org.springframework.stereotype.Repository;\n";
             fileContents += "\n";
-            fileContents += "import app.persistence.entities.CustomGrantedAuthority;\n";
+            fileContents += "import app.persistence.entities.security.CustomGrantedAuthority;\n";
             fileContents += "import lib.persistence.repositories.BaseRepository;\n";
             fileContents += "\n";
             fileContents += "@Repository\n";
@@ -585,25 +839,103 @@ void generateCustomGrantedAuthorityRepository() {
             fileContents += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t.getResultList();\n";
             fileContents += "\t\treturn authorities;\n";
             fileContents += "\t}\n";
+            fileContents += "\n";
             fileContents += "}\n";
 
     writeTo(applicationConfigurer.customGrantedAuthorityRepositoryFilePath, false, fileContents);
 }
 
 /*
-  - `project-name` > src > main > java > app > persistence >
-       repositories (add repositories that belongs to authorization-layer from business-component-1)
+- Path of "SampleRepository"
+  - `project-name` > src > main > java > app > persistence > repositories > SampleRepository
 */
-void generateRepositoriesOfAuthorizationLayer() {
+void generateSampleRepositoryFile() {
 
-    generateSystemSecurityConfigurationRepository();
-    generateUserRepository();
-    generateCustomGrantedAuthorityRepository();
+    string fileContents ("// ABSTRACT EXAMPLE\n");
+            fileContents += "/*\n";
+            fileContents += "package app.persistence.repositories;\n";
+            fileContents += "\n";
+            fileContents += "import org.springframework.stereotype.Repository;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.DB_ENTITY_NAME;\n";
+            fileContents += "import lib.persistence.repositories.BaseRepository;\n";
+            fileContents += "\n";
+            fileContents += "// Rename SampleRepository as `<DbEntityName>Repository` later\n";
+            fileContents += "@Repository\n";
+            fileContents += "public class SampleRepository extends BaseRepository<DB_ENTITY_NAME> {\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+            fileContents += "*/\n";
+
+    writeTo(applicationConfigurer.sampleRepositoryFilePath, false, fileContents);
 }
 
-/* *********************************************************************************************** */
+/*
+  - `project-name` > src > main > java > app > persistence > repositories > security
 
-// business stuff if any
+  ** taken from repositories that belongs to authorization-layer in business-component-1
+*/
+void generateAuthorizationLayerRepositories() {
+
+    mkdirInProjectLayout(applicationConfigurer.authorizationLayerRepositoriesDirectoryPath);
+    generateSystemSecurityConfigurationRepositoryFile();
+    generateUserRepositoryFile();
+    generateCustomGrantedAuthorityRepositoryFile();
+}
+
+
+/*
+- Path of "ValidatorRepository.java"
+  - `project-name` > src > main > java > app > persistence > repositories > web_validation_system > ValidatorRepository.java
+*/
+void generateValidatorRepositoryFile() {
+
+    string fileContents ("package app.persistence.repositories.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import org.springframework.stereotype.Repository;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.web_validation_system.Validator;\n";
+            fileContents += "import lib.persistence.repositories.BaseRepository;\n";
+            fileContents += "\n";
+            fileContents += "@Repository\n";
+            fileContents += "public class ValidatorRepository extends BaseRepository<Validator> {\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.validatorRepositoryFilePath, false, fileContents);
+}
+
+/*
+- Path of "ValidationRuleRepository.java"
+  - `project-name` > src > main > java > app > persistence > repositories > web_validation_system > ValidationRuleRepository.java
+*/
+void generateValidationRuleRepositoryFile() {
+
+    string fileContents ("package app.persistence.repositories.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import org.springframework.stereotype.Repository;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.web_validation_system.ValidationRule;\n";
+            fileContents += "import lib.persistence.repositories.BaseRepository;\n";
+            fileContents += "\n";
+            fileContents += "@Repository\n";
+            fileContents += "public class ValidationRuleRepository extends BaseRepository<ValidationRule> {\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.validationRuleRepositoryFilePath, false, fileContents);
+}
+
+/*
+  - `project-name` > src > main > java > app > persistence > repositories > web_validation_system
+*/
+void generateWebValidationSystemRepositories() {
+
+    mkdirInProjectLayout(applicationConfigurer.webValidationSystemRepositoriesDirectoryPath);
+    generateValidatorRepositoryFile();
+    generateValidationRuleRepositoryFile();
+}
+
 
 /* *********************************************************************************************** */
 
@@ -611,24 +943,30 @@ void generateRepositoriesOfAuthorizationLayer() {
   # WEB_INTERFACE, WEB_INTERFACE_WITH_MESSAGING:
   ==============================================
   - `project-name` > src > main > java > app > persistence >
-       entities (add entities that belongs to authorization-layer from business-component-1)
-       repositories (add repositories that belongs to authorization-layer from business-component-1 >
-         exceptions
+       entities >
+         security
+         web_validation_system
+       repositories >
+         security
+         web_validation_system
 */
 void generatePersistenceLayer(ComponentType componentType) {
 
     cout << "    > persistence layer" << endl;
 
+    mkdirInProjectLayout(applicationConfigurer.persistenceLayerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.entitiesDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.repositoriesDirectoryPath);
+
     switch (component.type) {
 
         case WEB_INTERFACE:
         case WEB_INTERFACE_WITH_MESSAGING:
-            mkdirInProjectLayout(applicationConfigurer.persistenceLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.entitiesDirectoryPath);
-            generateEntitiesOfAuthorizationLayer();
-            mkdirInProjectLayout(applicationConfigurer.repositoriesDirectoryPath);
-            generateRepositoriesOfAuthorizationLayer();
-            mkdirInProjectLayout(applicationConfigurer.persistenceLayerExceptionsDirectoryPath);
+            generateAuthorizationLayerEntities();
+            generateWebValidationSystemEntities();
+            generateAuthorizationLayerRepositories();
+            generateWebValidationSystemRepositories();
+            generateSampleRepositoryFile();
             break;
 
         case SCHEDULED_JOBS:

@@ -8,14 +8,13 @@
 using namespace std;
 
 
-/** =================================== authorization-layer =================================== **/
 /*
 - Path of "UserService.java"
-  - `project-name` > src > main > java > app > domain > UserService.java
+  - `project-name` > src > main > java > app > domain > security > UserService.java
 */
-void generateUserService() {
+void generateUserServiceFile() {
 
-    string fileContents ("package app.domain;\n");
+    string fileContents ("package app.domain.security;\n");
             fileContents += "\n";
             fileContents += "import java.util.ArrayList;\n";
             fileContents += "\n";
@@ -25,12 +24,12 @@ void generateUserService() {
             fileContents += "import org.springframework.security.core.userdetails.UsernameNotFoundException;\n";
             fileContents += "import org.springframework.stereotype.Service;\n";
             fileContents += "\n";
-            fileContents += "import app.persistence.entities.CustomGrantedAuthority;\n";
-            fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
-            fileContents += "import app.persistence.entities.User;\n";
-            fileContents += "import app.persistence.repositories.CustomGrantedAuthorityRepository;\n";
-            fileContents += "import app.persistence.repositories.SystemSecurityConfigurationRepository;\n";
-            fileContents += "import app.persistence.repositories.UserRepository;\n";
+            fileContents += "import app.persistence.entities.security.CustomGrantedAuthority;\n";
+            fileContents += "import app.persistence.entities.security.SystemSecurityConfiguration;\n";
+            fileContents += "import app.persistence.entities.security.User;\n";
+            fileContents += "import app.persistence.repositories.security.CustomGrantedAuthorityRepository;\n";
+            fileContents += "import app.persistence.repositories.security.SystemSecurityConfigurationRepository;\n";
+            fileContents += "import app.persistence.repositories.security.UserRepository;\n";
             fileContents += "\n";
             fileContents += "@Service\n";
             fileContents += "public class UserService implements UserDetailsService {\n";
@@ -66,12 +65,63 @@ void generateUserService() {
     writeTo(applicationConfigurer.userServiceFilePath, false, fileContents);
 }
 
-/* *********************************************************************************************** */
+/*
+  - `project-name` > src > main > java > app > domain > security
+*/
+void generateServicesOfAuthorizationLayer() {
+
+    mkdirInProjectLayout(applicationConfigurer.authorizationLayerServicesDirectoryPath);
+    generateUserServiceFile();
+}
+
+/*
+  - `project-name` > src > main > java > app > domain > web_validation_system
+*/
+void generateServicesOfWebValidationSystem() {
+
+    mkdirInProjectLayout(applicationConfigurer.webValidationSystemServicesDirectoryPath);
+}
+
+/*
+- Path of "DomainValidationException.java"
+  - `project-name` > src > main > java > app > domain > exceptions > DomainValidationException.java
+*/
+void generateDomainValidationExceptionFile() {
+
+    string fileContents ("package app.domain.exceptions;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.LinkedHashMap;\n";
+            fileContents += "\n";
+            fileContents += "public class DomainValidationException extends RuntimeException {\n";
+            fileContents += "\n";
+            fileContents += "\tprivate LinkedHashMap<String, String> errors;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic LinkedHashMap<String, String> getErrors() {\n";
+            fileContents += "\t\treturn errors;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setErrors(LinkedHashMap<String, String> errors) {\n";
+            fileContents += "\t\tthis.errors = errors;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.domainValidationExceptionFilePath, false, fileContents);
+}
+
+/*
+  - `project-name` > src > main > java > app > domain > exceptions
+*/
+void generateDomainLayerErrorTransporter() {
+
+    mkdirInProjectLayout(applicationConfigurer.domainLayerExceptionsDirectoryPath);
+    generateDomainValidationExceptionFile();
+}
 
 /*
   - `project-name` > src > main > java > app > domain > messaging > consumers > SampleMessageListener
 */
-void generateSampleMessageListener() {
+void generateSampleMessageListenerFile() {
 
     string fileContents ("// ABSTRACT EXAMPLE\n");
             fileContents += "/*\n";
@@ -109,7 +159,7 @@ void generateSampleMessageListener() {
 /*
   - `project-name` > src > main > java > app > domain > messaging > producers > SampleProducer
 */
-void generateSampleProducer() {
+void generateSampleProducerFile() {
 
     string fileContents ("// ABSTRACT EXAMPLE\n");
             fileContents += "/*\n";
@@ -143,19 +193,33 @@ void generateSampleProducer() {
     writeTo(applicationConfigurer.sampleProducerFilePath, false, fileContents);
 }
 
+/*
+  - `project-name` > src > main > java > app > domain > messaging
+*/
+void generateServicesOfMessaging() {
+
+    mkdirInProjectLayout(applicationConfigurer.messagingDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.consumersDirectoryPath);
+    generateSampleMessageListenerFile();
+    mkdirInProjectLayout(applicationConfigurer.producersDirectoryPath);
+    generateSampleProducerFile();
+}
+
 /* *********************************************************************************************** */
 
 /*
   # WEB_INTERFACE:
   ================
   - `project-name` > src > main > java > app > domain >
-       UserService.java that belongs to authorization-layer
+       security > UserService.java that belongs to authorization-layer
+       web_validation_system
        exceptions
 
   # WEB_INTERFACE_WITH_MESSAGING:
   ===============================
   - `project-name` > src > main > java > app > domain >
-       UserService.java that belongs to authorization-layer
+       security > UserService.java that belongs to authorization-layer
+       web_validation_system
        exceptions
        messaging >
          consumers >
@@ -171,19 +235,17 @@ void generateDomainLayer(ComponentType componentType) {
 
         case WEB_INTERFACE:
             mkdirInProjectLayout(applicationConfigurer.domainLayerDirectoryPath);
-            generateUserService();
-            mkdirInProjectLayout(applicationConfigurer.domainLayerExceptionsDirectoryPath);
+            generateServicesOfAuthorizationLayer();
+            generateServicesOfWebValidationSystem();
+            generateDomainLayerErrorTransporter();
             break;
 
         case WEB_INTERFACE_WITH_MESSAGING:
             mkdirInProjectLayout(applicationConfigurer.domainLayerDirectoryPath);
-            generateUserService();
-            mkdirInProjectLayout(applicationConfigurer.domainLayerExceptionsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.messagingDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.consumersDirectoryPath);
-            generateSampleMessageListener();
-            mkdirInProjectLayout(applicationConfigurer.producersDirectoryPath);
-            generateSampleProducer();
+            generateServicesOfAuthorizationLayer();
+            generateServicesOfWebValidationSystem();
+            generateDomainLayerErrorTransporter();
+            generateServicesOfMessaging();
             break;
 
         case SCHEDULED_JOBS:
@@ -191,7 +253,7 @@ void generateDomainLayer(ComponentType componentType) {
             break;
 
         case SCHEDULED_JOBS_WITH_MESSAGING:
-
+            generateServicesOfMessaging();
             break;
 
         case AUTHENTICATION:

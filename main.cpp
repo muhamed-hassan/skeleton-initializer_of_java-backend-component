@@ -9,7 +9,7 @@ int main(int argc, char *argv[]) {
 
     handleCmdParameters(argc, argv);
 
-    applicationConfigurer.initConfigurations(cmdParameters.projectName);
+    applicationConfigurer.initProjectConfigurations(cmdParameters.projectName);
 
     startComponentGeneration(cmdParameters.componentPurpose);
 

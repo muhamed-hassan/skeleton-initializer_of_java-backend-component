@@ -8,12 +8,11 @@
 using namespace std;
 
 
-/** =================================== security configurations =================================== **/
 /*
 - Path of "CorsFilter.java"
   - `project-name` > src > main > java > app > infrastructure > configurations > CorsFilter.java
 */
-void generateCorsFilter() {
+void generateCorsFilterFile() {
 
     string fileContents ("package app.infrastructure.configurations.security;\n");
             fileContents += "\n";
@@ -33,6 +32,7 @@ void generateCorsFilter() {
             fileContents += "\t@Override\n";
             fileContents += "\tprotected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)\n";
             fileContents += "\t\t\tthrows ServletException, IOException {\n";
+            fileContents += "\n";
             fileContents += "\t\tresponse.setHeader(\"Access-Control-Allow-Origin\", \"*\");\n";
             fileContents += "\t\tresponse.setHeader(\"Access-Control-Allow-Methods\", \"GET, POST, PUT, DELETE, OPTIONS\");\n";
             fileContents += "\t\tresponse.setHeader(\"Access-Control-Allow-Headers\", \"*\");\n";
@@ -52,7 +52,7 @@ void generateCorsFilter() {
 - Path of "JwtAuthorizationFilter.java"
   - `project-name` > src > main > java > app > infrastructure > configurations > security > JwtAuthorizationFilter.java
 */
-void generateJwtAuthorizationFilter() {
+void generateJwtAuthorizationFilterFile() {
 
     string fileContents ("package app.infrastructure.configurations.security;\n");
             fileContents += "\n";
@@ -70,7 +70,7 @@ void generateJwtAuthorizationFilter() {
             fileContents += "import org.springframework.security.core.context.SecurityContextHolder;\n";
             fileContents += "import org.springframework.web.filter.OncePerRequestFilter;\n";
             fileContents += "\n";
-            fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
+            fileContents += "import app.persistence.entities.security.SystemSecurityConfiguration;\n";
             fileContents += "\n";
             fileContents += "import io.jsonwebtoken.Claims;\n";
             fileContents += "import io.jsonwebtoken.Jws;\n";
@@ -125,7 +125,7 @@ void generateJwtAuthorizationFilter() {
 - Path of "SecurityConfigurations.java"
   - `project-name` > src > main > java > app > infrastructure > configurations > security > SecurityConfigurations.java
 */
-void generateSecurityConfigurations() {
+void generateSecurityConfigurationsFile() {
 
     string fileContents ("package app.infrastructure.configurations.security;\n");
             fileContents += "\n";
@@ -140,8 +140,8 @@ void generateSecurityConfigurations() {
             fileContents += "import org.springframework.security.crypto.password.PasswordEncoder;\n";
             fileContents += "import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;\n";
             fileContents += "\n";
-            fileContents += "import app.domain.UserService;\n";
-            fileContents += "import app.persistence.entities.SystemSecurityConfiguration;\n";
+            fileContents += "import app.domain.security.UserService;\n";
+            fileContents += "import app.persistence.entities.security.SystemSecurityConfiguration;\n";
             fileContents += "\n";
             fileContents += "@Configuration\n";
             fileContents += "@EnableWebSecurity\n";
@@ -172,6 +172,7 @@ void generateSecurityConfigurations() {
             fileContents += "\n";
             fileContents += "\t@Override\n";
             fileContents += "\tpublic void configure(AuthenticationManagerBuilder authenticationManagerBuilder) throws Exception {\n";
+            fileContents += "\n";
             fileContents += "\t\tauthenticationManagerBuilder.userDetailsService(userService)\n";
             fileContents += "\t\t\t\t\t\t\t\t\t.passwordEncoder(passwordEncoder);\n";
             fileContents += "\t}\n";
@@ -191,20 +192,123 @@ void generateSecurityConfigurations() {
 */
 void generateSecurityConfigurationsOfBusinessComponent() {
 
-    generateCorsFilter();
-    generateJwtAuthorizationFilter();
-    generateSecurityConfigurations();
+    mkdirInProjectLayout(applicationConfigurer.securityConfigurationsDirectoryPath);
+    generateCorsFilterFile();
+    generateJwtAuthorizationFilterFile();
+    generateSecurityConfigurationsFile();
 }
 
-/* *********************************************************************************************** */
+/*
+- Path of "WebValidatorsLoader.java"
+  - `project-name` > src > main > java > app > infrastructure > configurations > web_validation_system > WebValidatorsLoader.java
+*/
+void generateWebValidatorsLoaderFile() {
 
-/** =================================== messaging configurations =================================== **/
+    string fileContents ("package app.infrastructure.configurations.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.ArrayList;\n";
+            fileContents += "import java.util.LinkedHashMap;\n";
+            fileContents += "\n";
+            fileContents += "import org.springframework.beans.factory.annotation.Autowired;\n";
+            fileContents += "import org.springframework.context.annotation.Bean;\n";
+            fileContents += "import org.springframework.context.annotation.Configuration;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.web_validation_system.ValidationRule;\n";
+            fileContents += "import app.persistence.entities.web_validation_system.Validator;\n";
+            fileContents += "import app.persistence.repositories.web_validation_system.ValidationRuleRepository;\n";
+            fileContents += "import app.persistence.repositories.web_validation_system.ValidatorRepository;\n";
+            fileContents += "\n";
+            fileContents += "@Configuration\n";
+            fileContents += "public class WebValidatorsLoader {\n";
+            fileContents += "\n";
+            fileContents += "\t@Autowired\n";
+            fileContents += "\tprivate ValidatorRepository validatorRepository;\n";
+            fileContents += "\n";
+            fileContents += "\t@Autowired\n";
+            fileContents += "\tprivate ValidationRuleRepository validationRuleRepository;\n";
+            fileContents += "\n";
+            fileContents += "\t@Bean\n";
+            fileContents += "\tpublic WebValidatorsSettings webValidatorsSettings() {\n";
+            fileContents += "\n";
+            fileContents += "\t\tArrayList<Validator> loadedValidators = validatorRepository.findAll();\n";
+            fileContents += "\t\tArrayList<ValidationRule> loadedValidationRules = validationRuleRepository.findAll();\n";
+            fileContents += "\n";
+            fileContents += "\t\tLinkedHashMap<String, LinkedHashMap<String, ValidationRule>> transformedValidators = \n";
+            fileContents += "\t\t\t\tnew LinkedHashMap<String, LinkedHashMap<String, ValidationRule>>();\n";
+            fileContents += "\n";
+            fileContents += "\t\tfor (int cursorOverValidators = 0; cursorOverValidators < loadedValidators.size(); cursorOverValidators++) {\n";
+            fileContents += "\n";
+            fileContents += "\t\t\tString validatorName = loadedValidators.get(cursorOverValidators).getName();\n";
+            fileContents += "\t\t\tLinkedHashMap<String, ValidationRule> validationRules = new LinkedHashMap<String, ValidationRule>();\n";
+            fileContents += "\n";
+            fileContents += "\t\t\tfor (int cursorOverValidationRules = 0; cursorOverValidationRules < loadedValidationRules.size(); cursorOverValidationRules++) {\n";
+            fileContents += "\n";
+            fileContents += "\t\t\t\tString fieldName = loadedValidationRules.get(cursorOverValidationRules).getFieldName();\n";
+            fileContents += "\t\t\t\tValidationRule validationRule = loadedValidationRules.get(cursorOverValidationRules);\n";
+            fileContents += "\t\t\t\tvalidationRules.put(fieldName, validationRule);\n";
+            fileContents += "\t\t\t}\n";
+            fileContents += "\n";
+            fileContents += "\t\t\ttransformedValidators.put(validatorName, validationRules);\n";
+            fileContents += "\t\t}\n";
+            fileContents += "\n";
+            fileContents += "\t\tWebValidatorsSettings webValidatorsSettings = new WebValidatorsSettings();\n";
+            fileContents += "\t\twebValidatorsSettings.setValidationRulesOfValidators(transformedValidators);\n";
+            fileContents += "\t\treturn webValidatorsSettings;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.webValidatorsLoaderFilePath, false, fileContents);
+}
+
+/*
+- Path of "WebValidatorsSettings.java"
+  - `project-name` > src > main > java > app > infrastructure > configurations > web_validation_system > WebValidatorsSettings.java
+*/
+void generateWebValidatorsSettingsFile() {
+
+    string fileContents ("package app.infrastructure.configurations.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.LinkedHashMap;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.web_validation_system.ValidationRule;\n";
+            fileContents += "\n";
+            fileContents += "public class WebValidatorsSettings {\n";
+            fileContents += "\n";
+            fileContents += "\tprivate LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> validationRulesOfValidators;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> getValidationRulesOfValidators() {\n";
+            fileContents += "\t\treturn validationRulesOfValidators;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setValidationRulesOfValidators(LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> validationRulesOfValidators) {\n";
+            fileContents += "\t\tthis.validationRulesOfValidators = validationRulesOfValidators;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.webValidatorsSettingsFilePath, false, fileContents);
+}
+
+/*
+  - `project-name` > src > main > java > app > infrastructure >
+       configurations >
+         web_validation_system >
+           WebValidatorsLoader.java
+           WebValidatorsSettings.java
+*/
+void generateWebValidationSystemConfigurations() {
+
+    mkdirInProjectLayout(applicationConfigurer.webValidationSystemConfigurationsDirectoryPath);
+    generateWebValidatorsLoaderFile();
+    generateWebValidatorsSettingsFile();
+}
 
 /*
 - Path of "JmsConfigurations.java"
   - `project-name` > src > main > java > app > infrastructure > configurations > messaging > JmsConfigurations.java
 */
-void generateJmsConfigurations() {
+void generateJmsConfigurationsFile() {
 
     string fileContents ("package app.infrastructure.configurations.messaging;\n");
             fileContents += "\n";
@@ -280,6 +384,7 @@ void generateJmsConfigurations() {
             fileContents += "\n";
             fileContents += "\t@Bean\n";
             fileContents += "\tpublic JmsTemplate jmsTemplate(ConnectionFactory connectionFactory) {\n";
+            fileContents += "\n";
             fileContents += "\t\tJmsTemplate jmsTemplate = new JmsTemplate();\n";
             fileContents += "\t\tjmsTemplate.setConnectionFactory(connectionFactory);\n";
             fileContents += "\t\tjmsTemplate.setDefaultDestinationName(queueName);\n";
@@ -289,6 +394,18 @@ void generateJmsConfigurations() {
             fileContents += "}\n";
 
     writeTo(applicationConfigurer.jmsConfigurationsFilePath, false, fileContents);
+}
+
+/*
+  - `project-name` > src > main > java > app > infrastructure >
+       configurations >
+         messaging >
+           JmsConfigurations.java
+*/
+void generateMessagingConfigurations() {
+
+    mkdirInProjectLayout(applicationConfigurer.messagingConfigurationsDirectoryPath);
+    generateJmsConfigurationsFile();
 }
 
 /* *********************************************************************************************** */
@@ -302,6 +419,9 @@ void generateJmsConfigurations() {
            CorsFilter.java
            JwtAuthorizationFilter.java
            SecurityConfigurations.java
+         web_validation_system >
+           WebValidatorsLoader.java
+           WebValidatorsSettings.java
 
   # WEB_INTERFACE_WITH_MESSAGING:
   ===============================
@@ -311,6 +431,9 @@ void generateJmsConfigurations() {
            CorsFilter.java
            JwtAuthorizationFilter.java
            SecurityConfigurations.java
+         web_validation_system >
+           WebValidatorsLoader.java
+           WebValidatorsSettings.java
          messaging >
            JmsConfigurations.java
 
@@ -321,22 +444,20 @@ void generateInfrastructureLayer(ComponentType componentType) {
 
     cout << "    > infrastructure layer" << endl;
 
+    mkdirInProjectLayout(applicationConfigurer.infrastructureLayerDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.configurationsDirectoryPath);
+
     switch (component.type) {
 
         case WEB_INTERFACE:
-            mkdirInProjectLayout(applicationConfigurer.infrastructureLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.configurationsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.securityConfigurationsDirectoryPath);
             generateSecurityConfigurationsOfBusinessComponent();
+            generateWebValidationSystemConfigurations();
             break;
 
         case WEB_INTERFACE_WITH_MESSAGING:
-            mkdirInProjectLayout(applicationConfigurer.infrastructureLayerDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.configurationsDirectoryPath);
-            mkdirInProjectLayout(applicationConfigurer.securityConfigurationsDirectoryPath);
             generateSecurityConfigurationsOfBusinessComponent();
-            mkdirInProjectLayout(applicationConfigurer.messagingConfigurationsDirectoryPath);
-            generateJmsConfigurations();
+            generateWebValidationSystemConfigurations();
+            generateMessagingConfigurations();
             break;
 
         case SCHEDULED_JOBS:
