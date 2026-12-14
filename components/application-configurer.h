@@ -226,14 +226,14 @@ ApplicationConfigurer applicationConfigurer;
 
 /* *********************************************************************************************** */
 
-enum AppConnectivitySettings {
+enum AppConnectivitySetting {
 
     DATA_BASE,
 
     MESSAGE_BROKER
 };
 
-enum PomDependencies {
+enum PomDependency {
 
     CORE,
 

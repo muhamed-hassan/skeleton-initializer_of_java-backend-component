@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <string>
-#include <set>
+#include <vector>
 #include "generator.h"
 #include "application-configurer.h"
 
@@ -15,7 +15,7 @@ using namespace std;
   - `project-name` > src > main > resources >
         application.properties, application-local.properties, application-testing.properties, application-production.properties
 */
-void generateApplicationProperties(set<AppConnectivitySettings> appConnectivitySettings) {
+void generateApplicationPropertiesFile(vector<AppConnectivitySetting> appConnectivitySettings) {
 
     cout << "  > writing profiling-configurations" << endl;
 
@@ -26,9 +26,9 @@ void generateApplicationProperties(set<AppConnectivitySettings> appConnectivityS
 
     fileContentsOfCommonPropertiesFile += "# add common app configurations here that will be shared later between the 3 profiles of local, testing and production\n";
 
-    for (set<AppConnectivitySettings>::iterator cursor = appConnectivitySettings.begin(); cursor != appConnectivitySettings.end(); cursor++) {
+    for (int cursor = 0; cursor < appConnectivitySettings.size(); cursor++) {
 
-        switch (*cursor) {
+        switch (appConnectivitySettings.at(cursor)) {
 
             case DATA_BASE:
                 cout << "    > adding db configurations to" << endl;

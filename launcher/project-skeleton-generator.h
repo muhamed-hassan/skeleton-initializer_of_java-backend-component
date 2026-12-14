@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <string>
-#include <set>
+#include <vector>
 #include "utilities.h"
 #include "../components/application-configurer.h"
 #include "../components/component.h"
@@ -185,47 +185,46 @@ void startComponentGeneration(string componentPurpose) {
     generateGitignoreFile();
     generateReadmeFile();
 
-    set<PomDependencies> componentDependencies = {CORE, DB};
-    set<AppConnectivitySettings> appConnectivitySettings = {DATA_BASE};
+    vector<PomDependency> componentDependencies = {CORE, DB};
+    vector<AppConnectivitySetting> appConnectivitySettings = {DATA_BASE};
 
     switch (component.type) {
 
         case WEB_INTERFACE:
-            componentDependencies.insert(SECURITY);
-            componentDependencies.insert(WEB);
+            componentDependencies.push_back(SECURITY);
+            componentDependencies.push_back(WEB);
             generateSampleWebValidationSystemSettingsSqlScriptFile();
             break;
 
         case WEB_INTERFACE_WITH_MESSAGING:
-            componentDependencies.insert(SECURITY);
-            componentDependencies.insert(WEB);
-            componentDependencies.insert(MESSAGING);
-            appConnectivitySettings.insert(MESSAGE_BROKER);
+            componentDependencies.push_back(SECURITY);
+            componentDependencies.push_back(WEB);
+            componentDependencies.push_back(MESSAGING);
+            appConnectivitySettings.push_back(MESSAGE_BROKER);
             generateSampleWebValidationSystemSettingsSqlScriptFile();
             break;
 
         case SCHEDULED_JOBS:
-            generatePom(componentDependencies);
             break;
 
         case SCHEDULED_JOBS_WITH_MESSAGING:
-            componentDependencies.insert(MESSAGING);
-            appConnectivitySettings.insert(MESSAGE_BROKER);
+            componentDependencies.push_back(MESSAGING);
+            appConnectivitySettings.push_back(MESSAGE_BROKER);
             break;
 
         case AUTHENTICATION:
-            componentDependencies.insert(SECURITY);
-            componentDependencies.insert(WEB);
+            componentDependencies.push_back(SECURITY);
+            componentDependencies.push_back(WEB);
             break;
 
         case USERS_ADMINISTRATION:
-            componentDependencies.insert(SECURITY);
-            componentDependencies.insert(WEB);
+            componentDependencies.push_back(SECURITY);
+            componentDependencies.push_back(WEB);
             break;
     }
     generatePom(componentDependencies);
     generateAppEntryPointFile();
-    generateApplicationProperties(appConnectivitySettings);
+    generateApplicationPropertiesFile(appConnectivitySettings);
     generateComponent(component.type);
 
 }

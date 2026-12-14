@@ -62,7 +62,8 @@ struct Component {
     return componentType;
   }
 
-} component;
+};
 
+Component component;
 
 #endif

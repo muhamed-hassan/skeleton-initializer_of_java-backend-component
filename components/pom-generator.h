@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 #include "generator.h"
 #include "application-configurer.h"
 
@@ -35,104 +36,6 @@ void generatePomBOF() {
     writeTo(applicationConfigurer.pomFilePath, false, fileContents);
 }
 
-void addCoreDependency() {
-
-    cout << "        > core" << endl;
-
-    string fileContents ("\t\t<!-- BEGINNING of CORE dependency -->\n");
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
-            fileContents += "\t\t\t<artifactId>spring-boot-starter</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<!-- END of CORE dependency -->\n";
-
-    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
-}
-
-void addSecurityDependency() {
-
-    cout << "        > security" << endl;
-
-    string fileContents ("\t\t<!-- BEGINNING of SECURITY dependency -->\n");
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
-            fileContents += "\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>io.jsonwebtoken</groupId>\n";
-            fileContents += "\t\t\t<artifactId>jjwt-api</artifactId>\n";
-            fileContents += "\t\t\t<version>0.11.1</version>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>io.jsonwebtoken</groupId>\n";
-            fileContents += "\t\t\t<artifactId>jjwt-impl</artifactId>\n";
-            fileContents += "\t\t\t<version>0.11.1</version>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>io.jsonwebtoken</groupId>\n";
-            fileContents += "\t\t\t<artifactId>jjwt-jackson</artifactId>\n";
-            fileContents += "\t\t\t<version>0.11.1</version>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<!-- END of SECURITY dependency -->\n";
-
-    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
-}
-
-void addWebDependency() {
-
-    cout << "        > web" << endl;
-
-    string fileContents ("\t\t<!-- BEGINNING of WEB dependency -->\n");
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
-            fileContents += "\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<!-- END of WEB dependency -->\n";
-
-    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
-}
-
-void addDbDependency() {
-
-    cout << "        > db" << endl;
-
-    string fileContents ("\t\t<!-- BEGINNING of DB dependency -->\n");
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>mysql</groupId>\n";
-            fileContents += "\t\t\t<artifactId>mysql-connector-java</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
-            fileContents += "\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>lib</groupId>\n";
-            fileContents += "\t\t\t<artifactId>jpa-extras</artifactId>\n";
-            fileContents += "\t\t\t<version>1.0</version>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<!-- END of DB dependency -->\n";
-
-    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
-}
-
-void addMessagingDependency() {
-
-    cout << "        > messaging" << endl;
-
-    string fileContents ("\t\t<!-- BEGINNING of MESSAGING dependency -->\n");
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>org.springframework</groupId>\n";
-            fileContents += "\t\t\t<artifactId>spring-jms</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<dependency>\n";
-            fileContents += "\t\t\t<groupId>org.apache.activemq</groupId>\n";
-            fileContents += "\t\t\t<artifactId>activemq-core</artifactId>\n";
-            fileContents += "\t\t</dependency>\n";
-            fileContents += "\t\t<!-- END of MESSAGING dependency -->\n";
-
-    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
-}
-
 void generatePomEOF() {
 
     cout << "    > pom.xml EOF" << endl;
@@ -161,41 +64,141 @@ void generatePomEOF() {
     writeTo(applicationConfigurer.pomFilePath, true, fileContents);
 }
 
+void addDependency(PomDependency pomDependency) {
+
+    string fileContents ("");
+
+    switch (pomDependency) {
+
+        case CORE:
+            fileContents += "\t\t<!-- BEGINNING of CORE dependency -->\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
+            fileContents += "\t\t\t<artifactId>spring-boot-starter</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<!-- END of CORE dependency -->\n";
+            break;
+
+        case SECURITY:
+            fileContents += "\t\t<!-- BEGINNING of SECURITY dependency -->\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
+            fileContents += "\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>io.jsonwebtoken</groupId>\n";
+            fileContents += "\t\t\t<artifactId>jjwt-api</artifactId>\n";
+            fileContents += "\t\t\t<version>0.11.1</version>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>io.jsonwebtoken</groupId>\n";
+            fileContents += "\t\t\t<artifactId>jjwt-impl</artifactId>\n";
+            fileContents += "\t\t\t<version>0.11.1</version>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>io.jsonwebtoken</groupId>\n";
+            fileContents += "\t\t\t<artifactId>jjwt-jackson</artifactId>\n";
+            fileContents += "\t\t\t<version>0.11.1</version>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<!-- END of SECURITY dependency -->\n";
+            break;
+
+        case WEB:
+            fileContents += "\t\t<!-- BEGINNING of WEB dependency -->\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
+            fileContents += "\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<!-- END of WEB dependency -->\n";
+            break;
+
+        case DB:
+            fileContents += "\t\t<!-- BEGINNING of DB dependency -->\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>mysql</groupId>\n";
+            fileContents += "\t\t\t<artifactId>mysql-connector-java</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>org.springframework.boot</groupId>\n";
+            fileContents += "\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>lib</groupId>\n";
+            fileContents += "\t\t\t<artifactId>jpa-extras</artifactId>\n";
+            fileContents += "\t\t\t<version>1.0</version>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<!-- END of DB dependency -->\n";
+            break;
+
+        case MESSAGING:
+            fileContents += "\t\t<!-- BEGINNING of MESSAGING dependency -->\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>org.springframework</groupId>\n";
+            fileContents += "\t\t\t<artifactId>spring-jms</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<dependency>\n";
+            fileContents += "\t\t\t<groupId>org.apache.activemq</groupId>\n";
+            fileContents += "\t\t\t<artifactId>activemq-core</artifactId>\n";
+            fileContents += "\t\t</dependency>\n";
+            fileContents += "\t\t<!-- END of MESSAGING dependency -->\n";
+            break;
+    }
+
+    writeTo(applicationConfigurer.pomFilePath, true, fileContents);
+}
+
+string toString(PomDependency pomDependency) {
+
+    string textualValueOfPomDependency ("");
+
+    switch (pomDependency) {
+
+        case CORE:
+            textualValueOfPomDependency += "core";
+            break;
+
+        case SECURITY:
+            textualValueOfPomDependency += "security";
+            break;
+
+        case WEB:
+            textualValueOfPomDependency += "web";
+            break;
+
+         case DB:
+            textualValueOfPomDependency += "db";
+            break;
+
+        case MESSAGING:
+            textualValueOfPomDependency += "messaging";
+            break;
+    }
+
+    return textualValueOfPomDependency;
+}
+
 /*
 - Path of "pom.xml"
   - `project-name` > pom.xml
 */
-void generatePom(set<PomDependencies> componentDependencies) {
+void generatePom(vector<PomDependency> componentDependencies) {
 
     cout << "  > adding dependencies to pom.xml" << endl;
 
     generatePomBOF();
 
-    for (set<PomDependencies>::iterator cursor = componentDependencies.begin(); cursor != componentDependencies.end(); cursor++) {
+    string addedDependencies ("");
 
-        switch (*cursor) {
+    for (int cursor = 0; cursor < componentDependencies.size(); cursor++) {
 
-            case CORE:
-                addCoreDependency();
-                break;
+        addDependency(componentDependencies.at(cursor));
 
-            case SECURITY:
-                addSecurityDependency();
-                break;
-
-            case WEB:
-                addWebDependency();
-                break;
-
-            case DB:
-                addDbDependency();
-                break;
-
-            case MESSAGING:
-                addMessagingDependency();
-                break;
+        addedDependencies += toString(componentDependencies.at(cursor));
+        if (cursor < (componentDependencies.size() - 1)) {
+            addedDependencies += ", ";
         }
     }
+    cout << "        > " << addedDependencies << endl;
 
     generatePomEOF();
 }
