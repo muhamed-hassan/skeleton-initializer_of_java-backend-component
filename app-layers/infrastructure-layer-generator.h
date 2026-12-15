@@ -440,7 +440,7 @@ void generateMessagingConfigurations() {
 
 Take a copy from "business-component-1"
 */
-void generateInfrastructureLayer(ComponentType componentType) {
+void generateInfrastructureLayer() {
 
     cout << "    > infrastructure layer" << endl;
 

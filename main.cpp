@@ -9,9 +9,9 @@ int main(int argc, char *argv[]) {
 
     handleCmdParameters(argc, argv);
 
-    applicationConfigurer.initProjectConfigurations(cmdParameters.projectName);
+    applicationConfigurer.initProjectConfigurations();
 
-    startComponentGeneration(cmdParameters.componentPurpose);
+    startComponentGeneration();
 
     return 0;
 }

@@ -15,7 +15,7 @@ using namespace std;
   - `project-name` > src > main > resources >
         application.properties, application-local.properties, application-testing.properties, application-production.properties
 */
-void generateApplicationPropertiesFile(vector<AppConnectivitySetting> appConnectivitySettings) {
+void generateApplicationPropertiesFile() {
 
     cout << "  > writing profiling-configurations" << endl;
 
@@ -26,6 +26,7 @@ void generateApplicationPropertiesFile(vector<AppConnectivitySetting> appConnect
 
     fileContentsOfCommonPropertiesFile += "# add common app configurations here that will be shared later between the 3 profiles of local, testing and production\n";
 
+    vector<AppConnectivitySetting> appConnectivitySettings = component.appConnectivitySettings;
     for (int cursor = 0; cursor < appConnectivitySettings.size(); cursor++) {
 
         switch (appConnectivitySettings.at(cursor)) {

@@ -512,7 +512,7 @@ void generateWebModelTransformer() {
 
   # USERS_ADMINISTRATION -> TODO
 */
-void generateWebLayer(ComponentType componentType) {
+void generateWebLayer() {
 
     cout << "    > web layer" << endl;
 

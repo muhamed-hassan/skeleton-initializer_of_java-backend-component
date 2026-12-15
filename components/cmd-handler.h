@@ -50,17 +50,16 @@ void handleCmdParameters(int parametersCount, char *parametersValues[]) {
         exit(-1);
     }
 
-    cout << "\n> Handling CMD parameters:" << endl;
-
-    cout << "  > extraction" << endl;
     string projectName = extractValue(((string) parametersValues[1]));
     string componentPurpose = extractValue(((string) parametersValues[2]));
 
-    cout << "  > validation" << endl;
     validateCmdParameters(projectName, componentPurpose);
 
     cmdParameters.projectName = projectName;
     cmdParameters.componentPurpose = componentPurpose;
+
+    cout << "\n# Project name: `" << projectName << "`" << endl;
+    cout << "# Component purpose: `" << componentPurpose << "`" << endl;
 }
 
 #endif

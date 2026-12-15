@@ -190,9 +190,9 @@ struct ApplicationConfigurer {
         initWebLayer();
     }
 
-    void initProjectConfigurations(string projectName) {
+    void initProjectConfigurations() {
 
-        projectName = projectName;
+        projectName = cmdParameters.projectName;
         outputDirectory = getFullPathOfOutputDirectory();
 
         projectDirectoryPath = outputDirectory + "\\" + projectName;
@@ -219,31 +219,16 @@ struct ApplicationConfigurer {
         initProfilingConfigurations();
     }
 
-};
-
-ApplicationConfigurer applicationConfigurer;
-
-
-/* *********************************************************************************************** */
+} applicationConfigurer;
 
 enum AppConnectivitySetting {
 
-    DATA_BASE,
-
-    MESSAGE_BROKER
+    DATA_BASE, MESSAGE_BROKER
 };
 
 enum PomDependency {
 
-    CORE,
-
-    SECURITY,
-
-    WEB,
-
-    DB,
-
-    MESSAGING
+    CORE, SECURITY, WEB, DB, MESSAGING
 };
 
 #endif

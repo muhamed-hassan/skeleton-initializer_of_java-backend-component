@@ -227,7 +227,7 @@ void generateServicesOfMessaging() {
          producers >
            SampleProducer
 */
-void generateDomainLayer(ComponentType componentType) {
+void generateDomainLayer() {
 
     cout << "    > domain layer" << endl;
 

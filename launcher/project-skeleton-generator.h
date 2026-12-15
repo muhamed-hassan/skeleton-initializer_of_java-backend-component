@@ -166,41 +166,38 @@ void generateSampleWebValidationSystemSettingsSqlScriptFile() {
 /* *********************************************************************************************** */
 /* *********************************************************************************************** */
 
-void generateComponent(ComponentType componentType) {
+void generateComponent() {
 
     cout << "  > application layers:" << endl;
 
-    generateWebLayer(componentType);
-    generateDomainLayer(componentType);
-    generatePersistenceLayer(componentType);
-    generateInfrastructureLayer(componentType);
+    generateWebLayer();
+    generateDomainLayer();
+    generatePersistenceLayer();
+    generateInfrastructureLayer();
 }
 
-void startComponentGeneration(string componentPurpose) {
+void startComponentGeneration() {
 
-    component.type = component.toEnum(componentPurpose);
+    component.init();
 
     generateProjectLayout();
     generateGitRepositoryStarterFile();
     generateGitignoreFile();
     generateReadmeFile();
 
-    vector<PomDependency> componentDependencies = {CORE, DB};
-    vector<AppConnectivitySetting> appConnectivitySettings = {DATA_BASE};
-
     switch (component.type) {
 
         case WEB_INTERFACE:
-            componentDependencies.push_back(SECURITY);
-            componentDependencies.push_back(WEB);
+            component.componentDependencies.push_back(SECURITY);
+            component.componentDependencies.push_back(WEB);
             generateSampleWebValidationSystemSettingsSqlScriptFile();
             break;
 
         case WEB_INTERFACE_WITH_MESSAGING:
-            componentDependencies.push_back(SECURITY);
-            componentDependencies.push_back(WEB);
-            componentDependencies.push_back(MESSAGING);
-            appConnectivitySettings.push_back(MESSAGE_BROKER);
+            component.componentDependencies.push_back(SECURITY);
+            component.componentDependencies.push_back(WEB);
+            component.componentDependencies.push_back(MESSAGING);
+            component.appConnectivitySettings.push_back(MESSAGE_BROKER);
             generateSampleWebValidationSystemSettingsSqlScriptFile();
             break;
 
@@ -208,24 +205,24 @@ void startComponentGeneration(string componentPurpose) {
             break;
 
         case SCHEDULED_JOBS_WITH_MESSAGING:
-            componentDependencies.push_back(MESSAGING);
-            appConnectivitySettings.push_back(MESSAGE_BROKER);
+            component.componentDependencies.push_back(MESSAGING);
+            component.appConnectivitySettings.push_back(MESSAGE_BROKER);
             break;
 
         case AUTHENTICATION:
-            componentDependencies.push_back(SECURITY);
-            componentDependencies.push_back(WEB);
+            component.componentDependencies.push_back(SECURITY);
+            component.componentDependencies.push_back(WEB);
             break;
 
         case USERS_ADMINISTRATION:
-            componentDependencies.push_back(SECURITY);
-            componentDependencies.push_back(WEB);
+            component.componentDependencies.push_back(SECURITY);
+            component.componentDependencies.push_back(WEB);
             break;
     }
-    generatePom(componentDependencies);
+    generatePom();
     generateAppEntryPointFile();
-    generateApplicationPropertiesFile(appConnectivitySettings);
-    generateComponent(component.type);
+    generateApplicationPropertiesFile();
+    generateComponent();
 
 }
 

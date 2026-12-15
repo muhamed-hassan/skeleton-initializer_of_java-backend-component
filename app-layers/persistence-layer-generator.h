@@ -950,7 +950,7 @@ void generateWebValidationSystemRepositories() {
          security
          web_validation_system
 */
-void generatePersistenceLayer(ComponentType componentType) {
+void generatePersistenceLayer() {
 
     cout << "    > persistence layer" << endl;
 
