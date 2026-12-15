@@ -2,6 +2,7 @@
 #define COMPONENT_H
 
 #include <string>
+#include "cmd-handler.h"
 #include "application-configurer.h"
 #include "generator.h"
 
