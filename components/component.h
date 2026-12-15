@@ -1,13 +1,28 @@
 #ifndef COMPONENT_H
 #define COMPONENT_H
 
+#include <iostream>
 #include <string>
 #include "cmd-handler.h"
 #include "application-configurer.h"
 #include "generator.h"
+#include "git-repository-starter-generator.h"
+#include "gitignore-generator.h"
+#include "readme-generator.h"
+#include "sample-web-validation-system-settings-sql-script-generator.h"
 
 using namespace std;
 
+
+enum AppConnectivitySetting {
+
+    DATA_BASE, MESSAGE_BROKER
+};
+
+enum PomDependency {
+
+    CORE, SECURITY, WEB, DB, MESSAGING
+};
 
 enum ComponentType {
 
@@ -45,98 +60,66 @@ struct Component {
         mkdirInProjectLayout(applicationConfigurer.resourcesDirectoryPath);
     }
 
-    /*
-    - Path of "git-repository-starter.txt"
-      - `project-name` > git-repository-starter.txt
-    */
-    void generateGitRepositoryStarterFile() {
+    void fillComponentDependencies() {
 
-        cout << "  > git-repository-starter" << endl;
+        componentDependencies = {CORE, DB}; // default settings
+        switch (type) {
 
-        string fileContents ("1. Create new git repository on git-server.\n");
-                fileContents += "\n";
-                fileContents += "2. Use the below commands from the project's root directory";
-                fileContents += " on your local machine after generating the project's skeleton:\n";
-                fileContents += "\tgit init\n";
-                fileContents += "\tgit add .\n";
-                fileContents += "\tgit commit -m \"add project's skeleton\"\n";
-                fileContents += "\tgit remote add origin git@github.com:<YOUR_GIT_USERNAME>/<REPOSITORY_NAME>.git\n";
-                fileContents += "\tgit push -u origin master\n";
+            case WEB_INTERFACE:
+                componentDependencies.push_back(SECURITY);
+                componentDependencies.push_back(WEB);
+                break;
 
-        writeTo(applicationConfigurer.gitRepositoryStarterFilePath, false, fileContents);
+            case WEB_INTERFACE_WITH_MESSAGING:
+                componentDependencies.push_back(SECURITY);
+                componentDependencies.push_back(WEB);
+                componentDependencies.push_back(MESSAGING);
+                break;
+
+            case SCHEDULED_JOBS:
+                break;
+
+            case SCHEDULED_JOBS_WITH_MESSAGING:
+                componentDependencies.push_back(MESSAGING);
+                break;
+
+            case AUTHENTICATION:
+                componentDependencies.push_back(SECURITY);
+                componentDependencies.push_back(WEB);
+                break;
+
+            case USERS_ADMINISTRATION:
+                componentDependencies.push_back(SECURITY);
+                componentDependencies.push_back(WEB);
+                break;
+        }
     }
 
-    /*
-    - Path of ".gitignore"
-      - `project-name` > .gitignore
-    */
-    void generateGitignoreFile() {
+    void fillAppConnectivitySettings() {
 
-        cout << "  > .gitignore" << endl;
+        appConnectivitySettings = {DATA_BASE}; // default settings
+        switch (type) {
 
-        string fileContents ("target/\n");
-                fileContents += "\n";
-                fileContents += ".classpath\n";
-                fileContents += ".project\n";
-                fileContents += ".settings\n";
+            case WEB_INTERFACE:
+                break;
 
-        writeTo(applicationConfigurer.gitignoreFilePath, false, fileContents);
-    }
+            case WEB_INTERFACE_WITH_MESSAGING:
+                appConnectivitySettings.push_back(MESSAGE_BROKER);
+                break;
 
-    /*
-    - Path of "README.md"
-      - `project-name` > README.md
-    */
-    void generateReadmeFile() {
+            case SCHEDULED_JOBS:
+                break;
 
-        cout << "  > README.md" << endl;
+            case SCHEDULED_JOBS_WITH_MESSAGING:
+                appConnectivitySettings.push_back(MESSAGE_BROKER);
+                break;
 
-        string fileContents ("TODO upon need");
+            case AUTHENTICATION:
+                break;
 
-        writeTo(applicationConfigurer.readmeFilePath, false, fileContents);
-    }
-
-    /*
-    - Path of "sample-web-validation-system-settings-sql-script"
-      - `project-name` > sample-web-validation-system-settings-sql-script
-    */
-    void generateSampleWebValidationSystemSettingsSqlScriptFile() {
-
-        cout << "  > sample-web-validation-system-settings-sql-script" << endl;
-
-        string fileContents ("-- Execuated on a component level that has a web-interface\n");
-                fileContents += "/*\n";
-                fileContents += "-- insert a record for each validator\n";
-                fileContents += "-- Example 1: INSERT INTO `validator` ( `name` ) VALUES ( 'CustomerValidator' );\n";
-                fileContents += "INSERT INTO `validator` ( `name` ) VALUES ( '<DB_ENTITY_NAME>Validator' );\n";
-                fileContents += "\n";
-                fileContents += "\n";
-                fileContents += "-- insert 2 records for each field that might be a textual_validation_rule or a numeric_validation_rule in 2 tables as those combinations:\n";
-                fileContents += "--   ( validation_rule and textual_validation_rule ) OR ( validation_rule and numeric_validation_rule )\n";
-                fileContents += "-- Example 2:\n";
-                fileContents += "-- INSERT INTO `validation_rule` ( `field_name`, `validation_message`, `validator_id` )\n";
-                fileContents += "--    VALUES ( 'name', 'Name contains invalid characters which shall contain letters with minimum of 5 characters and maximum of 250 characters.',\n";
-                fileContents += "--             (SELECT `id` FROM `validator` WHERE `name` = 'CustomerValidator') );\n";
-                fileContents += "-- Example 3:\n";
-                fileContents += "-- INSERT INTO `validation_rule` ( `field_name`, `validation_message`, `validator_id` )\n";
-                fileContents += "--    VALUES ( 'balance', 'Initial balance should be 1,000.0 £', (SELECT `id` FROM `validator` WHERE `name` = 'CustomerValidator') );\n";
-                fileContents += "INSERT INTO `validation_rule` ( `field_name`, `validation_message`, `validator_id` )\n";
-                fileContents += "    VALUES ( '<FIELD_NAME>', '<VALIDATION_MESSAGE>', (SELECT `id` FROM `validator` WHERE `name` = '<DB_ENTITY_NAME>Validator') );\n";
-                fileContents += "\n";
-                fileContents += "-- Remaining recrod of example 2:\n";
-                fileContents += "-- INSERT INTO `textual_validation_rule` ( `textual_validation_rule_id`, `required_message`, `validation_regex_pattern` )\n";
-                fileContents += "--    VALUES ( (SELECT `id` FROM `validation_rule` WHERE `field_name` = 'name' ), 'Name is required.', '[a-zA-Z\\ ]{5,250}' );\n";
-                fileContents += "INSERT INTO `textual_validation_rule` ( `textual_validation_rule_id`, `required_message`, `validation_regex_pattern` )\n";
-                fileContents += "    VALUES ( (SELECT `id` FROM `validation_rule` WHERE `field_name` = '<FIELD_NAME>' ), '<REQUIRED_MESSAGE>', '<VALIDATION_REGEX_PATTERN>' );\n";
-                fileContents += "\n";
-                fileContents += "-- Remaining recrod of example 3:\n";
-                fileContents += "-- INSERT INTO `numeric_validation_rule` ( `numeric_validation_rule_id`, `validation_comparison_operator`, `validation_threshold_value` )\n";
-                fileContents += "--    VALUES ( (SELECT `id` FROM `validation_rule` WHERE `field_name` = 'balance' ), '!=', 1000 );\n";
-                fileContents += "INSERT INTO `numeric_validation_rule` ( `numeric_validation_rule_id`, `validation_comparison_operator`, `validation_threshold_value` )\n";
-                fileContents += "    VALUES ( (SELECT `id` FROM `validation_rule` WHERE `field_name` = '<FIELD_NAME>' ), '<VALIDATION_COMPARISON_OPERATOR>', <VALIDATION_THRESHOLD_VALUE> );\n";
-                fileContents += "*/\n";
-
-        writeTo(applicationConfigurer.sampleWebValidationSystemSettingsSqlScriptFilePath, false, fileContents);
+            case USERS_ADMINISTRATION:
+                break;
+        }
     }
 
     void init() {
@@ -156,8 +139,8 @@ struct Component {
             type = USERS_ADMINISTRATION;
         }
 
-        componentDependencies = {CORE, DB};
-        appConnectivitySettings = {DATA_BASE};
+        fillComponentDependencies();
+        fillAppConnectivitySettings();
 
         // TODO: refactor later
         generateProjectLayout();
@@ -168,16 +151,10 @@ struct Component {
         switch (type) {
 
             case WEB_INTERFACE:
-                componentDependencies.push_back(SECURITY);
-                componentDependencies.push_back(WEB);
                 generateSampleWebValidationSystemSettingsSqlScriptFile();
                 break;
 
             case WEB_INTERFACE_WITH_MESSAGING:
-                componentDependencies.push_back(SECURITY);
-                componentDependencies.push_back(WEB);
-                componentDependencies.push_back(MESSAGING);
-                appConnectivitySettings.push_back(MESSAGE_BROKER);
                 generateSampleWebValidationSystemSettingsSqlScriptFile();
                 break;
 
@@ -185,20 +162,15 @@ struct Component {
                 break;
 
             case SCHEDULED_JOBS_WITH_MESSAGING:
-                componentDependencies.push_back(MESSAGING);
-                appConnectivitySettings.push_back(MESSAGE_BROKER);
                 break;
 
             case AUTHENTICATION:
-                componentDependencies.push_back(SECURITY);
-                componentDependencies.push_back(WEB);
                 break;
 
             case USERS_ADMINISTRATION:
-                componentDependencies.push_back(SECURITY);
-                componentDependencies.push_back(WEB);
                 break;
         }
+        //...
     }
 
 } component;

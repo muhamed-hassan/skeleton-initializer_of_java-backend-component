@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include "../launcher/utilities.h"
+#include "cmd-handler.h"
 
 using namespace std;
 
@@ -220,15 +221,5 @@ struct ApplicationConfigurer {
     }
 
 } applicationConfigurer;
-
-enum AppConnectivitySetting {
-
-    DATA_BASE, MESSAGE_BROKER
-};
-
-enum PomDependency {
-
-    CORE, SECURITY, WEB, DB, MESSAGING
-};
 
 #endif
