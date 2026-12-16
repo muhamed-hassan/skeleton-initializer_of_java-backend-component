@@ -9,6 +9,10 @@
 #include "../components/component.h"
 #include "../components/generator.h"
 #include "../components/pom-generator.h"
+#include "../components/git-repository-starter-generator.h"
+#include "../components/gitignore-generator.h"
+#include "../components/readme-generator.h"
+#include "../components/sample-web-validation-system-settings-sql-script-generator.h"
 #include "../components/profiling-configurations-generator.h"
 #include "../app-layers/web-layer-generator.h"
 #include "../app-layers/domain-layer-generator.h"
@@ -17,6 +21,27 @@
 
 using namespace std;
 
+
+/*
+- folder layout of the project that will be generated:
+  - `project-name` >
+        src >
+            main >
+                java >
+                    app
+                resources
+*/
+void generateProjectLayout() {
+
+    cout << "\n> Generating project layout:" << endl;
+
+    mkdirInProjectLayout(applicationConfigurer.projectDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.srcDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.mainDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.javaDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.appDirectoryPath);
+    mkdirInProjectLayout(applicationConfigurer.resourcesDirectoryPath);
+}
 
 /*
 - Path of "Launcher.java"
@@ -65,6 +90,33 @@ void startComponentGeneration() {
 
     component.init();
 
+    generateProjectLayout();
+    generateGitRepositoryStarterFile();
+    generateGitignoreFile();
+    generateReadmeFile();
+
+    switch (component.type) {
+
+        case WEB_INTERFACE:
+            generateSampleWebValidationSystemSettingsSqlScriptFile();
+            break;
+
+        case WEB_INTERFACE_WITH_MESSAGING:
+            generateSampleWebValidationSystemSettingsSqlScriptFile();
+            break;
+
+        case SCHEDULED_JOBS:
+            break;
+
+        case SCHEDULED_JOBS_WITH_MESSAGING:
+            break;
+
+        case AUTHENTICATION:
+            break;
+
+        case USERS_ADMINISTRATION:
+            break;
+    }
     generatePom();
     generateAppEntryPointFile();
     generateApplicationPropertiesFile();

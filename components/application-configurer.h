@@ -220,6 +220,8 @@ struct ApplicationConfigurer {
         initProfilingConfigurations();
     }
 
-} applicationConfigurer;
+};
+
+ApplicationConfigurer applicationConfigurer;
 
 #endif

@@ -14,7 +14,9 @@ struct CmdParameters {
 
     string componentPurpose;
 
-} cmdParameters;
+};
+
+CmdParameters cmdParameters;
 
 string extractValue(string cmdParameter) {
 
