@@ -36,7 +36,6 @@
 		<Unit filename="app-layers/infrastructure-layer-generator.h" />
 		<Unit filename="app-layers/persistence-layer-generator.h" />
 		<Unit filename="app-layers/web-layer-generator.h" />
-		<Unit filename="components/application-configurer.h" />
 		<Unit filename="components/cmd-handler.h" />
 		<Unit filename="components/component.h" />
 		<Unit filename="components/generator.h" />

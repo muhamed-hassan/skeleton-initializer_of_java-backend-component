@@ -5,7 +5,6 @@
 #include <string>
 #include <vector>
 #include "utilities.h"
-#include "../components/application-configurer.h"
 #include "../components/component.h"
 #include "../components/generator.h"
 #include "../components/pom-generator.h"

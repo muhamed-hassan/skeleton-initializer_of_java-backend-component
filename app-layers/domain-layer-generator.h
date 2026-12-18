@@ -3,7 +3,6 @@
 
 #include <string>
 #include "../components/generator.h"
-#include "../components/application-configurer.h"
 #include "../components/component.h"
 
 using namespace std;

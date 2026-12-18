@@ -1,5 +1,5 @@
 #include "./components/cmd-handler.h"
-#include "./components/application-configurer.h"
+#include "./components/component.h"
 #include "./launcher/project-skeleton-generator.h"
 
 using namespace std;

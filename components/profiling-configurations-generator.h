@@ -5,7 +5,6 @@
 #include <string>
 #include <vector>
 #include "generator.h"
-#include "application-configurer.h"
 #include "component.h"
 
 using namespace std;
