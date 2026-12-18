@@ -492,12 +492,11 @@ void generateAuthorizationLayerEntities() {
     generateUserFile();
 }
 
-
 /*
-- Path of "Validator.java"
-  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > Validator.java
+- Path of "WebService.java"
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > WebService.java
 */
-void generateValidatorFile() {
+void generateWebServiceFile() {
 
     string fileContents ("package app.persistence.entities.web_validation_system;\n");
             fileContents += "\n";
@@ -510,9 +509,9 @@ void generateValidatorFile() {
             fileContents += "import javax.persistence.Id;\n";
             fileContents += "import javax.persistence.Table;\n";
             fileContents += "\n";
-            fileContents += "@Table\n";
+            fileContents += "@Table(name = \"web_service\")\n";
             fileContents += "@Entity\n";
-            fileContents += "public class Validator {\n";
+            fileContents += "public class WebService {\n";
             fileContents += "\n";
             fileContents += "\t@Id\n";
             fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
@@ -535,6 +534,73 @@ void generateValidatorFile() {
             fileContents += "\n";
             fileContents += "\tpublic void setName(String name) {\n";
             fileContents += "\t\tthis.name = name;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += getContentOfHashcode();
+            fileContents += "\n";
+            fileContents += getContentOfEquals("WebService");
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.webServiceEntityFilePath, false, fileContents);
+}
+
+/*
+- Path of "Validator.java"
+  - `project-name` > src > main > java > app > persistence > entities > web_validation_system > Validator.java
+*/
+void generateValidatorFile() {
+
+    string fileContents ("package app.persistence.entities.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.Objects;\n";
+            fileContents += "\n";
+            fileContents += "import javax.persistence.Column;\n";
+            fileContents += "import javax.persistence.Entity;\n";
+            fileContents += "import javax.persistence.GeneratedValue;\n";
+            fileContents += "import javax.persistence.GenerationType;\n";
+            fileContents += "import javax.persistence.Id;\n";
+            fileContents += "import javax.persistence.Table;\n";
+            fileContents += "import javax.persistence.JoinColumn;\n";
+            fileContents += "import javax.persistence.ManyToOne;\n";
+            fileContents += "\n";
+            fileContents += "@Table\n";
+            fileContents += "@Entity\n";
+            fileContents += "public class Validator {\n";
+            fileContents += "\n";
+            fileContents += "\t@Id\n";
+            fileContents += "\t@GeneratedValue(strategy = GenerationType.IDENTITY)\n";
+            fileContents += "\tprivate int id;\n";
+            fileContents += "\n";
+            fileContents += "\t@Column\n";
+            fileContents += "\tprivate String name;\n";
+            fileContents += "\n";
+            fileContents += "\t@ManyToOne\n";
+            fileContents += "\t@JoinColumn(name = \"web_service_id\")\n";
+            fileContents += "\tprivate WebService webService;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic int getId() {\n";
+            fileContents += "\t\treturn id;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setId(int id) {\n";
+            fileContents += "\t\tthis.id = id;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic String getName() {\n";
+            fileContents += "\t\treturn name;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setName(String name) {\n";
+            fileContents += "\t\tthis.name = name;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic WebService getWebService() {\n";
+            fileContents += "\t\treturn webService;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic void setWebService(WebService webService) {\n";
+            fileContents += "\t\tthis.webService = webService;\n";
             fileContents += "\t}\n";
             fileContents += "\n";
             fileContents += getContentOfHashcode();
@@ -739,6 +805,7 @@ void generateNumericValidationRuleFile() {
 void generateWebValidationSystemEntities() {
 
     mkdirInProjectLayout(applicationConfigurer.webValidationSystemEntitiesDirectoryPath);
+    generateWebServiceFile();
     generateValidatorFile();
     generateValidationRuleFile();
     generateTextualValidationRuleFile();

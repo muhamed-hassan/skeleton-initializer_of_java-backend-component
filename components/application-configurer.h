@@ -54,6 +54,7 @@ struct ApplicationConfigurer {
     string screenEntityFilePath; // authorization-layer
     string userEntityFilePath; // authorization-layer
     string webValidationSystemEntitiesDirectoryPath; // web-validation-system
+    string webServiceEntityFilePath; // web-validation-system
     string validatorEntityFilePath; // web-validation-system
     string validationRuleEntityFilePath; // web-validation-system
     string textualValidationRuleEntityFilePath; // web-validation-system
@@ -72,6 +73,7 @@ struct ApplicationConfigurer {
     string authorizationLayerServicesDirectoryPath; // authorization-layer
     string userServiceFilePath; // authorization-layer
     string webValidationSystemServicesDirectoryPath; // web-validation-system
+    string validatorServiceFilePath; // web-validation-system
     string domainLayerExceptionsDirectoryPath;
     string domainValidationExceptionFilePath;
     string messagingDirectoryPath;
@@ -127,6 +129,7 @@ struct ApplicationConfigurer {
         screenEntityFilePath = authorizationLayerEntitiesDirectoryPath + "\\Screen.java"; // authorization-layer
         userEntityFilePath = authorizationLayerEntitiesDirectoryPath + "\\User.java"; // authorization-layer
         webValidationSystemEntitiesDirectoryPath = entitiesDirectoryPath + "\\web_validation_system"; // web-validation-system
+        webServiceEntityFilePath = webValidationSystemEntitiesDirectoryPath + "\\WebService.java"; // web-validation-system
         validatorEntityFilePath = webValidationSystemEntitiesDirectoryPath + "\\Validator.java"; // web-validation-system
         validationRuleEntityFilePath = webValidationSystemEntitiesDirectoryPath + "\\ValidationRule.java"; // web-validation-system
         textualValidationRuleEntityFilePath = webValidationSystemEntitiesDirectoryPath + "\\TextualValidationRule.java"; // web-validation-system
@@ -148,6 +151,7 @@ struct ApplicationConfigurer {
         authorizationLayerServicesDirectoryPath = domainLayerDirectoryPath + "\\security"; // authorization-layer
         userServiceFilePath = authorizationLayerServicesDirectoryPath + "\\UserService.java"; // authorization-layer
         webValidationSystemServicesDirectoryPath = domainLayerDirectoryPath + "\\web_validation_system"; // web-validation-system
+        validatorServiceFilePath = webValidationSystemServicesDirectoryPath + "\\ValidatorService.java"; // web-validation-system
         domainLayerExceptionsDirectoryPath = domainLayerDirectoryPath + "\\exceptions";
         domainValidationExceptionFilePath = domainLayerExceptionsDirectoryPath + "\\DomainValidationException.java";
         messagingDirectoryPath = domainLayerDirectoryPath + "\\messaging";

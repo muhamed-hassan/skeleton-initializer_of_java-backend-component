@@ -76,11 +76,56 @@ void generateServicesOfAuthorizationLayer() {
 }
 
 /*
+- Path of "ValidatorService.java"
+  - `project-name` > src > main > java > app > domain > web_validation_system > ValidatorService.java
+*/
+void generateValidatorServiceFile() {
+
+    string fileContents ("package app.domain.web_validation_system;\n");
+            fileContents += "\n";
+            fileContents += "import java.util.ArrayList;\n";
+            fileContents += "\n";
+            fileContents += "import org.springframework.beans.factory.annotation.Autowired;\n";
+            fileContents += "import org.springframework.stereotype.Service;\n";
+            fileContents += "\n";
+            fileContents += "import app.persistence.entities.web_validation_system.ValidationRule;\n";
+            fileContents += "import app.persistence.entities.web_validation_system.Validator;\n";
+            fileContents += "import app.persistence.repositories.web_validation_system.ValidationRuleRepository;\n";
+            fileContents += "import app.persistence.repositories.web_validation_system.ValidatorRepository;\n";
+            fileContents += "\n";
+            fileContents += "@Service\n";
+            fileContents += "public class ValidatorService {\n";
+            fileContents += "\n";
+            fileContents += "\t@Autowired\n";
+            fileContents += "\tprivate ValidatorRepository validatorRepository;\n";
+            fileContents += "\n";
+            fileContents += "\t@Autowired\n";
+            fileContents += "\tprivate ValidationRuleRepository validationRuleRepository;\n";
+            fileContents += "\n";
+            fileContents += "\tpublic ArrayList<Validator> getAllValidators() {\n";
+            fileContents += "\n";
+            fileContents += "\t\tArrayList<Validator> validators = validatorRepository.findAll();\n";
+            fileContents += "\t\treturn validators;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "\tpublic ArrayList<ValidationRule> getAllValidationRules() {\n";
+            fileContents += "\n";
+            fileContents += "\t\tArrayList<ValidationRule> validationRules = validationRuleRepository.findAll();\n";
+            fileContents += "\t\treturn validationRules;\n";
+            fileContents += "\t}\n";
+            fileContents += "\n";
+            fileContents += "}\n";
+
+    writeTo(applicationConfigurer.validatorServiceFilePath, false, fileContents);
+}
+
+/*
   - `project-name` > src > main > java > app > domain > web_validation_system
 */
 void generateServicesOfWebValidationSystem() {
 
     mkdirInProjectLayout(applicationConfigurer.webValidationSystemServicesDirectoryPath);
+    generateValidatorServiceFile();
 }
 
 /*
