@@ -4,6 +4,8 @@
 #include <iostream>
 #include <string>
 #include <regex>
+#include <sys/stat.h>
+#include "../launcher/utilities.h"
 
 using namespace std;
 
@@ -45,6 +47,16 @@ void validateCmdParameters(string projectName, string componentPurpose) {
     }
 }
 
+void isProjectCreatedBefore(string projectName) {
+
+    string projectDirectoryPath = getFullPathOfOutputDirectory() + "\\" + projectName;
+    struct stat fsNode;
+    if (stat(projectDirectoryPath.c_str(), &fsNode) == 0) {
+        cerr << "The project is already get created." << endl;
+        exit(-1);
+    }
+}
+
 void handleCmdParameters(int parametersCount, char *parametersValues[]) {
 
     if (parametersCount != 3) {
@@ -56,6 +68,8 @@ void handleCmdParameters(int parametersCount, char *parametersValues[]) {
     string componentPurpose = extractValue(((string) parametersValues[2]));
 
     validateCmdParameters(projectName, componentPurpose);
+
+    isProjectCreatedBefore(projectName);
 
     cmdParameters.projectName = projectName;
     cmdParameters.componentPurpose = componentPurpose;
