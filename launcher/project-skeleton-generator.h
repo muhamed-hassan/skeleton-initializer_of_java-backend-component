@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "utilities.h"
 #include "../components/component.h"
 #include "../components/generator.h"
 #include "../components/pom-generator.h"

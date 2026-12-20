@@ -3,7 +3,6 @@
 
 #include <iostream>
 #include <string>
-#include "../launcher/utilities.h"
 #include "cmd-handler.h"
 
 using namespace std;
@@ -198,7 +197,7 @@ struct ApplicationConfigurer {
     void initProjectConfigurations() {
 
         projectName = cmdParameters.projectName;
-        outputDirectory = getFullPathOfOutputDirectory();
+        outputDirectory = cmdParameters.outputDirectory;
 
         projectDirectoryPath = outputDirectory + "\\" + projectName;
 

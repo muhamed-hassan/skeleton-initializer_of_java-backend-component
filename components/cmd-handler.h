@@ -5,7 +5,6 @@
 #include <string>
 #include <regex>
 #include <sys/stat.h>
-#include "../launcher/utilities.h"
 
 using namespace std;
 
@@ -15,6 +14,8 @@ struct CmdParameters {
     string projectName;
 
     string componentPurpose;
+
+    string outputDirectory;
 
 };
 
@@ -47,9 +48,9 @@ void validateCmdParameters(string projectName, string componentPurpose) {
     }
 }
 
-void isProjectCreatedBefore(string projectName) {
+void isProjectCreatedBefore(string projectName, string outputDirectory) {
 
-    string projectDirectoryPath = getFullPathOfOutputDirectory() + "\\" + projectName;
+    string projectDirectoryPath = outputDirectory + "\\" + projectName;
     struct stat fsNode;
     if (stat(projectDirectoryPath.c_str(), &fsNode) == 0) {
         cerr << "The project is already get created." << endl;
@@ -59,23 +60,26 @@ void isProjectCreatedBefore(string projectName) {
 
 void handleCmdParameters(int parametersCount, char *parametersValues[]) {
 
-    if (parametersCount != 3) {
+    if (parametersCount != 4) {
         cerr << "Program terminated abnormally due to insufficient number of parameters !" << endl;
         exit(-1);
     }
 
     string projectName = extractValue(((string) parametersValues[1]));
     string componentPurpose = extractValue(((string) parametersValues[2]));
+    string outputDirectory = extractValue(((string) parametersValues[3]));
 
     validateCmdParameters(projectName, componentPurpose);
 
-    isProjectCreatedBefore(projectName);
+    isProjectCreatedBefore(projectName, outputDirectory);
 
     cmdParameters.projectName = projectName;
     cmdParameters.componentPurpose = componentPurpose;
+    cmdParameters.outputDirectory = outputDirectory;
 
     cout << "\n# Project name: `" << projectName << "`" << endl;
     cout << "# Component purpose: `" << componentPurpose << "`" << endl;
+    cout << "# Project will be created at: `" << outputDirectory << "`" << endl;
 }
 
 #endif
