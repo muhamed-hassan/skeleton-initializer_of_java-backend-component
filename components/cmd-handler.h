@@ -27,18 +27,18 @@ string extractValue(string cmdParameter) {
     return extractedValue;
 }
 
-void validateCmdParameters(string projectName, string componentPurpose) {
+void validateCmdParameters() {
 
     regex projectNamePattern ("[a-z-_]{10,50}");
     bool projectNamePatternCheckFailed = false;
-    if (!regex_match(projectName, projectNamePattern)) {
+    if (!regex_match(cmdParameters.projectName, projectNamePattern)) {
         cerr << "projectName contains invalid characters which shall contain letters, dashes and underscores with minimum of 10 characters and maximum of 50 characters." << endl;
         projectNamePatternCheckFailed = true;
     }
 
     regex componentPurposePattern ("(web-interface|web-interface-with-messaging|scheduled-jobs|scheduled-jobs-with-messaging|authentication|users-administration)");
     bool componentPurposePatternCheckFailed = false;
-    if (!regex_match(componentPurpose, componentPurposePattern)) {
+    if (!regex_match(cmdParameters.componentPurpose, componentPurposePattern)) {
         cerr << "componentPurpose contains invalid type while it shall be one of those ones: web-interface, web-interface-with-messaging, scheduled-jobs, scheduled-jobs-with-messaging, authentication or users-administration." << endl;
         componentPurposePatternCheckFailed = true;
     }
@@ -46,11 +46,17 @@ void validateCmdParameters(string projectName, string componentPurpose) {
     if (projectNamePatternCheckFailed || componentPurposePatternCheckFailed) {
         exit(-1);
     }
+
+    struct stat fsNode;
+    if (stat(cmdParameters.outputDirectory.c_str(), &fsNode) != 0) {
+        cerr << "The outputDirectory is invalid." << endl;
+        exit(-1);
+    }
 }
 
-void isProjectCreatedBefore(string projectName, string outputDirectory) {
+void isProjectCreatedBefore() {
 
-    string projectDirectoryPath = outputDirectory + "\\" + projectName;
+    string projectDirectoryPath = cmdParameters.outputDirectory + "\\" + cmdParameters.projectName;
     struct stat fsNode;
     if (stat(projectDirectoryPath.c_str(), &fsNode) == 0) {
         cerr << "The project is already get created." << endl;
@@ -65,21 +71,17 @@ void handleCmdParameters(int parametersCount, char *parametersValues[]) {
         exit(-1);
     }
 
-    string projectName = extractValue(((string) parametersValues[1]));
-    string componentPurpose = extractValue(((string) parametersValues[2]));
-    string outputDirectory = extractValue(((string) parametersValues[3]));
+    cmdParameters.projectName = extractValue(((string) parametersValues[1]));
+    cmdParameters.componentPurpose = extractValue(((string) parametersValues[2]));
+    cmdParameters.outputDirectory = extractValue(((string) parametersValues[3]));
 
-    validateCmdParameters(projectName, componentPurpose);
+    validateCmdParameters();
 
-    isProjectCreatedBefore(projectName, outputDirectory);
+    isProjectCreatedBefore();
 
-    cmdParameters.projectName = projectName;
-    cmdParameters.componentPurpose = componentPurpose;
-    cmdParameters.outputDirectory = outputDirectory;
-
-    cout << "\n# Project name: `" << projectName << "`" << endl;
-    cout << "# Component purpose: `" << componentPurpose << "`" << endl;
-    cout << "# Project will be created at: `" << outputDirectory << "`" << endl;
+    cout << "\n# Project name: `" << cmdParameters.projectName << "`" << endl;
+    cout << "# Component purpose: `" << cmdParameters.componentPurpose << "`" << endl;
+    cout << "# Project will be created at: `" << cmdParameters.outputDirectory << "`" << endl;
 }
 
 #endif

@@ -46,7 +46,6 @@
 		<Unit filename="components/readme-generator.h" />
 		<Unit filename="components/sample-web-validation-system-settings-sql-script-generator.h" />
 		<Unit filename="launcher/project-skeleton-generator.h" />
-		<Unit filename="launcher/utilities.h" />
 		<Unit filename="main.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
